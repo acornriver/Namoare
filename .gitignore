@@ -1,0 +1,12 @@
+.venv/
+.pio/
+.platformio/
+.env
+*.local
+*.zip
+*.kicad_prl
+*-backups/
+~*
+__pycache__/
+NAMOARE.html
+*.pdf

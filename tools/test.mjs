@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+const calls=[['initialize',{protocolVersion:'2025-06-18'}],['tools/list'],...['estimate','estimate','status','erc','drc'].map((name,i)=>['tools/call',{name,arguments:i===1?{amp:5000,shell:12000}:{}}])];
+const input=calls.map(([method,params],id)=>JSON.stringify({jsonrpc:'2.0',id,method,params})).join('\n')+'\n';
+const proc=spawnSync(process.execPath,[fileURLToPath(new URL('./namoare.mjs',import.meta.url))],{input,encoding:'utf8'});
+assert.equal(proc.status,0,proc.stderr);
+const results=proc.stdout.trim().split('\n').map(s=>JSON.parse(s).result);
+assert.equal(results[0].serverInfo.name,'namoare');
+assert.equal(results[1].tools.length,4);
+assert.equal(JSON.parse(results[2].content[0].text).total,2386925);
+assert.equal(JSON.parse(results[3].content[0].text).total,1993345);
+assert.equal(JSON.parse(results[4].content[0].text).node,process.version);
+assert.equal(results.length,7);
+console.log('MCP OK',results.slice(2).map(r=>r.content[0].text));
