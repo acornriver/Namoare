@@ -10,3 +10,4 @@
 __pycache__/
 NAMOARE.html
 *.pdf
+!hardware/generated/sheet.pdf

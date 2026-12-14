@@ -1,0 +1,16 @@
+﻿Ref,Value,Footprint,Pin nets in order,X mm,Y mm
+J1,5V IN,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,V5_EXT | GND,18,18.16
+J2,XIAO USB,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,BCLK | LRCLK | DIN | GND | FAN_EN,6,8
+J3,AMP L,Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical,BCLK | LRCLK | DIN | GND | V5_EXT | V5_EXT | GAIN_L,32,8
+J4,AMP R,Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical,BCLK | LRCLK | DIN | GND | V5_EXT | SD_R | GAIN_R,50,8
+J5,FAN 5V,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,V5_EXT | FAN_RET,29,32
+C1,470u / 10V,Capacitor_THT:CP_Radial_D8.0mm_P2.50mm,V5_EXT | GND,22.5,25.5
+C2,100n,Capacitor_SMD:C_0805_2012Metric,V5_EXT | GND,38,29.6
+C3,100n,Capacitor_SMD:C_0805_2012Metric,V5_EXT | GND,56,29.6
+R1,100R,Resistor_SMD:R_0805_2012Metric,FAN_EN | GATE,6,29
+R2,100k,Resistor_SMD:R_0805_2012Metric,GATE | GND,6,34
+R3,100k,Resistor_SMD:R_0805_2012Metric,GAIN_L | V5_EXT,38,25
+R4,100k,Resistor_SMD:R_0805_2012Metric,GAIN_R | V5_EXT,56,25
+R5,470k,Resistor_SMD:R_0805_2012Metric,SD_R | V5_EXT,56,21
+Q1,AO3400A,Package_TO_SOT_SMD:SOT-23,GATE | GND | FAN_RET,12,34
+D1,SS14,Diode_SMD:D_SMA,V5_EXT | FAN_RET,20,33

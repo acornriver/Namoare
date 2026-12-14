@@ -1,0 +1,14 @@
+NAMOARE J1 rail / combined / assumed loads, not device models
+V1 src 0 5
+Rlead src rail 0.18
+Resr rail bulk 0.080
+C1 bulk 0 470u
+C2 rail 0 100n
+C3 rail 0 100n
+Iamp rail 0 PWL(0 .05 1.8m .05 1.82m 0.45 7m 0.45 7.02m .05)
+Ifan rail 0 PWL(0 0 2m 0 2.02m 0.6 4m 0.6 4.02m .30 9m .30 9.02m 0)
+Rswitch rail sd 470k
+Rmodule rail sd 1meg
+Rin sd 0 100k
+.tran 2u 10m 0 2u
+.end

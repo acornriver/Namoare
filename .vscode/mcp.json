@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "namoare": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/tools/namoare.mjs"]
+    }
+  }
+}

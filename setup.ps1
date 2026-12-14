@@ -22,8 +22,10 @@ if ($Firmware) {
   }
   uv pip install --python .venv/Scripts/python.exe platformio
   Test-LastCommand
-  & .\.venv\Scripts\pio.exe run -e beacon -e headset
+  & .\.venv\Scripts\pio.exe run -e beacon -e headset -e headset2
   Test-LastCommand
 }
+if ($Mcp -eq $false) { Write-Host "Project MCP launcher: .\NAMOARE-Codex.ps1" }
 node tools/test.mjs
 Test-LastCommand
+

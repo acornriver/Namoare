@@ -2,24 +2,30 @@ import {createInterface} from 'node:readline';
 import {spawnSync} from 'node:child_process';
 import {existsSync,readdirSync,mkdtempSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const bin=process.env.ProgramFiles+'\\KiCad';
 const candidates=existsSync(bin)?readdirSync(bin).map(v=>join(bin,v,'bin','kicad-cli.exe')):[];
-const k=candidates.find(existsSync)||'kicad-cli';
+const k=process.env.KICAD_CLI||candidates.sort((a,b)=>b.localeCompare(a,'en',{numeric:true})).find(existsSync)||'kicad-cli';
 const p=join(root,'.venv','Scripts','pio.exe');
 function run(exe,args){
  const r=spawnSync(exe,args,{cwd:root,encoding:'utf8',windowsHide:true,timeout:30000});
  return {code:r.status,output:(r.error?.message||r.stdout+r.stderr).trim().slice(0,3000)};
 }
-function check(mode){
- const isPCB=mode==='drc',file=join(root,'hardware','namoare.kicad_'+(isPCB?'pcb':'sch'));
+function check(mode,demo=false){
+ const base=demo?join(dirname(k),'..','share','kicad','demos','ecc83','ecc83-pp_v2'):join(root,'hardware','namoare');
+ const isPCB=mode==='drc',file=base+'.kicad_'+(isPCB?'pcb':'sch');
  if(!existsSync(file))throw Error('설계 파일 없음 '+file);
- const folder=mkdtempSync(join(tmpdir(),'namo-')),out=join(folder,'report.txt');
+ const folder=mkdtempSync(join(tmpdir(),'namo-')),out=join(folder,'report.json');
  try{
- const r=run(k,[isPCB?'pcb':'sch',mode,'--exit-code-violations','-o',out,file]);
- if(existsSync(out))r.report=readFileSync(out,'utf8').slice(0,12000);
+ const r=run(k,[isPCB?'pcb':'sch',mode,...(isPCB&&!demo?['--schematic-parity','--refill-zones']:[]),'--format','json','--exit-code-violations','-o',out,file]);
+ r.file=file;
+ if(!existsSync(out))throw Error(r.output||'KiCad report missing');
+ const json=JSON.parse(readFileSync(out,'utf8'));
+ const issues=isPCB?[...json.violations,...json.unconnected_items,...(json.schematic_parity||[])]:json.sheets.flatMap(s=>s.violations);
+ r.count=issues.length;
+ r.issues=issues.slice(0,25);
  return r;
  }finally{rmSync(folder,{recursive:true,force:true})}
 }
@@ -30,8 +36,44 @@ function estimate({units=11,fan=6500,amp=16390,shell=25000}={}){
  return {each,units,total:units*each+823000,remaining250:2500000-units*each-823000};
 }
 const actions={status:()=>({node:process.version,kicad:run(k,['version']),pio:run(existsSync(p)?p:'pio',['--version'])}),estimate,erc:()=>check('erc'),drc:()=>check('drc')};
-const names=['설치 상태 확인','헤드셋과 공통비 예산 계산 (원, 팬 1개, 앰프 2개)','KiCad 회로 전기 규칙 검사','KiCad PCB 설계 규칙 검사'];
-const tools=Object.keys(actions).map((name,i)=>({name,description:names[i],inputSchema:{type:'object',additionalProperties:false,properties:i===1?Object.fromEntries(['units','fan','amp','shell'].map(x=>[x,{type:'integer',minimum:0}])):{}}}));
+actions.kicad_demo=()=>{
+ const erc=check('erc',true),drc=check('drc',true);
+ return {target:'KiCad ecc83-pp_v2 demo only',erc,drc,code:[erc,drc].every(r=>[0,5].includes(r.code))?0:1};
+};
+actions.prototype=()=>{
+ const items=readFileSync(join(root,'docs','prototype.csv'),'utf8').trim().split(/\r?\n/).slice(1).map(row=>{
+  const [part,q,u,shop,link]=row.split(',');
+  if(!/^\d+$/.test(q)||!/^\d+$/.test(u)||!link?.startsWith('https://'))throw Error('Invalid BOM entry');
+  return {part,qty:+q,unit:+u,shop,link,amount:q*u};
+ });
+ const sum=items.reduce((s,i)=>s+i.amount,0);
+ const device=items.filter(i=>i.shop==='디바이스마트').reduce((s,i)=>s+i.amount,0);
+ const shipping=(device>=66000?0:2700)+3000;
+ return {asOf:'2026-12-13',currency:'KRW',items,device,shipping,total:sum+shipping,remaining:100000-sum-shipping};
+};
+const names=['설치 상태 확인','헤드셋과 공통비 예산 계산 (원, 팬 1개, 앰프 2개)','KiCad 회로 전기 규칙 검사','KiCad PCB 설계 규칙 검사','KiCad 번들 예제로만 ERC 및 DRC 연결 점검','1차 실험 부품 구매 링크와 배송비 포함 예산'];
+function engineering(script,args=[]){
+ const py=join(dirname(k),'python.exe');
+ if(!existsSync(py))throw Error('KiCad 10 Windows Python missing. Set KICAD_CLI to its absolute path.');
+ const r=spawnSync(py,['-B',join(root,'tools',script),...args],{cwd:root,encoding:'utf8',windowsHide:true,timeout:90000,env:{...process.env,KICAD_CLI:k,PYTHONUTF8:'1'}});
+ if(r.status!==0)throw Error(r.error?.message||r.stderr.slice(-1800)||'KiCad worker failed');
+ return JSON.parse(r.stdout);
+}
+const bounds={rail:[4.75,5.25],resistance:[.03,.8],fan:[.30,1.5],audio:[.05,1.2]};
+actions.generate=()=>{
+ const result=engineering('design.py');
+ return {...result,code:Object.values(result.checks).some(Boolean)?1:0};
+};
+actions.rail_sim=(args={})=>{
+ const flags=[];
+ for(const [key,x] of Object.entries(args)){
+  if(!Object.hasOwn(bounds,key)||!Number.isFinite(x)||x<bounds[key][0]||x>bounds[key][1])throw Error('Invalid parameter '+key);
+  flags.push('--'+key,String(x));
+ }
+ return engineering('rail.py',flags);
+};
+names.push('고정 설계 템플릿에서 회로도와 배치·배선, PDF, 3D 미리보기를 hardware/generated에 재생성. 이 폴더의 기존 생성본만 교체하며 작업 원본은 유지','ngspice 전원부 과도 해석. rail 전압 V, resistance 전원선 왕복 Ω, fan 기동 A, audio 두 앰프 합산 A. 파일 변경 없음');
+const tools=Object.keys(actions).map((name,i)=>({name,description:names[i],inputSchema:{type:'object',additionalProperties:false,properties:i===1?Object.fromEntries(['units','fan','amp','shell'].map(x=>[x,{type:'integer',minimum:0}])):name==='rail_sim'?Object.fromEntries(Object.entries(bounds).map(([k,[minimum,maximum]])=>[k,{type:'number',minimum,maximum}])):{}}}));
 if(process.argv[2]){
  console.log(JSON.stringify(actions[process.argv[2]](),null,2));
 }else for await(const line of createInterface({input:process.stdin})){
@@ -39,7 +81,7 @@ if(process.argv[2]){
  try{
  const m=JSON.parse(line);if(m.id===undefined)continue;id=m.id;
  let result;
- if(m.method==='initialize')result={protocolVersion:['2024-11-05','2025-03-26','2025-06-18','2025-11-25'].includes(m.params?.protocolVersion)?m.params.protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'namoare',version:'0.1.0'}};
+ if(m.method==='initialize')result={protocolVersion:['2024-11-05','2025-03-26','2025-06-18','2025-11-25'].includes(m.params?.protocolVersion)?m.params.protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'namoare',version:'0.3.0'}};
  else if(m.method==='ping')result={};
  else if(m.method==='tools/list')result={tools};
  else if(m.method==='tools/call'&&Object.hasOwn(actions,m.params?.name)){

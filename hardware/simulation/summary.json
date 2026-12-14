@@ -1,0 +1,54 @@
+{
+  "engine": "stdout ** ngspice-46 shared library",
+  "source_V": 5,
+  "results": [
+    {
+      "case": "fan_only",
+      "ohm": 0.18,
+      "uF": 470,
+      "peakFan_A": 0.6,
+      "peakAudio_A": 0.05,
+      "min_V": 4.883,
+      "after100us_V": 4.91856,
+      "sdMin_V": 1.16337,
+      "sdMax_V": 1.1891,
+      "rightWindow": true
+    },
+    {
+      "case": "combined",
+      "ohm": 0.18,
+      "uF": 470,
+      "peakFan_A": 0.6,
+      "peakAudio_A": 0.45,
+      "min_V": 4.811,
+      "after100us_V": 4.85117,
+      "sdMin_V": 1.14622,
+      "sdMax_V": 1.1891,
+      "rightWindow": true
+    },
+    {
+      "case": "high_R",
+      "ohm": 0.5,
+      "uF": 470,
+      "peakFan_A": 0.6,
+      "peakAudio_A": 0.45,
+      "min_V": 4.47523,
+      "after100us_V": 4.71962,
+      "sdMin_V": 1.06622,
+      "sdMax_V": 1.18529,
+      "rightWindow": true
+    },
+    {
+      "case": "small_C",
+      "ohm": 0.18,
+      "uF": 47,
+      "peakFan_A": 0.6,
+      "peakAudio_A": 0.45,
+      "min_V": 4.811,
+      "after100us_V": 4.81105,
+      "sdMin_V": 1.14622,
+      "sdMax_V": 1.1891,
+      "rightWindow": true
+    }
+  ]
+}
