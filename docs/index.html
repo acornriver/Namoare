@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나모아레 — NAMOARE</title>
+<meta name="description" content="세 사람이 함께 걸으며 나뭇잎과 파도 사이의 소리를 듣는 11분간의 참여형 설치 작업. 나모아레의 기획과 실험을 공개합니다.">
+<meta property="og:image" content="https://acornriver.github.io/Namoare/images/NM01.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#1a211d;font:16px/1.8 system-ui,'Malgun Gothic',sans-serif;word-break:keep-all}a{color:inherit;text-decoration:none}a:hover,button:hover{opacity:.7}button{font:inherit;cursor:pointer;border:none;background:none;color:inherit;padding:0}h1,h2,h3,p,figure{margin:0}header,footer,.row,nav,.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}main,header,footer{width:min(91%,1470px);margin:auto}header{padding:24px 0}nav{gap:24px;font-size:14px}.brand,.tag,small{font:500 12px/1.6 ui-monospace,monospace;letter-spacing:.08em}.brand{font-size:17px;font-weight:800}.brand:before{content:'';display:inline-block;background:#ff602e;width:12px;height:12px;margin-right:9px}.hero{isolation:isolate;position:relative;overflow:hidden;background:#101d18;color:#f5f7ef;min-height:min(750px,76vh);padding:clamp(24px,4vw,72px);display:flex;flex-direction:column;justify-content:space-between;gap:50px}.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.hero:after{position:absolute;inset:0;content:'';background:linear-gradient(90deg,#101d18 3%,#101d18ca 33%,transparent 78%);z-index:-1}.hero .tag{color:#dbf6ac}h1{font:500 clamp(48px,9.2vw,160px)/1 Arial,sans-serif;letter-spacing:-.074em;margin-left:-.055em}.hero h2{font-weight:500;font-size:clamp(20px,2.45vw,38px);letter-spacing:-.04em;line-height:1.45;margin:22px 0}.hero p{font-size:14px;color:#d3dbd2}.pill{background:#d4fba5;color:#14241b;border-radius:40px;padding:12px 23px;font-weight:650;display:inline-block;font-size:14px}.foot label{font-size:13px;display:flex;align-items:center;gap:12px;background:#102219cf;padding:9px 15px;border-radius:28px}input{accent-color:#d4fba5;max-width:30vw}section{padding:clamp(44px,6vw,98px) 0;border-bottom:1px solid #b9c2ba}.split{display:grid;grid-template-columns:1fr 2.3fr;gap:4vw}.index{color:#4a6052;font:14px monospace;display:flex;gap:14px;align-items:baseline}.index:before{content:'';height:8px;width:8px;background:#fd6530}h2{font-size:clamp(26px,3.4vw,52px);letter-spacing:-.055em;line-height:1.35;font-weight:580}section p{max-width:690px;margin:20px 0 0;color:#435049}h3{font-size:21px;font-weight:600;letter-spacing:-.04em}.sequence,.links{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}.sequence article,.links a{border-top:1px solid #a5b0a8;padding:20px 0}.sequence h3,.links h3{margin:18px 0 6px}.sequence p,.links p{margin:0;font-size:15px}.links a{background:#e3e8df;padding:24px;border:0;display:block}.links a:first-child{background:#d4fba5}.links a:after{content:'열기 ↗';display:block;margin-top:26px;font-size:14px;font-weight:700}img{width:100%;display:block}.gallery{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px 14px}.gallery button{text-align:left;font-size:13px}.gallery img{height:auto;aspect-ratio:1.35;object-fit:contain;background:#e4e7e3;margin-bottom:8px}.gallery button:nth-child(-n+2){grid-column:span 2}.gallery button:nth-child(-n+2) img{aspect-ratio:1.62}dialog{padding:16px;background:#121b18;color:white;border:none;width:min(1280px,96vw)}dialog::backdrop{background:#0c1211eb}dialog img{height:74vh;object-fit:contain}dialog nav{padding:12px 0}.under{text-decoration:underline;text-underline-offset:5px}footer{font-size:13px;padding:30px 0 60px}.extra{margin-top:22px;display:flex;gap:20px;flex-wrap:wrap;font-size:14px}
+@media(max-width:720px){header{gap:10px}header nav{gap:14px;font-size:13px}.hero{min-height:580px}.hero:after{background:linear-gradient(0deg,#101d18f2 10%,#101d1877 80%)}.split,.sequence,.links{grid-template-columns:1fr;gap:20px}.gallery{grid-template-columns:1fr 1fr}.sequence article{padding-bottom:0}.hero p{font-size:13px}.foot{gap:12px}.hero h1{font-size:14vw}.index{margin-bottom:10px}dialog img{height:60vh}}
+</style>
+</head>
+<body>
+<header><a href="#" class="brand">NAMOARE</a><nav><a href="#concept">기획</a><a href="#walk">동선</a><a href="#lab">체험</a><a href="#archive">이미지</a><a href="#join">참여</a></nav></header>
+<main>
+<div class="hero">
+<canvas aria-hidden="true" id="light"></canvas>
+<div class="tag">나모아레　 /　 INTERACTIVE INSTALLATION　 ·　 STUDY 04</div>
+<div><h1>NAMOARE</h1><h2>잎이 부딪히는 소리에서<br>언제부터 바다가 들렸을까.</h2>
+<p>서울예술대학교 남산캠퍼스 기획안　·　2027년 6월 목표</p></div>
+<div class="foot"><a class="pill" href="live.html">9인 리허설 체험하기 ↗</a><label>빛의 누락 <input aria-label="빛의 누락 비율" type="range" id="loss" min="0" max="100" value="32"><output id="val">32%</output></label></div>
+</div>
+<section id="concept" class="split"><div class="index">01　작품 기획</div><div>
+<h2>나무 아래에서<br>두 겹의 무늬가 만난다.</h2>
+<p>나뭇잎 사이로 햇빛이 들어온다. 바람이 불면 방금까지 밝았던 자리가 비고, 다른 자리에 작은 빛이 생긴다. 이 장면을 오래 바라보다가 화면의 픽셀을 떠올렸다. 우리가 보는 풍경을 만드는 데 빠진 빛은 어떤 역할을 할까.</p>
+<p>‘나모아레’는 나무 아래와 모아레를 포개어 만든 이름이다. 두 겹의 무늬가 어긋나면서 새로운 무늬가 나타나듯, 세 사람이 서로의 소리에 개입한다. 가까이 다가가면 잎과 파도가 겹치기도 하고, 방금 듣던 소리 한 조각이 사라지기도 한다.</p>
+<p>헤드셋에서는 각자의 소리가 변한다. 함께 보는 화면에서는 아홉 사람의 신호가 흰 틈으로 나타난다. 같은 길을 걷는 동안 우리는 얼마나 다른 풍경을 듣게 될까.</p>
+</div></section>
+<section id="walk"><div class="index">02　관객의 동선</div><br><h2>세 명씩, 4분 간격으로 걷는 11분</h2>
+<div class="sequence">
+<article><small>00:00 — 09:35</small><h3>실내에서, 서로의 거리</h3><p>세 사람이 헤드셋을 쓰고 도우미를 따라 걷는다. 벽을 지나거나 누군가 곁으로 다가올 때 소리와 화면이 어떻게 달라지는지 살핀다.</p></article>
+<article><small>09:35 — 10:00</small><h3>문을 지나 나무 쪽으로</h3><p>실내를 벗어나 나무 아래에 선다. 헤드셋 속 파도와 바깥에서 스며드는 잎 소리가 서로 닮아가는 순간을 듣는다.</p></article>
+<article><small>10:00 — 11:00</small><h3>헤드셋을 벗는 1분</h3><p>도우미가 나뭇잎을 가리킨다. 헤드셋을 벗고 잎 사이로 드나드는 빛을 바라본다. 마지막 60초는 그 자리에 있는 소리로 남긴다.</p></article></div>
+<p>현재 세 팀의 동선을 시험 중이다. D-Cave, 드라마센터, 심재순관이 후보이며 장소와 시간은 현장 검토 후 정한다.</p></section>
+<section id="lab"><div class="index">03　온라인 체험</div><br><h2>같은 장면을 두 번 들어보기</h2>
+<p>리허설에서 H11을 선택하고 ‘소리 켜기’를 누른다. 시간을 멈춘 채 A와 B를 바꿔 보자. A에서는 서로 가까울수록 소리가 겹치고 B에서는 더 자주 사라진다.</p>
+<div class="links"><a href="live.html"><small>01　/　SOUND</small><h3>9인 리허설</h3><p>팀 사이 거리와 개인의 청취, 공용 모니터를 한 화면에서 비교한다.</p></a>
+<a href="indoor.html"><small>02　/　SPACE</small><h3>실내 1인칭 걷기</h3><p>후보 공간을 걸으며 벽과 출입문이 신호에 미치는 영향을 가정해 본다.</p></a>
+<a href="field.html"><small>03　/　SIGNAL</small><h3>비콘 배치도</h3><p>평면과 입체 보기에서 3개, 6개, 8개 배치를 비교한다.</p></a></div>
+<p>현재 공개한 소리는 테스트용 합성 환경음이다. 도면과 신호 세기는 가상 조건이며 실제 관람 안내나 측정 결과로 사용할 수 없다.</p></section>
+<section id="archive"><div class="row"><div class="index">04　제작 이미지</div><small>12 IMAGES　 /　 누르면 확대</small></div><br><h2>귀에 닿는 장치에서 공간까지</h2>
+<p>헤드셋 NM01의 반투명 덮개 안에는 두 겹의 그릴이 있다. 오른쪽에는 회로를, 왼쪽에는 작은 팬을 배치했다. 내부 수납과 착용감을 살피기 위한 3D 시안이다.</p>
+<div class="gallery"><figure><button><img loading="lazy" src="images/NM01.jpg" alt="NM01 · 헤드셋">01　NM01 · 헤드셋 ＋</button></figure>
+<figure><button><img loading="lazy" src="images/NM01-Exploded.jpg" alt="분해도">02　분해도 ＋</button></figure>
+<figure><button><img loading="lazy" src="images/Right.jpg" alt="오른쪽 회로">03　오른쪽 회로 ＋</button></figure>
+<figure><button><img loading="lazy" src="images/Left.jpg" alt="왼쪽 팬">04　왼쪽 팬 ＋</button></figure>
+<figure><button><img loading="lazy" src="images/Indoor.jpg" alt="실내 후보 세 곳">05　실내 후보 세 곳 ＋</button></figure>
+<figure><button><img loading="lazy" src="images/Campus-8.jpg" alt="비콘 여덟 개">06　비콘 여덟 개 ＋</button></figure>
+<figure><button><img loading="lazy" src="images/Campus-8-plan.jpg" alt="비콘 평면도">07　비콘 평면도 ＋</button></figure>
+<figure><button><img loading="lazy" src="images/Namsan.jpg" alt="캠퍼스 모형">08　캠퍼스 모형 ＋</button></figure>
+<figure><button><img loading="lazy" src="images/Namsan-plan.jpg" alt="캠퍼스 평면">09　캠퍼스 평면 ＋</button></figure>
+<figure><button><img loading="lazy" src="images/angle.jpg" alt="PCB 사시도">10　PCB 사시도 ＋</button></figure>
+<figure><button><img loading="lazy" src="images/board.jpg" alt="PCB 배치">11　PCB 배치 ＋</button></figure>
+<figure><button><img loading="lazy" src="images/view.jpg" alt="기판 렌더">12　기판 렌더 ＋</button></figure></div></section>
+<section id="join" class="split"><div class="index">05　참여</div><div><h2>함께 만드는 나모아레</h2>
+<p>어느 장면에서 잎 소리가 바다처럼 들렸는지, 혹은 들리지 않았는지 기록해 주세요. 실험 조건과 함께 GitHub에 남겨 주시면 다음 리허설에 참고하겠습니다.</p>
+<div class="extra"><a class="under" href="https://github.com/acornriver/Namoare/issues/new">관찰 기록 남기기 ↗</a><a class="under" href="https://github.com/acornriver/Namoare/blob/main/CONTRIBUTING.md">팀 기여 방법 ↗</a><a class="under" href="https://github.com/acornriver/Namoare">소스 코드 ↗</a></div>
+<details><summary style="margin-top:24px;cursor:pointer">제작 자료</summary><div class="extra"><a class="under" href="teams.html">3팀 운영안</a><a class="under" href="buy.html">부품 견적</a><a class="under" href="https://github.com/acornriver/Namoare/blob/main/hardware/generated/sheet.pdf">회로도</a></div></details></div></section>
+<footer><span>NAMOARE　 /　 2026 — 2027</span><a href="https://www.openstreetmap.org/copyright">배치도 참고 © OpenStreetMap contributors · ODbL</a><a href="#">맨 위로 ↑</a></footer></main>
+<dialog><img alt=""><nav><button id="prev">← 이전</button><span></span><button id="next">다음 →</button><button id="dismiss">닫기 ×</button></nav></dialog>
+<script>
+const el=id=>document.getElementById(id),canvas=el('light'),c=canvas.getContext('2d')
+function paint(){
+ let w=canvas.width=canvas.clientWidth*1.5,h=canvas.height=canvas.clientHeight*1.5,k=+el('loss').value/100
+ el('val').value=Math.round(k*100)+'%'
+ let seed=438,r=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ c.fillStyle='#172b21';c.fillRect(0,0,w,h)
+ for(let i=0;i<430;i++){
+ let x=w*(.12+r()),y=h*r(),a=r()*6,b=r()*w*.112
+ c.beginPath();c.ellipse(x,y,b,b*.35,a,0,Math.PI*2);c.fillStyle=['#385640','#5e7950','#253d2d','#8ca86a','#c4d998'][i%5];c.fill()
+ }
+ let size=Math.max(7,Math.floor(w/156))
+ for(let x=0;x<w;x+=size)for(let y=0;y<h;y+=size){
+ let v=Math.sin(x*.024+y*.016)+Math.cos(x*.014-y*.033)+Math.sin((x+y)*.062),p=r()
+ if(p<k){c.fillStyle='#11231c';c.fillRect(x,y,size,size)}
+ else if(v>1.3){c.fillStyle=p>.77?'#f6f7db':'#d4fba5';c.fillRect(x,y,size-1,size-1)}
+ }
+}
+paint();el('loss').oninput=paint;window.onresize=paint
+const imgs=[...document.querySelectorAll('figure img')],d=document.querySelector('dialog'),big=d.querySelector('img')
+let pos=0
+function show(i){pos=(i+imgs.length)%imgs.length;big.src=imgs[pos].src;big.alt=imgs[pos].alt;d.querySelector('span').textContent=(pos+1)+' / '+imgs.length+'　'+big.alt;if(!d.open)d.showModal()}
+imgs.forEach((x,i)=>x.parentNode.onclick=()=>show(i));el('prev').onclick=()=>show(pos-1);el('next').onclick=()=>show(pos+1);el('dismiss').onclick=()=>d.close()
+d.onkeydown=e=>{if(e.key==='ArrowLeft')show(pos-1);if(e.key==='ArrowRight')show(pos+1)}
+</script></body></html>

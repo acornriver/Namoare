@@ -1,0 +1,242 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>NAMOARE · 남산 실내 산책</title>
+<style>
+*{box-sizing:border-box}body{background:#101b1c;color:#e5eeeb;margin:0 auto;padding:2vw;max-width:1720px;font:14px/1.55 system-ui,sans-serif}header,nav,label,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,label,.row{justify-content:space-between}header{padding:0 0 16px}b,strong{color:#c5f399}header b{font:700 22px monospace;letter-spacing:3px}main{display:grid;grid-template-columns:1fr 325px;gap:16px}article{min-width:0}aside,.panel,button,select{border:1px solid #364647;background:#192829;color:inherit;border-radius:9px;padding:14px}button,select{padding:8px 11px;font:inherit;cursor:pointer}button:hover,.active,#play{color:#12201a;background:#c5f399}input{accent-color:#b4e98a;max-width:100%}#frame{position:relative;height:clamp(390px,59vh,850px);overflow:hidden;border-radius:12px;background:#bed7d9}#world{width:100%;height:100%;touch-action:none;cursor:grab}#mini,#here,#cue{position:absolute;background:#112524e8;border-radius:8px;pointer-events:none}#mini{right:14px;bottom:14px;width:144px}#here{left:14px;top:14px;padding:10px 15px;font-size:16px}#cue{bottom:16px;left:14px;padding:8px 12px;max-width:58%}small,p,footer{color:#a6bcba;font-size:13px}h3{margin:0 0 10px;font-size:16px}nav{margin:10px 0}#time{width:100%;margin:16px 0}#clock,output,td{font:14px monospace;font-variant-numeric:tabular-nums}#clock{font-size:19px}.panel{margin-top:12px}table{width:100%;border-collapse:collapse;text-align:right}th,td{padding:6px 3px;border-bottom:1px solid #344546}th{font-size:12px;color:#acc1bc}tr>*:first-child{text-align:left}td:last-child{color:#ffbe89}td:nth-child(3){color:#c5f399}label{margin:9px 0}label input[type=range]{width:44%}summary{cursor:pointer}footer{padding:14px 0}a{color:inherit}.key{color:#ffca90}#stops button{font-size:13px}button{touch-action:manipulation}
+@media(max-width:880px){main{grid-template-columns:1fr}#frame{height:50vh;min-height:325px}#mini{width:105px}body{padding:12px}#cue{font-size:12px}}
+</style>
+<header><b>NAMOARE</b><span>남산　/　실내 산책</span><small>동선 실험　·　가상 건축 및 신호 모델</small></header>
+<main><article><nav style="margin-top:0"><select id="room" aria-label="실내 공간"><option value="0">D-Cave · 블랙박스</option><option value="1">드라마센터 · 객석 둘레</option><option value="2">심재순관 · 가벽 전시안</option></select><button id="free">자유 이동</button><button id="tour">안내 동선</button></nav><p id="note"></p><div id="frame"><canvas id="world"></canvas><div id="here"></div><canvas id="mini" width="340" height="410"></canvas><div id="cue"></div></div>
+<div class="panel"><div class="row"><nav><button id="play">▶ 자동 걷기</button><select id="speed"><option value="1">1배</option><option value="5">5배</option><option value="20" selected>20배</option></select><button id="back">← 1 m</button><button id="next">1 m →</button><button id="front">시선 복귀</button></nav><span id="clock"></span></div>
+<input id="time" aria-label="동선 시간" type="range" min="0" max="660" step=".01">
+<nav id="stops"></nav><small>드래그로 시선 이동 · 자유 이동은 WASD / 방향키 · 안내 동선은 W/S로 전후 이동 · 나무 아래는 마지막 장면</small></div>
+<div class="panel"><h3>안내 동선을 따라 본 수신 변화　<small>최강 신호 · 거리 기준</small></h3><canvas id="graph" width="1200" height="144" style="width:100%;height:92px;cursor:pointer"></canvas>
+<small>회색 점선　거리만 적용　 /　<b>연두　선택한 조건</b>　 /　<span class="key">주황　판정 기준</span>　 /　그래프 클릭으로 이동</small></div></article>
+<aside><div class="row"><h3>02　차폐 실험</h3><select id="count" aria-label="비콘 수"><option>3</option><option selected>6</option><option>8</option></select></div>
+<nav><button id="block">차폐 켬</button><button id="door">유리문 닫힘</button></nav>
+<div id="ranges"></div><p id="result"></p>
+<table><thead><tr><th>ID</th><th>거리만</th><th>적용 후</th><th>벽/문/층</th></tr></thead><tbody id="read"></tbody></table>
+<p>단위 dBm · 오른쪽 숫자는 직선 경로가 통과한 면의 수야. <b>B08</b>은 상부 층판 위에 둔 가상 비콘이야.</p>
+<nav><button id="test">층간 실험 B08</button><button id="reset">기본값</button></nav>
+<details open><summary>가정과 한계</summary><p>세 공간을 공통 24 × 22 m 가상 무대에 구성했어. 벽과 가벽, 천장, 출구, 나무는 가정이야. 안내 동선은 닫힌 문도 통과하고 자유 이동은 실내로 제한해. 1 m에서 −45 dBm, 거리 10배마다 24 dB 감소로 두고 통과한 면별 손실을 빼. 1 m 안은 같은 값으로 처리해. 기준 이상이면 수신으로 표시해.</p><p>벽체 재질, 반사, 인체 차폐, 패킷 손실은 실측하지 않았어. 두 신호가 함께 잡혀도 무선 충돌을 의미하지 않아. 앞선 원형 반경 비교와 계산 방식이 달라.</p></details></aside></main>
+<footer>서울예술대학교 남산캠퍼스 · 실내 연출 스터디 · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors / ODbL</a> · 현장 통행 안내용이 아님</footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),pi=Math.PI,clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),mix=(a,b,t)=>a+(b-a)*t,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),lerp=(a,b,t)=>a.map((x,i)=>mix(x,b[i],t))
+let path,bs,L,walls,blocks,slab,room=0,free=false,person,heading=0
+function layout(k){
+ room=k;free=false
+ let routes=[
+ [[3,19],[3,11],[4,4],[12,4],[21,4],[21,12],[14,12],[11,16],[12,20]],
+ [[3,19],[2,14],[2,6],[6,4.8],[12,4.8],[21,5],[22.9,14],[20,18],[12,20]],
+ [[3,19],[3,10],[3,4],[11,4],[11,17],[20,17],[20,4],[20,19],[12,20]]]
+ path=routes[k].map((p,i)=>({p,time:[0,46,110,184,258,335,410,486,560][i]}))
+ path.push({p:[12,22],time:575},{p:[12,26],time:600},{p:[12,26],time:660})
+ L=0;path.forEach((a,i)=>a.s=L+=i?dist(a.p,path[i-1].p):0)
+ bs=[[2,18],[4,2],[21,2],[15,5],[23,13],[14,19],[1,11],[3,18,5.1]].map(([x,y,z=1.7])=>[x,y,z])
+ blocks=[[[0,0],[24,0],[24,22],[0,22]]]
+ walls=[];let add=(a,b,h=7,glass=false)=>walls.push({a,b,h,glass})
+ add([0,0],[24,0]);add([24,0],[24,22]);add([24,22],[14,22]);add([14,22],[10,22],7,true);add([10,22],[0,22]);add([0,22],[0,0])
+ function box(poly,h){blocks.push(poly);poly.forEach((a,i)=>add(a,poly[(i+1)%poly.length],h))}
+ if(!k){box([[7,8],[10,8],[10,14],[7,14]],3);box([[15,7],[18,7],[18,9],[15,9]],2.8)}
+ if(k===1){box([[5,0.2],[19,0.2],[19,2.5],[15,2.5],[14,3.5],[10,3.5],[9,2.5],[5,2.5]],.78)
+ for(let i=0;i<7;i++)for(let j=0;j<12;j++){
+ let pt=(r,a)=>[12+r*Math.sin(a),2+r*Math.cos(a)]
+ let a=(j-6)*.13+.012,b=a+.108,r=6+i*1.2
+ box([pt(r,a),pt(r,b),pt(r+.82,b),pt(r+.82,a)],.72+i*.13)
+ }}
+ if(k===2){add([7,7],[7,22],3.2);add([16,0],[16,14],3.2)}
+ slab=[[0,0],[4.5,0],[4.5,22],[0,22]]
+ $('note').textContent=['복층 블랙박스를 가정한 설치안 · 두 설치물 사이를 지나 출구로 이동','기록 도면의 돌출 무대와 부채꼴 객석을 단순화 · 로비에서 무대 앞으로 이동','전시층 한 곳에 가벽 두 장을 둔 가상 배치 · 굽은 복도를 통과'][k]+'　/　실측 전'
+}
+function at(key,n){let i=path.findIndex(a=>a[key]>=n);if(i<=0)return path[i===0?0:path.length-1];let a=path[i-1],b=path[i],f=(n-a[key])/(b[key]-a[key]);return {time:mix(a.time,b.time,f),p:lerp(a.p,b.p,f),s:mix(a.s,b.s,f)}}
+const cross=(x,y,u,v)=>x*v-y*u
+function cut(a,b,c,d){let x=b[0]-a[0],y=b[1]-a[1],u=d[0]-c[0],v=d[1]-c[1],m=cross(x,y,u,v);if(Math.abs(m)<1e-9)return -1;let i=c[0]-a[0],j=c[1]-a[1],t=cross(i,j,u,v)/m,q=cross(i,j,x,y)/m;return q>=0&&q<1&&t>0&&t<1?t:-1}
+function inside([x,y],poly){let yes=false;poly.forEach(([u,v],i)=>{let [a,b]=poly[(i+1)%poly.length];if((v>y)!=(b>y)&&x<u+(y-v)*(a-u)/(b-v))yes=!yes});return yes}
+let cfg={};const defaults={wall:10,glass:4,floor:16,limit:-72}
+function radio(p,b){
+ let w=0,g=0,f=0
+ for(let face of walls){let t=cut(p,b,face.a,face.b);if(t<0)continue;let z=mix(1.6,b[2],t);if(z>face.h)continue;if(face.glass&&z<2.8){if(!cfg.open)g++}else w++}
+ if(b[2]>3.5&&inside(lerp(p,b,1.9/(b[2]-1.6)),slab))f++
+ let raw=-45-24*Math.log10(Math.max(1,Math.hypot(dist(p,b),b[2]-1.6)))
+ return {raw,v:raw-(cfg.block?w*cfg.wall+g*cfg.glass+f*cfg.floor:0),w,g,f}
+}
+const sample=p=>bs.slice(0,cfg.n).map(b=>radio(p,b))
+const cv=$('world'),gl=cv.getContext('webgl',{antialias:true}),verts=[]
+function tri(a,b,c,col){for(let p of [a,b,c])verts.push(...p,...col)}
+function quad(a,b,c,d,col){tri(a,b,c,col);tri(c,d,a,col)}
+const tint=(c,t)=>c.map(x=>x*t)
+function strip(a,b,z,h,c){quad([...a,z],[...b,z],[...b,h],[...a,h],c)}
+function rod(a,b,r,c,z=.025){let d=dist(a,b);if(d<.001)return;let x=r*(a[1]-b[1])/d,y=r*(b[0]-a[0])/d;quad([a[0]+x,a[1]+y,z],[a[0]-x,a[1]-y,z],[b[0]-x,b[1]-y,z],[b[0]+x,b[1]+y,z],c)}
+function disk([x,y],r,z,col){for(let i=0;i<32;i++){let k=i*pi/16;tri([x,y,z],[x+r*Math.cos(k),y+r*Math.sin(k),z],[x+r*Math.cos(k+pi/16),y+r*Math.sin(k+pi/16),z],col)}}
+let seed=123
+function rnd(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+function build(){
+ verts.length=0;seed=17
+ const dark=[.115,.185,.215],sun=[.94,.67,.33],light=[.93,.98,.91]
+ function plane(poly,z,col){for(let i=1;i<poly.length-1;i++)tri([...poly[0],z],[...poly[i],z],[...poly[i+1],z],col)}
+ plane([[-40,-40],[80,-40],[80,80],[-40,80]],-.01,[.56,.62,.5])
+ plane(blocks[0],0,room===0?[.16,.19,.21]:[.51,.48,.44]);plane(blocks[0],7,dark)
+ plane(slab,3.5,[.26,.34,.34]);strip([4.5,0],[4.5,22],3.5,3.82,dark)
+ for(let y=1;y<22;y+=3){rod([0,y],[24,y],.13,dark,6.87);for(let x=6;x<24;x+=5)rod([x,y],[x+2.5,y],.055,light,6.84);rod([.25,y],[3.9,y],.05,light,3.46)}
+ for(let i=1;i<24;i++){rod([i,0],[i,22],.009,dark,.005);if(i<22)rod([0,i],[24,i],.009,dark,.005)}
+ for(let {a,b,h,glass} of walls){
+ let d=dist(a,b),normal=[(a[1]-b[1])/d,(b[0]-a[0])/d],off=(u,r)=>lerp(a,b,u).map((x,i)=>x+normal[i]*r)
+ let col=tint(h<2?[.28,.25,.28]:[[.135,.165,.2],[.68,.55,.45],[.86,.85,.78]][room],.75+.25*rnd())
+ strip(a,b,glass?2.9:0,h,col)
+ if(glass){
+ if(!cfg.open){for(let j=0;j<22;j++)strip(a,b,j*.13,j*.13+.032,[.38,.63,.68]);strip(off(.49,0),off(.51,0),0,2.9,dark)}
+ strip(off(0,.02),off(1,.02),2.95,3.06,sun)
+ }else if(h>2){
+ for(let sign of [-1,1]){
+ strip(off(0,.01*sign),off(1,.01*sign),.03,.16,dark)
+ if(d>2.5)for(let i=0;i<Math.floor(d/4+.5);i++){
+ let q=(i+.5)/Math.floor(d/4+.5)
+ strip(off(q-.88/d,.02*sign),off(q+.88/d,.02*sign),.85,2.26,[.07,.11,.13])
+ for(let j=0;j<36;j++){let r=q+1.48*(rnd()-.5)/d,z=.94+rnd()*1.15
+ strip(off(r,.03*sign),off(r+.08/d,.03*sign),z,z+.065+rnd()*.07,rnd()>.2?light:sun)}
+ }}
+ }}
+ for(let poly of blocks.slice(1))plane(poly,walls.find(w=>w.a===poly[0]).h,[.29,.34,.35])
+ for(let [x,y] of [[10.7,26.4],[13.7,27],[9,24],[15,24]]){
+ for(let i=0;i<8;i++){let pt=t=>[x+.19*Math.sin(t),y+.19*Math.cos(t)];strip(pt(i*pi/4),pt((i+1)*pi/4),0,5,tint([.29,.24,.18],.6+rnd()*.5))}
+ for(let j=0;j<290;j++){
+ let t=rnd()*pi*2,r=3.45*Math.sqrt(rnd()),u=x+r*Math.cos(t),v=y+r*Math.sin(t),z=4.3+2.6*rnd()-r*.29,s=.14+.37*rnd()
+ quad([u-s,v-s,z],[u+s,v-s,z+.17],[u+s,v+s,z+.03],[u-s,v+s,z-.14],tint(j%4?[.29,.48,.25]:[.69,.77,.33],.45+rnd()*.7))
+ }}
+ for(let i=1;i<path.length;i++)rod(path[i-1].p,path[i].p,.045,[.94,1,.61])
+ for(let i=0;i<L;i+=1.6)disk(at('s',i).p,.105,.03,[.99,1,.85])
+ for(let [i,[x,y]] of bs.slice(0,cfg.n).entries()){
+ if(i===7)continue
+ disk([x,y],.34,.04,dark);disk([x,y],.27,.05,sun)
+ for(let j=0;j<6;j++){let pt=t=>[x+.055*Math.cos(t),y+.055*Math.sin(t)];strip(pt(j*pi/3),pt((j+1)*pi/3),0,1.56,dark);strip(pt(j*pi/3),pt((j+1)*pi/3),1.56,1.76,sun)}
+ }
+ if(gl)gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW)
+}
+let program
+if(gl){
+ program=gl.createProgram()
+ function shader(kind,src){let s=gl.createShader(kind);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(program,s)}
+ shader(gl.VERTEX_SHADER,`attribute vec3 pos,col;uniform vec3 eye;uniform vec4 rot;uniform float aspect;varying vec3 color;
+ void main(){vec3 a=pos-eye;float f=dot(a.xy,rot.xy);float x=dot(a.xy,vec2(-rot.y,rot.x));float z=f*rot.z+a.z*rot.w;float y=a.z*rot.z-f*rot.w;
+ gl_Position=vec4(1.36*x/aspect,1.36*y,1.0006*z-0.1,z);color=mix(col,vec3(.76,.85,.85),clamp(z/72.,0.,.94));}`)
+ shader(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 color;void main(){gl_FragColor=vec4(color,1.);}')
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+ gl.useProgram(program);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
+ for(let [i,name] of ['pos','col'].entries()){let loc=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,24,i*12)}
+ gl.enable(gl.DEPTH_TEST);gl.clearColor(.73,.85,.9,1)
+}
+function view(p,yaw,pitch){
+ let w=Math.round(cv.clientWidth*Math.min(devicePixelRatio,1.6)),h=Math.round(cv.clientHeight*Math.min(devicePixelRatio,1.6));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ if(!gl)return cpu(p,yaw,pitch,w,h)
+ gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+ let uni=k=>gl.getUniformLocation(program,k)
+ gl.uniform3f(uni('eye'),...p,1.6);gl.uniform4f(uni('rot'),Math.cos(yaw),Math.sin(yaw),Math.cos(pitch),Math.sin(pitch));gl.uniform1f(uni('aspect'),w/h)
+ gl.drawArrays(gl.TRIANGLES,0,verts.length/6)
+}
+function cpu(p,yaw,pitch,w,h){
+ const c=cv.getContext('2d');c.clearRect(0,0,w,h);const co=Math.cos(yaw),si=Math.sin(yaw),u=Math.cos(pitch),v=Math.sin(pitch),list=[]
+ for(let i=0;i<verts.length;i+=18){
+ let pts=[],out=[]
+ for(let j=i;j<i+18;j+=6){let x=verts[j]-p[0],y=verts[j+1]-p[1],z=verts[j+2]-1.6,f=x*co+y*si;pts.push([y*co-x*si,z*u-f*v,f*u+z*v])}
+ for(let j=0;j<3;j++){let a=pts[j],b=pts[(j+1)%3];if(a[2]>=.05)out.push(a);if((a[2]>=.05)!=(b[2]>=.05))out.push(lerp(a,b,(.05-a[2])/(b[2]-a[2])))}
+ if(out.length<3)continue
+ let screen=out.map(([x,y,z])=>[w/2+.68*h*x/z,h/2-.68*h*y/z])
+ if(screen.every(a=>a[0]<0)||screen.every(a=>a[0]>w)||screen.every(a=>a[1]<0)||screen.every(a=>a[1]>h))continue
+ list.push([out.reduce((s,a)=>s+a[2],0)/out.length,screen,'rgb('+verts.slice(i+3,i+6).map(x=>Math.round(x*255))+')'])
+ }
+ for(let [,pts,col] of list.sort((a,b)=>b[0]-a[0])){c.fillStyle=col;c.beginPath();for(let a of pts)c.lineTo(...a);c.fill()}
+}
+let t=0,playing=false,turn=0,look=0,drag=null,keys={},prev=0,curve=[]
+const stopList=[[0,'실내 시작'],[110,'첫 구역'],[258,'안쪽'],[410,'회귀'],[560,'출구 앞'],[575,'야외 전환'],[600,'나무 아래']]
+function jump(n,reset=true){free=false;playing=false;t=clamp(n,0,660);if(reset)turn=look=0;draw()}
+function step(d){if(turn===pi)turn=0;let s=clamp(at('time',t).s+d,0,L);jump(s===L?600:at('s',s).time,false)}
+function toggle(){free=false;if(!playing)turn=look=0;if(t>=660)t=0;playing=!playing;draw()}
+function configure(){
+ $('block').textContent='차폐 '+(cfg.block?'켬':'끔');$('block').classList.toggle('active',cfg.block)
+ $('door').textContent='유리문 '+(cfg.open?'열림':'닫힘')
+ $('count').value=cfg.n
+ for(let k in defaults){$(k).value=cfg[k];$(k+'Out').textContent=cfg[k]+(k==='limit'?' dBm':' dB')}
+ curve=Array.from({length:301},(_,i)=>{let r=sample(at('s',L*i/300).p);return ['raw','v'].map(k=>Math.max(...r.map(a=>a[k])))})
+ build();draw()
+}
+function reset(){cfg={...defaults,block:true,open:false,n:6};configure()}
+const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0')
+function draw(){
+ let {p,s}=at('time',t),a=at('s',Math.max(0,s-.95)).p,b=at('s',Math.min(L,s+.95)).p,yaw=Math.atan2(b[1]-a[1],b[0]-a[0])+turn,pitch=clamp(-.14+look+1.35*clamp((t-597)/3,0,1),-1.46,1.49)
+ if(free){p=person;yaw=heading+turn;pitch=clamp(look-.12,-1.45,1.45)}
+ view(p,yaw,pitch)
+ $('free').classList.toggle('active',free);$('tour').classList.toggle('active',!free)
+ $('here').textContent=free?'실내 · 자유 이동':stopList.filter(x=>x[0]<=t).pop()[1]+'　/　'+s.toFixed(1)+' m'
+ $('play').textContent=playing?'Ⅱ 정지':t===660?'↻ 다시 걷기':'▶ 자동 걷기'
+ $('time').value=t;$('clock').textContent=free?'실내 탐색':fmt(t)+' / 11:00'
+ let data=sample(p),n=data.filter(a=>a.v>=cfg.limit).length
+ $('cue').textContent=!free&&t>=600?(t===660?'관람 종료':'헤드셋을 벗고 나뭇잎 바라보기 · '+Math.ceil(660-t)+'초'):n===0?'수신 공백':n===1?'단일 수신':'신호 중첩 · '+n+'개'
+ $('result').textContent='현재 '+n+'개 수신 · 최강 '+Math.max(...data.map(a=>a.v)).toFixed(1)+' dBm'
+ $('read').innerHTML=data.map((r,i)=>'<tr><td style="color:'+(r.v>=cfg.limit?'#c5f399':'#94a3a5')+'">B0'+(i+1)+'</td><td>'+r.raw.toFixed(1)+'</td><td>'+r.v.toFixed(1)+'</td><td>'+[r.w,r.g,r.f].join(' / ')+'</td></tr>').join('')
+ let c=$('mini').getContext('2d');c.clearRect(0,0,340,410)
+ function line(pts,col,w,fill){c.beginPath();for(let v of pts)c.lineTo(...v);if(fill){c.fillStyle=fill;c.fill()}c.lineWidth=w;c.strokeStyle=col;c.stroke()}
+ let xy=([x,y])=>[x*13+14,y*13+22]
+ for(let poly of blocks)line([...poly,poly[0]].map(xy),'#728481',1.4,'#34494b')
+ for(let w of walls)if(w.h>=2)line([xy(w.a),xy(w.b)],"#a1bbb9",2)
+ let door=walls.find(x=>x.glass);line([xy(door.a),xy(door.b)],cfg.open?'#91e4ff':'#efab64',5)
+ line(path.map(a=>xy(a.p)),'#e3f3d9',3)
+ let [x,y]=xy(p)
+ for(let [i,r] of data.entries()){
+ let [u,v]=xy(bs[i]);line([[x,y],[u,v]],r.v>=cfg.limit?'#bee799ad':'#fd935852',2)
+ c.fillStyle='#ffbd7a';c.beginPath();c.arc(u,v,6,0,2*pi);c.fill();c.font='bold 20px monospace';c.fillText(i+1,u+7,v-6)}
+ line([[x,y],...[yaw-.54,yaw+.54].map(d=>[x+47*Math.cos(d),y+47*Math.sin(d)])],'#b7ec9f',1,'#bbef8f52')
+ c.fillStyle='white';c.beginPath();c.arc(x,y,8,0,2*pi);c.fill()
+ c=$('graph').getContext('2d');c.clearRect(0,0,1200,144)
+ let Y=r=>clamp((-r-35)*1.46,3,140)
+ line([[0,Y(cfg.limit)],[1200,Y(cfg.limit)]],'#ffbe89',2)
+ c.setLineDash([9,7]);line(curve.map((r,i)=>[i*4,Y(r[0])]),'#94a6aa',3);c.setLineDash([])
+ line(curve.map((r,i)=>[i*4,Y(r[1])]),'#b7eb99',4)
+ if(!free)line([[s/L*1199,0],[s/L*1199,144]],'white',4)
+}
+for(let [k,label] of Object.entries({wall:'벽체',glass:'유리문',floor:'층판',limit:'판정 기준'})){
+ $('ranges').insertAdjacentHTML('beforeend','<label>'+label+'<input type=range id="'+k+'" min="'+(k==='limit'?-100:0)+'" max="'+(k==='limit'?-45:35)+'"><output id="'+k+'Out"></output></label>')
+ $(k).oninput=e=>{cfg[k]=+e.target.value;configure()}
+}
+for(let [n,name] of stopList){let b=document.createElement('button');b.textContent=name;b.onclick=()=>{jump(n);};$('stops').append(b)}
+$('play').onclick=toggle;$('next').onclick=()=>step(1);$('back').onclick=()=>step(-1);$('front').onclick=()=>jump(t)
+$('time').oninput=e=>jump(+e.target.value)
+$('graph').onclick=e=>jump(at('s',L*e.offsetX/$('graph').clientWidth).time)
+$('block').onclick=()=>{cfg.block=!cfg.block;configure()}
+$('door').onclick=()=>{cfg.open=!cfg.open;configure()}
+$('count').onchange=e=>{cfg.n=+e.target.value;configure()}
+$('reset').onclick=reset;$('test').onclick=()=>{cfg.n=8;cfg.block=true;jump(0);configure()}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,turn,look]}
+cv.onpointermove=e=>{if(drag){turn=drag[2]-(e.clientX-drag[0])*.006;look=drag[3]+(e.clientY-drag[1])*.006;draw()}}
+cv.onpointercancel=cv.onpointerup=()=>drag=null
+function clearAt(p){
+ if(p[0]<.27||p[0]>23.73||p[1]<.27||p[1]>21.73)return false
+ for(let {a,b} of walls){
+ let dx=b[0]-a[0],dy=b[1]-a[1],u=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy),0,1)
+ if(dist(p,lerp(a,b,u))<.26)return false
+ }
+ return !blocks.slice(1).some(poly=>inside(p,poly))
+}
+function walk(f,l){
+ let a=heading+turn,dx=f*Math.cos(a)-l*Math.sin(a),dy=f*Math.sin(a)+l*Math.cos(a)
+ if(clearAt([person[0]+dx,person[1]]))person[0]+=dx
+ if(clearAt([person[0],person[1]+dy]))person[1]+=dy
+ draw()
+}
+$('room').onchange=e=>{layout(+e.target.value);t=turn=look=0;playing=false;configure();e.target.blur()}
+$('free').onclick=()=>{if(free)return;playing=false;let q=at('time',Math.min(560,t)),p=at('s',q.s+.25).p;person=q.p.slice();heading=Math.atan2(p[1]-person[1],p[0]-person[0]);turn=look=0;free=true;draw()}
+$('tour').onclick=()=>jump(t)
+$('next').onclick=()=>free?walk(.2,0):step(1)
+$('back').onclick=()=>free?walk(-.2,0):step(-1)
+$('front').onclick=()=>{turn=look=0;draw()}
+window.onkeydown=e=>{if(['INPUT','SELECT'].includes(e.target.tagName)&&!e.code.startsWith('Key'))return
+ if(e.code==='Space'){if(e.target.tagName==='BUTTON')return;e.preventDefault();if(!e.repeat)toggle()}
+ if(['KeyW','ArrowUp','KeyS','ArrowDown','KeyA','KeyD','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();keys[e.code]=1;playing=false}}
+window.onkeyup=e=>delete keys[e.code];window.onblur=()=>{keys={};playing=false;draw()};window.onresize=draw
+function tick(ms){let dt=Math.min(.15,(ms-prev)/1000);prev=ms
+ let dir=Number(!!(keys.KeyW||keys.ArrowUp))-Number(!!(keys.KeyS||keys.ArrowDown))
+ let side=Number(!!(keys.KeyD||keys.ArrowRight))-Number(!!(keys.KeyA||keys.ArrowLeft))
+ if(free&&(dir||side)){let d=1.55*dt/Math.hypot(dir,side);walk(dir*d,side*d)}
+ else if(dir)step(dir*dt*1.7)
+ else if(playing){t=Math.min(660,t+dt*Number($('speed').value));if(t===660)playing=false;draw()}
+ requestAnimationFrame(tick)}
+layout(0);reset();requestAnimationFrame(tick)
+</script></html>

@@ -1,0 +1,325 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAMOARE　/　남산 필드 스터디 02</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f5ef;color:#193b34;margin:0;font:14px/1.55 system-ui,sans-serif}main{max-width:1500px;margin:auto;padding:22px 3vw}header,nav,.line,label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.line,label{justify-content:space-between}h1{font:normal clamp(32px,4vw,52px) monospace;letter-spacing:-.08em;margin:0}h2{font-size:18px;letter-spacing:-.04em;margin:0 0 10px}small,p,footer{font-size:12.5px;color:#50665d}button,select,.up,input[type=number]{font:inherit;color:inherit;border:1px solid #b0c2b9;border-radius:8px;padding:7px 11px;background:#fff9;cursor:pointer}button.on,button:hover,.up:hover{background:#154d43;color:white}button:disabled{opacity:.45;cursor:default}.up{display:inline-block}input[type=range]{accent-color:#177566;min-width:65px;flex:1}input[type=number]{width:72px}input[type=checkbox]{accent-color:#177566}section{display:grid;grid-template-columns:minmax(0,1fr) 355px;gap:20px;margin:18px 0}article{position:relative;align-self:start;background:#e6ebe2;border-radius:12px;overflow:hidden;position:sticky;top:8px}canvas{width:100%;height:clamp(490px,66vh,820px);display:block;touch-action:none;cursor:crosshair}#titlebar{border-top:1px solid #bfcbc1;padding-top:12px;margin-top:12px}article nav{padding:10px 14px}#hint{background:#153e36;color:#edf8ef;padding:10px 14px;font-size:13px}aside{min-width:0}aside nav{margin:10px 0}hr{border:none;border-top:1px solid #c9d3cb;margin:15px 0}.note{padding:11px 13px;background:#e0ede4;border-radius:8px;margin:10px 0;font-size:13px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:7px 4px;text-align:right;border-bottom:1px solid #cfdbd0;font-size:13px}td:first-child,th:first-child{text-align:left}tr.chosen{background:#cce6d5}label{margin:10px 0}a{color:inherit}summary{cursor:pointer;font-weight:600}details{padding:11px 0;border-top:1px solid #c9d3cb}#field{display:none}.ramp{height:9px;background:linear-gradient(90deg,#5143aa,#358fc3,#1cb799,#ebbc47,#ed6950);border-radius:9px}#msg{color:#9b4122;font-weight:bold}#counter{font:600 22px monospace}#list{max-height:170px;overflow:auto}#keys{display:flex;gap:10px;flex-wrap:wrap;padding:0 14px 12px;font-size:12px}#active{width:100%}#source{font-size:12px}button,select,input,.up{max-width:100%}
+@media(max-width:900px){section{grid-template-columns:1fr}article{position:relative;top:0}canvas{height:51vh;min-height:360px}main{padding:12px}body{font-size:13px}article nav{padding:8px}button,select,.up{padding:6px 9px}#keys{font-size:11px}header small{display:none}}
+</style><main>
+<header><h1>NAMOARE</h1><div>남산캠퍼스　/　공간과 전파　02<br><small>서울예술대학교 · 소파로 138　　사전 검토용</small></div></header>
+<div id="titlebar" class="line"><nav><button id="design" class="on">01　배치 비교</button><button id="survey">02　수신 측정</button></nav>
+<select id="space" aria-label="공간"><option value="campus">캠퍼스 · 전체</option><option value="theater">드라마센터 · 기록 도면</option><option value="cave">융합센터 · D-Cave</option><option value="sim">심재순관 · 현장 도면 대기</option><option value="custom">내 도면 · 불러오기</option></select></div>
+<section><article><nav><button id="three">입체</button><button id="flat">평면</button><button id="minus">−</button><button id="plus">＋</button><button id="home">한눈에</button><button id="shot">PNG</button><small id="scale"></small></nav>
+<canvas id="map" aria-label="비콘과 수신 측정 지점"></canvas><div id="keys"></div><div id="hint"></div></article>
+<aside>
+<div id="plan">
+<h2>동일한 동선에서 비교</h2>
+<nav id="counts"><button data-n="3">3개</button><button data-n="6">6개</button><button data-n="8">8개</button></nav>
+<nav><button id="narrow">추가 비콘 6 m</button><button id="wide">전체 10 m</button></nav>
+<table><thead><tr><th>비콘</th><th>도달</th><th>중첩</th><th>종료점</th></tr></thead><tbody id="cmp"></tbody></table>
+<p>약 63 m 동선을 0.25 m 이내 간격으로 나눈 길이 비율. 도달은 1개 이상, 중첩은 2개 이상 원 안에 든 비율이야. 층간 차이·차폐·실제 송신 세기는 반영하지 않아.</p>
+<select id="active"></select><label>가정 반경 <input id="radius" type="range" min="2" max="25" step=".5"><output id="rv"></output></label>
+<nav><button id="all">같은 반경 적용</button><button id="reset">배치 복원</button></nav>
+<div id="guard" class="note"></div>
+<label><input id="cue" type="checkbox" checked>마지막 60초는 도우미 큐로 종료</label>
+<hr><div class="line"><b>3인 × 3팀</b><output id="clock"></output></div>
+<label><button id="play">▶ 20배속</button><input type="range" min="0" max="1140" id="time" value="510"></label><div id="teams"></div>
+</div>
+<div id="field"><h2>한 지점씩 기록하기</h2>
+<nav><button id="connect">USB 수신기 연결</button><button id="demo">가상 체험</button></nav>
+<div id="serial" class="note">미연결 · 115200 baud</div>
+<label>기록할 수신기<input id="rx" type="number" value="11" min="1" max="255"></label>
+<label>기록할 비콘<select id="target"></select></label><p>선택한 수신기와 비콘 한 쌍만 기록해. 다른 헤드셋에서 온 패킷은 제외해.</p>
+<label>기록 시간<select id="duration"><option value="5">5초</option><option selected value="10">10초</option><option value="30">30초</option><option value="60">60초</option></select></label>
+<div class="line"><button id="record">측정 시작</button><output id="counter">—</output></div>
+<p id="live"></p>
+<div class="ramp"></div><div class="line"><small>−90 dBm 이하</small><small>−40 dBm 이상</small></div>
+<label><input id="smooth" type="checkbox" checked>측정점 사이 보간 · 회색 ×는 수신 0건</label>
+<div id="list"></div>
+<nav><button id="undo">직전 기록 취소</button><button id="csvout">기록 CSV</button></nav>
+<label class="up">기존 6열 CSV를 선택 지점에 연결<input type="file" accept=".csv,.txt" hidden id="rawin"></label>
+<p>지점 한 곳에 정지한 기록만 사용해. 이동 로그만으로 위치는 알 수 없어. 여러 지점은 아래 조사 파일로 저장·복구해.</p>
+</div>
+<div id="msg" role="status"></div><hr>
+<nav><button id="save">조사 저장</button><label class="up">조사 열기<input type="file" id="open" accept=".json" hidden></label></nav>
+<p>비콘과 실측 기록, 직접 올린 이미지가 JSON 파일에 함께 담겨. 자동 저장되지 않으니 창을 닫기 전에 저장해.</p>
+</aside></section>
+<details id="cal"><summary>내 평면도 사용 · 기준거리 설정</summary>
+<nav><label class="up">PNG / JPEG 선택<input type="file" id="imagein" accept="image/png,image/jpeg" hidden></label><label>실제 거리(m) <input type="number" id="meters" min=".1" max="500" value="10" step=".1"></label><button id="calib">두 점 지정</button></nav>
+<p>도면에 실제 길이를 아는 선의 양 끝을 클릭해. 이미지 좌표는 캠퍼스와 독립적이야. 실측 기록이 있는 이미지는 새 파일을 열기 전에 조사를 저장해. 도면 교체로 이전 좌표와 섞이지 않도록 분리했어.</p></details>
+<details open><summary>실내 자료와 제약</summary>
+<p>드라마센터는 <a href="https://www.nsac.or.kr/space-archives/stage">서울문화재단 공간도면</a>의 돌출 무대·부채꼴 객석·로비를 상대적으로 재구성했다. 현재 도면 및 실제 치수는 미확인이다. <a href="https://www.seoularts.ac.kr/web/content.do?proFn=9992322">융합센터</a>는 D-Cave의 지하~1층 복층 관계만 확인했다. 심재순관은 <a href="https://www.seoularts.ac.kr/web/cop/bbsWeb/selectBoardDetail.do?bbsId=BBSMSTR_000000000629&nttId=243556">전시 안내</a>의 층만 나타낸다. 실내 도식과 캠퍼스 간 좌표는 독립적이다. 평면도에서 비콘을 이동해도 캠퍼스에 자동 정합되지 않는다. 이 자료는 통행·피난·시공용이 아니다.</p></details>
+<details><summary>현장 시험 순서</summary><p>① ESP-NOW 송신기와 수신기 ID를 확인하고 시리얼 모니터를 닫아. ② 데스크톱 Chrome 또는 Edge에서 USB 연결 후 현재 서 있는 곳을 평면에 찍어. ③ 수신기와 비콘을 고르고 기록을 시작해. 다음 위치에서 반복해. ④ 수신 강도 중앙값을 점으로 표시하며 주변 값은 거리 역제곱 가중 평균으로 추정해. 문 앞과 뒤는 별도로 측정하고, 벽을 건너 보간된 색은 실측으로 해석하지 마. ⑤ 가상 체험과 실측은 분리되며 예시 패킷은 저장되지 않아.</p></details>
+<footer>기존 남산 배치안 기반 · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors / ODbL</a> · <a href="https://www.seoularts.ac.kr/web/content.do?proFn=9183200">학교 안내</a> · 추정 모델 · 로컬 처리</footer>
+</main><script>
+'use strict'
+const base={"buildings":[["융합센터",[[598,125],[706,148],[683,283],[564,255],[577,198],[544,187],[553,159],[589,167]],18],["심재순관",[[619,265],[770,306],[740,471],[645,456],[656,366],[603,355]],12],["예술관",[[522,495],[723,524],[692,740],[493,711]],13],["부속 매스",[[461,697],[655,736],[639,816],[447,787]],7],["주변동",[[701,153],[816,181],[791,290],[681,266]],13],["주변동",[[542,37],[612,53],[584,160],[491,134]],9],["주변동",[[622,2],[740,29],[709,145],[595,118]],11],["동측 인접동",[[970,338],[1160,403],[1110,689],[901,619]],9]],"roads":[[[135,467],[229,341],[354,264],[490,179],[546,98],[585,-20]],[[916,-40],[872,307],[825,650],[846,870]]],"yard":[[418,232],[495,153],[583,202],[613,266],[750,309],[715,535],[475,503],[458,390]],"edge":[[417,227],[489,359],[457,408],[431,696],[400,822]],"trees":[[511,184],[529,195],[476,382],[456,406],[750,673],[765,700],[862,628],[890,652],[266,252],[314,222],[212,276]],"route":[[0,626,230],[150,626,230],[154,610,233],[166,557,245],[179,560,308],[327,560,308],[342,570,386],[354,574,447],[495,574,447],[507,515,445],[525,512,351],[584,512,351],[600,495,275],[660,495,275]],"beacons":[[623,231,10],[575,322,10],[578,446,10]],"colors":["#00a5a1","#e87632","#7859c5"]},$=x=>document.getElementById(x),cv=$('map'),c=cv.getContext('2d'),pi=Math.PI;
+const spaces=['campus','theater','cave','sim','custom'],marks=['융합센터 출발','심재순관 앞','예술관 앞','마당 진입','심재순관 안','회귀 구간','극장 후보','융합센터 상부'],color=['#007f77','#ce5828','#7552b5','#216fa0','#c04077','#966b19','#566931','#384491'];
+const id=i=>'B'+String(i+1).padStart(2,'0'),codes=[3,6,8];
+const start=()=>({campus:[...base.beacons.map(b=>b.slice()),[553,262,10],[636,331,10],[523,418,10],[604,526,10],[658,168,10]],theater:[[174,220,7],[222,380,7],[315,425,7],[710,250,7],[700,490,7],[516,560,7],[486,330,7],[290,255,7]],cave:[[321,357,6],[450,480,6],[622,518,6],[530,243,6],[245,498,6],[735,291,6],[683,406,6],[686,170,6]],sim:Array.from({length:8},(_,i)=>[230+i%4*165,i<4?425:270,6]),custom:Array.from({length:8},(_,i)=>[155+(i%4)*185,i<4?260:420,5])})
+let places=start(),space='campus',mode='plan',count=6,selected=0,W,H,S,zoom=1,tilt=.68,angle=.86,cx=565,cy=380,pan=[0,0],drag=null,sec=510,playing=false,point=null,points=[],examples=[],demo=false,cal=null,photo=null,photoData='',imgScale=0,session=0,task=null,port=null,reader=null,seen=null,recent=null,linking=false;
+const bs=()=>places[space],unit=()=>space==='campus'?8:space==='custom'?imgScale:0;
+function dist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
+function xy([a,b],z=0){let x=a-cx,y=b-cy;return[W*.5+pan[0]+S*(x*Math.cos(angle)+y*Math.sin(angle)),H*.53+pan[1]+S*((-x*Math.sin(angle)+y*Math.cos(angle))*Math.cos(tilt)-z*8*Math.sin(tilt))]}
+function inverse(x,y){let u=(x-W*.5-pan[0])/S,v=(y-H*.53-pan[1])/S/Math.cos(tilt);return[cx+u*Math.cos(angle)-v*Math.sin(angle),cy+v*Math.cos(angle)+u*Math.sin(angle)]}
+function line(ps,col,w=1,fill=null,closed=false){c.beginPath();for(let [x,y] of ps)c.lineTo(x,y);if(closed)c.closePath();c.lineJoin=c.lineCap='round';if(fill){c.fillStyle=fill;c.fill()}if(col){c.strokeStyle=col;c.lineWidth=w;c.stroke()}}
+function circ([x,y],r,fill,col='#ffffff',w=1){c.beginPath();c.arc(x,y,r,0,pi*2);c.fillStyle=fill;c.fill();c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function txt([x,y],s,col='#153932',size=12,bg=null){c.font='600 '+size+'px system-ui';c.textAlign='center';c.textBaseline='middle';let u=c.measureText(s).width+12;if(bg){c.fillStyle=bg;c.fillRect(x-u/2,y-size*.85,u,size*1.7)}c.fillStyle=col;c.fillText(s,x,y)}
+function center(ps){return [0,1].map(k=>ps.reduce((s,p)=>s+p[k],0)/ps.length)}
+function ring(b,r,col){let [x,y]=xy(b);c.beginPath();c.ellipse(x,y,S*r*unit(),S*r*unit()*Math.cos(tilt),0,0,pi*2);c.fillStyle=col+'20';c.fill();c.setLineDash([5,4]);c.strokeStyle=col;c.lineWidth=1.7;c.stroke();c.setLineDash([])}
+function locate(sec){let a=base.route,i=a.findIndex(v=>v[0]>=sec);if(i<1)return (i<0?a.at(-1):a[0]).slice(1);let m=a[i-1],n=a[i];return[1,2].map(k=>m[k]+(n[k]-m[k])*(sec-m[0])/(n[0]-m[0]))}
+function campus(){
+ base.roads.forEach((r,i)=>{line(r.map(p=>xy(p)),'#c2c9c2',S*(i?52:85));c.setLineDash([6,8]);line(r.map(p=>xy(p)),'#fafaf6',1.6);c.setLineDash([])});
+ line(base.yard.map(p=>xy(p)),null,0,'#f6f3e6',true);
+ line(base.edge.map(p=>xy(p)),'#9a978d',3);
+ let blocks=base.buildings.map(([name,ps,h],i)=>({name,ps,h,i,depth:xy(center(ps))[1]})).sort((a,b)=>a.depth-b.depth);
+ for(let {ps,h,i} of blocks){
+ const roof=ps.map(p=>xy(p,h));
+ if(tilt){line(ps.map(p=>xy([p[0]+h*2,p[1]-h*2])),null,0,'#243f3919',true);
+ ps.forEach((p,j)=>{let n=(j+1)%ps.length,a=xy(p),b=xy(ps[n]);if(a[0]>b[0])line([a,b,roof[n],roof[j]],'#8b9f9b',.7,i<3?'#a0b6b3':'#c2cbc7',true)})}
+ line(roof,'#869b94',1,i<3?'#fffff9':'#d4dcd8',true)
+ }
+ for(let p of base.trees){line([xy(p),xy(p,5)],'#586854',2);circ(xy(p,5),S*18,'#8aad82','#73966a');circ(xy([p[0]-5,p[1]-7],5),S*11,'#a9c197','#a9c197')}
+ txt(xy([345,257]),'소파로','#61726e',11);txt(xy([860,491]),'소파로4길','#61726e',11);
+ let pts=base.route.map(v=>xy(v.slice(1)));line(pts,'#fff',6);line(pts,'#c88616',3)
+ for(let ix of [3,6,9,10,12]){let a=pts[ix-1],b=pts[ix],m=center([a,b]);c.save();c.translate(...m);c.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]));line([[-4,-4],[3,0],[-4,4]],'#aa6600',2);c.restore()}
+ for(let i=0;i<3;i++){let b=base.buildings[i],pt=xy([[669,169],[704,388],[608,610]][i],b[2]);txt(pt,['① 융합센터','② 심재순관','③ 예술관'][i],'#28433c',W<540?10:13,'#fffffff0')}
+
+ const ep=xy(end);circ(ep,10,'white','#143833',3);txt([ep[0]-44,ep[1]],'60초','white',12,'#143833');
+}
+const end=base.route.at(-1).slice(1);
+function hits(p,n){return places.campus.slice(0,n).flatMap((b,i)=>dist(b,p)<=b[2]*8?[id(i)]:[])}
+function compare(n){let len=0,one=0,two=0;
+ base.route.slice(1).forEach((v,i)=>{let a=base.route[i].slice(1),b=v.slice(1),l=dist(a,b)/8,k=Math.ceil(l*4);len+=l;
+ for(let j=0;j<k;j++){let p=a.map((s,t)=>s+(b[t]-s)*(j+.5)/k),h=hits(p,n).length;if(h)one+=l/k;if(h>1)two+=l/k}});
+ return [Math.round(100*one/len),Math.round(100*two/len),hits(end,n).length]}
+function prism(ps,z,h,fill,side='#aabeb4'){
+ let bottom=ps.map(p=>xy(p,z)),top=ps.map(p=>xy(p,z+h));
+ if(tilt)bottom.forEach((p,i)=>{let j=(i+1)%ps.length;if(p[0]>=bottom[j][0])line([p,bottom[j],top[j],top[i]],'#758982',.7,side,true)});
+ line(top,'#81958c',1,fill,true)
+}
+const rect=(x,y,w,h,z=0,d=0,col='#fffef8')=>prism([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],z,d,col);
+function indoor(){
+ let tag=(x,y,z,s)=>txt(xy([x,y],z),s,'#133e36',W<500?10:13,'#fffffff2')
+ if(space==='custom'){
+  if(photo){let [x,y]=xy([0,0]);c.drawImage(photo,x,y,photo.width*S,photo.height*S)}
+  else txt([W/2,H/2],'아래에서 평면도 이미지를 선택해 줘.');return
+ }
+ if(space==='theater'){
+  rect(120,62,710,548,0,1);
+  rect(143,83,126,198,1,4,'#dddcd2');rect(682,83,126,198,1,4,'#dddcd2');
+  rect(288,80,376,72,1,3,'#d2ddd8');rect(307,156,334,97,1,5,'#a6cebf');
+  prism([[373,235],[575,235],[575,297],[550,326],[398,326],[373,297]],5,1,'#9bcaba');
+  for(let k=0;k<9;k++)for(let j=0;j<5;j++){
+    const arc=(radius,t)=>[474+radius*Math.sin(t),224+radius*.85*Math.cos(t)];
+    let a=-1.27+j*.51,b=a+.46,rr=157+k*16;
+    let poly=[];for(let n=0;n<=8;n++)poly.push(arc(rr,a+(b-a)*n/8));for(let n=8;n>=0;n--)poly.push(arc(rr+11,a+(b-a)*n/8));
+    prism(poly,1,1+k*.57,'#bacac9')}
+  rect(212,507,517,83,1,1,'#f7eace');tag(474,116,4,'후무대');tag(475,237,6,'돌출 무대');tag(472,411,7,'부채꼴 객석');tag(470,546,2,'로비 방향');tag(205,134,5,'측면');tag(746,134,5,'측면')
+ }else if(space==='cave'){
+  rect(170,115,600,430,0,1,'#455654');rect(170,115,600,15,1,14);rect(170,115,15,430,1,14);
+  rect(188,135,578,65,14,1,'#aac5b7');rect(702,200,64,326,14,1,'#aac5b7');
+  tag(442,360,1,'B1　블랙박스');tag(440,160,15,'1F　상부 연결 가정')
+ }else{
+  for(let j=0;j<3;j++){let y=100+j*175;rect(140,y,663,135,0,2,['#dce5e1','#fff7e4','#cddfdf'][j]);tag(470,y+69,3,['2F','1F','B1'][j]+'　전시층 · 구획 미확인')}
+ }
+}
+function projected(i){return xy(bs()[i],tilt?(space==='campus'?[21,4,4,5,15,4,16,21][i]:space==='cave'&&i===7?18:6):0)}
+function draw(){
+ const campusView=space==='campus',im=space==='custom',outdoor=campusView&&mode==='plan';
+ cx=campusView?565:im&&photo?photo.width/2:475;cy=campusView?390:im&&photo?photo.height/2:338;
+ S=Math.min((W-24)/(campusView?(tilt?980:640):im&&photo?photo.width:tilt?980:840),(H-42)/(campusView?(tilt?815:830):im&&photo?photo.height:tilt?745:640))*zoom;
+ c.fillStyle='#e7ebe1';c.fillRect(0,0,W,H);
+ if(!im)for(let q=-500;q<1500;q+=40){line([xy([q,-800]),xy([q,1700])],'#d9e0d5');line([xy([-800,q]),xy([1700,q])],'#d9e0d5')}
+ if(campusView)campus();else indoor();
+ if(mode==='field')heat();
+ if(!im||photo)bs().slice(0,mode==='field'?8:count).forEach((b,i)=>{
+  if(mode==='field')return;
+  let a=projected(i);if(unit()&&mode==='plan')ring(b,b[2],color[i]);
+  line([xy(b),a],color[i],1.5);circ(a,i===selected&&mode==='plan'?17:14,color[i],'white',2);txt(a,id(i),'white',11)
+ });
+ if(cal?.length)circ(xy(cal[0]),6,'#f07151');
+ if(point&&mode==='field')circ(xy(point),11,'#ffffff20','#101d1c',3);
+ if(campusView){let a=[W-25,50];line([a,[a[0]-Math.sin(angle)*20,a[1]-Math.cos(angle)*20]],'#143e33',2);txt([a[0]-Math.sin(angle)*34,a[1]-Math.cos(angle)*34],'N')}
+ if(!tilt&&unit()){let m=10;while(m*S*unit()>W*.35)m/=2;line([[18,H-18],[18+m*S*unit(),H-18]],'#163a32',2);txt([18+m*S*unit()/2,H-32],(campusView?'약 ':'')+m+' m')}
+ if(mode==='field')txt([W/2,16],(demo?'가상 예시':'위치 기록')+'  /  RX '+rx()+'  ·  '+id(tx()-1),'white',12,demo?'#975128':'#153e36');
+ let info='';
+ for(let i=0;i<3;i++){let v=sec-i*240,status=v<0?'대기':'퇴장';
+ if(v>=0&&v<660){let p=locate(v),h=hits(p,count);status=v>=600&&$('cue').checked?'종료 · 나무 아래':h.join(' + ')||'반경 밖';
+ if(outdoor){let [x,y]=xy(p);for(let j=-1;j<=1;j++)circ([x+j*7,y+5*Math.abs(j)],4.5,'#153e36');txt([x,y+18],(i+1)+'팀','#18392f',11,'#ffffffe8')}}
+ info+='<div class="line"><b>'+(i+1)+'팀</b><span>'+status+'</span></div>'}
+ $('teams').innerHTML=info;$('clock').textContent=Math.floor(sec/60)+'분 '+sec%60+'초';$('time').value=sec;
+}
+function redraw(){
+ let city=space==='campus',im=space==='custom';
+ $('active').innerHTML=bs().slice(0,count).map((b,i)=>'<option value="'+i+'">'+id(i)+(city?'　'+marks[i]:'　로컬 후보')+'</option>').join('');$('active').value=selected;
+ $('radius').value=bs()[selected][2];$('rv').textContent=unit()?$('radius').value+' m':'척도 없음';$('radius').disabled=$('all').disabled=!unit();
+ $('cmp').innerHTML=codes.map(n=>{let [a,b,h]=compare(n);return '<tr class="'+(count===n?'chosen':'')+'"><td>'+n+'개</td><td>'+a+'%</td><td>'+b+'%</td><td>'+h+'개</td></tr>'}).join('');
+ let h=hits(end,count);$('guard').textContent=(city?'':'캠퍼스 기준 · ')+(h.length?'종료점에 '+h.join(', ')+' 반경이 닿아.':'종료점이 모든 반경 밖이야. 현장 재수신 확인 필요.');
+ $('scale').textContent=city?'지도 기반 추정':im&&imgScale?'두 점 보정 완료':'축척 미확정';
+ $('hint').textContent=cal?'기준선의 '+(cal.length?'두 번째':'첫 번째')+' 점 선택':mode==='field'?'서 있는 지점을 클릭하고 측정 시작 · 회색 ×는 기록 시간 동안 수신 없음':city?'비콘을 끌어 이동 · 입체에서 빈 곳을 끌어 회전 · 평면에서 끌어 이동':im?'내 도면 전용 좌표 · 축척을 맞추고 비콘을 옮겨 봐.':'실내 마커는 독립된 가상 배치 · 오른쪽 표는 캠퍼스 기준';
+ $('keys').textContent=({campus:'금색 선　관람 동선　　점선　가정 반경　　◎　마지막 60초',theater:'기록 도면에서 읽은 무대·객석 관계 / 열 수와 치수는 예시',cave:'B1–1F 연결만 확인 / 상부 발판과 벽은 가정',sim:'전시 이력에 등장하는 층을 분리한 개념도 / 실제 위치 기록은 내 도면 사용',custom:'평면도는 외부로 전송되지 않음'})[space];
+ for(let b of $('counts').children)b.classList.toggle('on',+b.dataset.n===count);
+ for(let k of ['design','survey','three','flat'])$(k).classList.toggle('on',({design:mode==='plan',survey:mode==='field',three:!!tilt,flat:!tilt})[k]);
+ $('three').disabled=im||mode==='field';$('plan').style.display=mode==='plan'?'block':'none';$('field').style.display=mode==='field'?'block':'none';updateList();draw()
+}
+
+const rx=()=>Number($('rx').value),tx=()=>Number($('target').value),tell=s=>$('msg').textContent=s;
+function parse(line){
+ let v=line.trim().split(',');if(v.length!==6||!v.every(x=>/^-?\d+$/.test(x.trim())))return null;
+ let [ms,r,s,b,n,a]=v.map(Number);return Number.isSafeInteger(ms)&&ms>=0&&r>=1&&r<=255&&s>=1&&s<=8&&b===1&&n>=0&&n<=255&&a>=-127&&a<0?[ms,r,s,b,n,a]:null
+}
+function stats(rows){
+ let values=rows.map(a=>a[5]).sort((a,b)=>a-b),med=values.length?(values[Math.floor((values.length-1)/2)]+values[Math.floor(values.length/2)])/2:null,missing=0,unknown=0,gap=0;
+ for(let i=1;i<rows.length;i++){
+ let dt=rows[i][0]-rows[i-1][0],dn=(rows[i][4]-rows[i-1][4]+256)%256;
+ if(dt>gap)gap=dt;if(dt<0||dt>12500||!dn||dn>128){unknown++;continue}missing+=dn-1}
+ return {med,missing,unknown,gap}
+}
+function filtered(){return (demo?examples:points).filter(a=>a.space===space&&a.rx===rx()&&a.tx===tx())}
+function tint(s){
+ let stops=[[81,67,170],[53,143,195],[28,183,153],[235,188,71],[237,105,80]],u=Math.min(3.999,Math.max(0,(s+90)/12.5)),i=Math.floor(u);return 'rgb('+stops[i].map((a,j)=>Math.round(a+(stops[i+1][j]-a)*(u-i))).join(',')+')'
+}
+function heat(){
+ let data=filtered(),valid=data.filter(a=>a.med!==null),radius=unit()?unit()*6:space==='custom'&&photo?photo.width/8:95;
+ if($('smooth').checked&&valid.length>=2){
+ c.globalAlpha=.47;let step=Math.max(7,Math.ceil(Math.sqrt(W*H*valid.length/350000)));
+ for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){
+ let pt=inverse(x+step/2,y+step/2),weight=0,sum=0,used=0;
+ for(let row of valid){let dis=dist(row.pos,pt);if(dis>radius)continue;let w=1/Math.max(.0001,dis*dis);sum+=w*row.med;weight+=w;used++}
+ if(used>=2){c.fillStyle=tint(sum/weight);c.fillRect(x,y,step,step)}
+ }c.globalAlpha=1}
+ for(let a of data){let v=xy(a.pos);circ(v,14,a.med===null?'#676f74':tint(a.med),'#fff',2);txt(v,a.med===null?'×':String(Math.round(a.med)),a.med!==null&&a.med> -70?'#14241c':'#fff',11)}
+}
+function updateList(){
+ let v=filtered();$('list').innerHTML=v.length?'<table><tr><th>지점</th><th>수신</th><th>중앙 dBm</th><th>누락 추정</th></tr>'+v.map((a,i)=>'<tr><td>P'+(i+1)+'</td><td>'+a.rows.length+'</td><td>'+(a.med??'—')+'</td><td>'+(a.rows.length<2?'—':a.missing+(a.unknown?'*':''))+'</td></tr>').join('')+'</table><small>* 순서 불명 구간 제외 · 2개 이상 인접 측정점 사이만 추정</small>':'<small>이 공간과 장치 조합에 아직 기록이 없어.</small>';
+ $('undo').disabled=!!task||!v.length||demo;$('csvout').disabled=!points.length||!!task;
+ $('record').disabled=!task&&(!point||(!port&&!demo));$('demo').textContent=demo?'예시 나가기':'가상 체험';
+}
+function sample(pos,n=75){
+ let b=bs()[tx()-1],r=dist(pos,b)/(unit()||12),values=[];
+ for(let i=0;i<n;i++)if(i%17||i===0)values.push([i*108,rx(),tx(),1,(244+i)%256,Math.round(Math.max(-104,-39-28*Math.log10(Math.max(1,r))+Math.sin(i*2)*4))]);return values
+}
+function row(pos,rows,kind,ms){return {space,rx:rx(),tx:tx(),pos:pos.slice(),rows,kind,ms,...stats(rows)}}
+function fillDemo(){
+ examples=[];if(!demo)return;
+ let ps=space==='campus'?[[625,226],[593,235],[562,252],[541,276],[556,307],[577,343],[568,375],[572,410],[575,443],[540,445],[516,433],[514,401],[511,369],[510,331],[500,304],[495,275]]:Array.from({length:25},(_,i)=>[260+(i%5)*76,215+Math.floor(i/5)*70]);
+ if(space==='custom'&&photo)ps=ps.map(([x,y])=>[x*photo.width/880,y*photo.height/680]);
+ examples=ps.map((p,i)=>row(p,i===11?[]:sample(p),'demo',8000))
+}
+function validRX(){return Number.isInteger(rx())&&rx()>0&&rx()<256}
+function lock(b){for(let k of ['rx','target','space','duration','connect','demo','open','imagein','rawin','calib','design','save'])$(k).disabled=b;$('record').textContent=b?' 취소 ':'측정 시작';updateList()}
+function ingest(s){let a=parse(s);if(!a)return;seen={at:Date.now(),a};if(a[1]===rx()&&a[2]===tx()){recent=seen;if(task&&!demo)task.rows.push(a)}}
+function feed(chunk,buf){let lines=(buf+chunk).split(/\r?\n/);let last=lines.pop();for(let l of lines)ingest(l);return last.slice(-512)}
+async function connect(){
+ if(linking)return;if(port){await reader?.cancel();return}
+ if(!navigator.serial)return tell('Web Serial을 지원하는 데스크톱 Chrome 또는 Edge로 열어 줘. CSV 입력도 가능해.');
+ linking=true;let p=null,buf='',decode=new TextDecoder();
+ try{p=await navigator.serial.requestPort();await p.open({baudRate:115200});port=p;reader=p.readable.getReader();$('connect').textContent='연결 해제';$('serial').textContent='USB 연결 · 115200 baud';tell('');recent=seen=null;updateList();
+ for(;;){let {value,done}=await reader.read();if(done)break;buf=feed(decode.decode(value,{stream:true}),buf)}
+ }catch(e){tell('USB 연결 확인 · '+e.message)}finally{
+ if(task&&!demo){cancel();tell('연결 중단 · 진행 중이던 지점은 저장하지 않았어.')}
+ reader?.releaseLock();if(p&&p===port)await p.close().catch(()=>{});port=reader=null;recent=seen=null;linking=false;$('connect').textContent='USB 수신기 연결';$('serial').textContent='미연결 · 115200 baud';updateList()}
+}
+function cancel(){task=null;$('counter').textContent='—';lock(false)}
+function finish(){let v=task;if(!v)return;let elapsed=Math.round(performance.now()-v.at);
+ let rows=demo?sample(v.pos,Math.round(v.duration/108)):v.rows;
+ if(!demo&&elapsed>v.duration+1500){cancel();tell('측정 지연이 커서 저장하지 않았어. 창을 띄우고 다시 측정해 줘.');return}
+ let obj=row(v.pos,rows,demo?'demo':'serial',elapsed);
+ (demo?examples:points).push(obj);cancel();tell(rows.length?'완료 · '+rows.length+'개 수신, 최대 간격 '+obj.gap+' ms':'수신 0건 · 전원과 ID도 확인해 줘.');point=null;updateList();draw()
+}
+$('record').onclick=()=>{
+ if(task)return cancel();if(!point||(!demo&&!port)||!validRX())return tell('위치, 연결 및 수신기 번호를 확인해 줘.');
+ if(!demo&&!recent&&!confirm('이 비콘의 수신 이력이 없어. 연결 상태를 확인했으면 계속해 줘.'))return;
+ task={at:performance.now(),pos:point.slice(),duration:+$('duration').value*1000,rows:[]};tell('');lock(true)
+};
+setInterval(()=>{
+ if(mode!=='field')return;
+ let now=Date.now();$('live').textContent=demo?'가상 데이터 · 실제 조사와 분리됨':recent?'최근 '+recent.a[5]+' dBm · '+((now-recent.at)/1000).toFixed(1)+'초 전':seen?'다른 조합 수신 중 · RX '+seen.a[1]+' / '+id(seen.a[2]-1):'선택한 장치의 패킷 대기';
+ if(task){let left=task.duration-performance.now()+task.at;$('counter').textContent=Math.max(0,left/1000).toFixed(1)+' s';if(left<=0)finish()}
+},100);
+$('connect').onclick=connect;
+$('demo').onclick=()=>{demo=!demo;$('serial').textContent=demo?'예시 모드 · 가상 데이터':port?'USB 연결 · 115200 baud':'미연결 · 115200 baud';point=null;tell('');fillDemo();redraw()};
+$('target').innerHTML=color.map((_,i)=>'<option value="'+(i+1)+'">'+id(i)+'</option>').join('');
+$('rx').onchange=$('target').onchange=()=>{recent=null;if(!validRX())$('rx').value=11;fillDemo();redraw()};
+$('smooth').onchange=draw;
+$('undo').onclick=()=>{let last=filtered().at(-1);if(last&&!demo&&confirm('현재 조합의 마지막 기록을 지울까?')){points.splice(points.indexOf(last),1);redraw()}};
+$('rawin').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;if(demo||!point||!validRX())return tell('가상 체험을 끄고 평면에 기록 위치를 선택해 줘.');
+ let pos=point.slice(),sp=space,r=rx(),t=tx(),a=(await f.text()).split(/\r?\n/).map(parse).filter(x=>x&&x[1]===r&&x[2]===t);
+ if(sp!==space||r!==rx()||t!==tx()||task||demo)return tell('조건이 변경됐어. 다시 선택해 줘.');
+ if(!a.length)return tell('선택한 수신기·비콘의 유효한 패킷이 없어.');
+ points.push(row(pos,a,'csv',null));point=null;tell(a.length+'개 패킷을 한 지점에 연결했어.');redraw()};
+function save(data,name){let a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('csvout').onclick=()=>{
+ let lines=['point,space,x,y,receiver,sender,kind,duration_ms,median_rssi,n,missing_est,ambiguous,ms,beacon,sequence,rssi'];
+ points.forEach((p,i)=>{let a=[i+1,p.space,...p.pos,p.rx,p.tx,p.kind,p.ms,p.med,p.rows.length,p.missing,p.unknown];for(let v of p.rows.length?p.rows:[[null,null,null,null,null,null]])lines.push([...a,v[0],v[3],v[4],v[5]].join(','))});save(new Blob([lines.join('\r\n')],{type:'text/csv'}),'NAMOARE-packets.csv')
+};
+
+function home(three=false){zoom=1;pan=[0,0];tilt=three?.68:0;angle=three?(space==='campus'?.86:.27):0;redraw()}
+function change(){cal=point=drag=null;space=$('space').value;tell('');if(space==='custom')$('cal').open=true;fillDemo();home(mode==='plan'&&space!=='custom')}
+$('space').onchange=change;
+$('design').onclick=()=>{mode='plan';demo=false;change()};
+$('survey').onclick=()=>{mode='field';pause();$('serial').textContent=demo?'예시 · 가상 데이터':port?'USB 연결 · 115200 baud':'미연결 · 115200 baud';change()};
+$('three').onclick=()=>home(true);$('flat').onclick=()=>home(false);$('home').onclick=()=>home(!!tilt);
+$('plus').onclick=()=>{zoom=Math.min(6,zoom*1.25);draw()};$('minus').onclick=()=>{zoom=Math.max(.5,zoom/1.25);draw()};
+$('active').onchange=()=>{selected=+$('active').value;redraw()};
+$('radius').oninput=()=>{bs()[selected][2]=+$('radius').value;redraw()};
+$('all').onclick=()=>{for(let a of bs())a[2]=+$('radius').value;redraw()};
+function resetSpace(){places[space]=start()[space];if(space==='custom'&&photo)places.custom.forEach(a=>{a[0]*=photo.width/880;a[1]*=photo.height/680})}
+$('reset').onclick=()=>{resetSpace();redraw()};
+for(let b of $('counts').children)b.onclick=()=>{count=+b.dataset.n;selected=Math.min(count-1,selected);redraw()};
+function preset(m){$('space').value='campus';count=Math.max(6,count);places.campus.forEach((a,i)=>a[2]=i<3?10:m);change()}
+$('narrow').onclick=()=>preset(6);$('wide').onclick=()=>preset(10);
+function pause(){playing=false;$('play').textContent='▶ 20배속'}
+$('time').oninput=e=>{pause();sec=+e.target.value;draw()};$('cue').onchange=draw;
+$('play').onclick=()=>{if(playing)return pause();if(sec>=1140)sec=0;playing=true;$('play').textContent='일시정지'};
+setInterval(()=>{if(playing){sec=Math.min(1140,sec+1);if(sec===1140)pause();draw()}},50);
+function inside(q){return space==='custom'?photo&&q[0]>=0&&q[0]<=photo.width&&q[1]>=0&&q[1]<=photo.height:space==='campus'?q[0]>=250&&q[0]<=900&&q[1]>=0&&q[1]<=850:q[0]>=0&&q[0]<=950&&q[1]>=0&&q[1]<=680}
+cv.onpointerdown=e=>{
+ if(task||drag)return;let x=e.offsetX,y=e.offsetY,i=mode==='plan'&&!cal?bs().slice(0,count).findIndex((b,j)=>dist(projected(j),[x,y])<=20):-1;if(i>=0)selected=i;
+ drag={x,y,i,a:angle,pan:pan.slice(),b:bs()[selected].slice(),moved:false};cv.setPointerCapture(e.pointerId);redraw()
+};
+cv.onpointermove=e=>{
+ if(!drag||task)return;let dx=e.offsetX-drag.x,dy=e.offsetY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<4)return;drag.moved=true;
+ if(drag.i<0){if(tilt)angle=drag.a+dx*.009;else pan=[drag.pan[0]+dx,drag.pan[1]+dy];draw();return}
+ let a=inverse(drag.x,drag.y),b=inverse(e.offsetX,e.offsetY),q=a.map((x,k)=>drag.b[k]+b[k]-x);if(inside(q)){bs()[drag.i]=[...q,drag.b[2]];redraw()}
+};
+cv.onpointerup=e=>{
+ if(!drag)return;let moved=drag.moved;drag=null;if(moved||task)return;let p=inverse(e.offsetX,e.offsetY);
+ if(!inside(p))return tell('도면 안에서 선택해 줘.');
+ if(cal){cal.push(p);if(cal.length===2){let m=+$('meters').value;if(dist(...cal)<5||!Number.isFinite(m)||m<.1||m>500){cal=[];tell('두 점과 기준거리를 다시 지정해 줘.')}else{imgScale=dist(...cal)/m;cal=null;tell('축척 반영 완료')}}}
+ else if(mode==='field'){point=p;tell('지점 선택 완료 · 정지한 상태로 기록해 줘.')}
+ redraw()
+};
+cv.onpointercancel=cv.onlostpointercapture=()=>drag=null;
+$('shot').onclick=()=>cv.toBlob(b=>save(b,'NAMOARE-'+space+'-'+mode+'.png'));
+function loadImage(src){return new Promise((res,rej)=>{let pic=new Image();pic.onload=()=>res(pic);pic.onerror=()=>rej(Error('이미지 오류'));pic.src=src})}
+$('imagein').onchange=async e=>{
+ let f=e.target.files[0];e.target.value='';if(!f||task)return;
+ if(points.some(p=>p.space==='custom'))return tell('기존 내 도면 기록을 조사 저장한 후 새 창에서 다른 도면을 열어 줘.');
+ if(!['image/png','image/jpeg'].includes(f.type)||f.size>12000000)return tell('12 MB 이하 PNG 또는 JPEG만 가능해.');
+ try{let data=await new Promise((ok,no)=>{let rd=new FileReader();rd.onload=()=>ok(rd.result);rd.onerror=no;rd.readAsDataURL(f)}),pic=await loadImage(data);
+ if(task)return;photo=pic;photoData=data;imgScale=0;$('space').value=space='custom';resetSpace();change();cal=[];redraw()}catch{tell('이미지 파일을 읽지 못했어.')}
+};
+$('calib').onclick=()=>{if(!photo||space!=='custom')return tell('내 도면을 먼저 불러와 줘.');cal=[];point=null;redraw()};
+function snapshot(){return {format:'NAMOARE-02',places,count,points,photoData,imgScale,space,rx:rx(),tx:tx()}}
+$('save').onclick=()=>save(new Blob([JSON.stringify(snapshot())],{type:'application/json'}),'NAMOARE-field-'+Date.now()+'.json');
+function validPos(pos,n){return Array.isArray(pos)&&pos.length===n&&pos.every(x=>Number.isFinite(x)&&Math.abs(x)<100000)}
+function restore(data){
+ if(data.format!=='NAMOARE-02'||!spaces.includes(data.space)||!codes.includes(data.count)||!Number.isFinite(data.imgScale)||data.imgScale<0||!Array.isArray(data.points)||typeof data.photoData!=='string'||(data.photoData&&!/^data:image\/(png|jpeg);base64,/.test(data.photoData)))throw Error();
+ for(let k of spaces){let arr=data.places[k];if(!Array.isArray(arr)||arr.length!==8||!arr.every(a=>validPos(a,3)&&a[2]>=2&&a[2]<=25))throw Error()}
+ for(let p of data.points){
+ if(!validPos(p.pos,2)||!spaces.includes(p.space)||!['serial','csv'].includes(p.kind)||!Number.isInteger(p.rx)||p.rx<1||p.rx>255||!Number.isInteger(p.tx)||p.tx<1||p.tx>8||!(p.ms===null||Number.isSafeInteger(p.ms))||!Array.isArray(p.rows)||!p.rows.every(a=>validPosPacket(a,p)))throw Error();
+ Object.assign(p,stats(p.rows))}
+ return data
+}
+function validPosPacket(a,p){return Array.isArray(a)&&a.length===6&&a.every(Number.isSafeInteger)&&a[1]===p.rx&&a[2]===p.tx&&!!parse(a.join(','))}
+$('open').onchange=async e=>{
+ let f=e.target.files[0];e.target.value='';if(!f||task)return;if(points.length&&!confirm('현재 기록이 교체돼. 저장해 뒀으면 계속해 줘.'))return;
+ try{let obj=restore(JSON.parse(await f.text())),pic=obj.photoData?await loadImage(obj.photoData):null;if(task)return;
+ places=obj.places;points=obj.points;photo=pic;photoData=obj.photoData;imgScale=obj.imgScale;count=obj.count;selected=0;demo=false;recent=null;
+ $('rx').value=Number.isInteger(obj.rx)&&obj.rx>0&&obj.rx<=255?obj.rx:11;$('target').value=Number.isInteger(obj.tx)&&obj.tx>0&&obj.tx<=8?obj.tx:1;
+ $('space').value=obj.space;$('serial').textContent=port?'USB 연결 · 115200 baud':'미연결 · 115200 baud';change();tell('복원 완료 · '+points.length+'개 지점')}catch{tell('조사 파일 형식을 확인해 줘.')}
+};
+function size(){let box=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);W=box.width;H=box.height;cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0);redraw()}
+window.onresize=size;size();
+</script></html>
+

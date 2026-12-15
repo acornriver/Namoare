@@ -1,4 +1,12 @@
-# NAMOARE · 0.3
+# NAMOARE · 나모아레
+
+[**메인 기획 페이지**](https://acornriver.github.io/Namoare/)　·　[9인 리허설](https://acornriver.github.io/Namoare/live.html)　·　[기여 방법](CONTRIBUTING.md)
+
+세 사람이 함께 걸으며 잎과 파도 사이의 소리를 듣는다. 가까워지면서 겹치거나 사라지는 감각을 시험하는 참여형 설치 작업이다. 실내 공간과 장치는 실측 전이다.
+
+공개 기획은 [docs/index.html](docs/index.html)에서 편집한다. [실내 걷기](docs/indoor.html), [9인 리허설](docs/live.html), [비콘 배치](docs/field.html)는 각각 브라우저에서 열 수 있다. USB와 OSC 브리지는 로컬 실행 환경이 필요하다.
+
+## 하드웨어 개발 기록 · v0.3
 
 ## KiCad에서 먼저 보기
 

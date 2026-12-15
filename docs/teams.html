@@ -1,0 +1,110 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAMOARE — 수신과 잔향</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101719;color:#e8efec;font:15px/1.6 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:4vw}header,section,nav,label{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}small,p,footer{color:#a5b8b8;font-size:13px}h1{font:normal clamp(36px,7vw,80px)/1 monospace;letter-spacing:-.07em;margin:20px 0}b,output{color:#bcffb1}button{cursor:pointer;color:inherit;background:transparent;border:1px solid #566765;border-radius:30px;padding:10px 17px;font:inherit}button:hover,button[aria-pressed=true]{background:#bcffb1;color:#101719}canvas{display:block;width:100%;background:#172326}#map{touch-action:none;cursor:crosshair;margin-top:16px}nav{justify-content:flex-start;margin:18px 0}section{border-block:1px solid #39474b;padding:18px 0}article{flex:1;min-width:112px}strong{display:block;font:normal 24px monospace;margin-top:6px}label{margin:14px 0}input{flex:1;min-width:80px;accent-color:#bcffb1}footer{margin-top:22px}#state{font-size:19px}summary{cursor:pointer}output{min-width:57px;text-align:right}
+</style>
+<main><header><small>서울예술대학교 남산캠퍼스　/　가상 동선 01</small><small>FIELD STUDY　·　0.1</small></header>
+<header><h1>NAMOARE</h1><b id="state">수신 대기</b></header>
+<details open><summary>01　실내 → 야외 → 실내　/　3팀 순환 운영</summary>
+<nav><select id="teams" style="padding:9px;font:inherit"><option value="221">총 5명 · 2 / 2 / 1</option><option value="222">총 6명 · 2 / 2 / 2</option><option value="555">총 15명 · 5 / 5 / 5</option></select><button id="pause">일시 정지</button><button id="restart">첫 입장부터</button></nav>
+<canvas id="group" width="960" height="260" aria-label="팀별 이동과 공용 화면의 신호 합산"></canvas>
+<label>체험 시간<input id="duration" type="range" min="3" max="18" value="9"><output id="minutes"></output></label>
+<label>입장 간격<input id="gap" type="range" min="1" max="9" value="3"><output id="interval"></output></label>
+<p id="capacity"></p><p>운영 모형은 30배속입니다. 팀마다 한 줄씩 이동하며 하단 막대는 참여 중인 팀들의 평균 수신 강도입니다. 3팀이 모두 입장하면 먼저 끝난 팀의 헤드셋을 재사용한다고 가정합니다. 소독·충전·인계 시간은 제외했습니다.</p></details>
+<hr style="border:0;border-top:1px solid #39474b;margin:26px 0">
+<div>02　개인 헤드셋과 영상 반응　/　독립 테스트</div>
+<canvas id="sea" width="960" height="270" aria-label="신호에 따라 수평선이 흐트러지는 모니터 시안"></canvas>
+<canvas id="map" width="960" height="156" aria-label="드래그로 청취 위치 변경"></canvas>
+<label>청취 위치<input id="pos" type="range" min="0" max="1000" value="180"><output id="where"></output></label>
+<nav><button id="walk" aria-pressed="false">자동 걷기</button><button id="block" aria-pressed="false">신호 가리기</button><button id="cut" aria-pressed="false">완전 단절</button><button id="sound" aria-pressed="false">소리 켜기</button></nav>
+<section><article><small>선택 비콘</small><strong id="node">—</strong></article><article><small>평활 RSSI</small><strong id="db">—</strong></article><article><small>팬 제어 목표</small><strong id="fan">—</strong></article><article><small>영상 손상</small><strong id="fx">—</strong></article><article><small>파도 비중</small><strong id="wave">—</strong></article></section>
+<label>소리 크기<input id="vol" type="range" min="0" max="100" value="15"><output id="volume"></output></label>
+<details><summary>수신 조건 조절</summary>
+<label>신호 흔들림<input id="jitter" type="range" min="0" max="18" value="5"><output id="jv"></output></label>
+<label>교체에 필요한 신호 차이<input id="margin" type="range" min="0" max="12" value="5"><output id="mv"></output></label>
+<label>단절 판정 시간<input id="timeout" type="range" min="200" max="3000" step="100" value="900"><output id="tv"></output></label>
+</details>
+<footer>가상 30 m 동선 · A / B / C는 임시 위치입니다. 지도나 슬라이더로 이동하세요. 신호 가리기는 모든 비콘에 22 dB 감쇠를 적용합니다. 완전 단절을 해제하면 수신이 재개됩니다.<p>50 ms 간격의 가상 패킷과 300 ms 교체 대기 시간을 사용합니다. 팬 수치는 연출용 상대 출력이며 실측 RPM과 다릅니다. 소리는 필터로 가공한 바람·파도 잡음입니다. 처음에는 기기 음량을 낮춰 주세요.</p></footer></main>
+<script>
+const $=id=>document.getElementById(id),clamp=x=>Math.max(0,Math.min(1,x)),rand=()=>Math.random()*2-1
+const stations=[.18,.48,.74].map((x,i)=>({x,id:'ABC'[i],last:-Infinity,r:-100}))
+let active=null,candidate=null,since=0,x=.18,dir=1,sea=1,glitch=0,power=.22,ctx,master,air,surf,filter
+const on=id=>$(id).getAttribute('aria-pressed')==='true',set=(id,v)=>$(id).setAttribute('aria-pressed',v)
+for(const id of ['walk','block','cut'])$(id).onclick=()=>set(id,!on(id))
+$('pos').oninput=()=>{set('walk',false);x=$('pos').value/1000}
+const map=$('map'),m=map.getContext('2d'),c=$('sea').getContext('2d')
+function move(e){let r=map.getBoundingClientRect();$('pos').value=1000*clamp(((e.clientX-r.left)/r.width*960-36)/888);$('pos').oninput()}
+map.onpointerdown=e=>{map.setPointerCapture(e.pointerId);move(e)}
+map.onpointermove=e=>{if(map.hasPointerCapture(e.pointerId))move(e)}
+$('sound').onclick=async()=>{
+ if(!ctx){
+ ctx=new AudioContext();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination)
+ function noise(freq){let b=ctx.createBuffer(1,ctx.sampleRate*7,ctx.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=rand()
+ let src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();f.type='lowpass';f.frequency.value=freq;g.gain.value=0;src.buffer=b;src.loop=true;src.connect(f).connect(g).connect(master);src.start();return [f,g]}
+ ;[filter,air]=noise(900);surf=noise(550)[1]}
+ await ctx.resume();set('sound',!on('sound'));$('sound').textContent=on('sound')?'소리 끄기':'소리 켜기'
+}
+function tick(now){
+ let t=now/1000,limit=+$('timeout').value
+ if(on('walk')){x=clamp(x+dir*.002);if(x===0||x===1)dir*=-1;$('pos').value=x*1000}
+ for(let s of stations){
+ let r=-39-6.3*Math.abs(x-s.x)*30+rand()*$('jitter').value-(on('block')?22:0)
+ if(!on('cut')&&r>-88){s.r=now-s.last>=limit?r:s.r*.8+r*.2;s.last=now}
+ }
+ const valid=s=>s&&now-s.last<limit
+ let best=stations.filter(valid).sort((a,b)=>b.r-a.r)[0]||null
+ if(!valid(active)){active=best;candidate=null}
+ if(best&&best!==active&&best.r>active.r+Number($('margin').value)){
+ if(candidate!==best){candidate=best;since=now}
+ if(now-since>=300){active=best;candidate=null}
+ }else candidate=null
+ let q=active?clamp((active.r+87)/40)*(1-clamp((now-active.last)/limit)):0
+ sea+=((active?0:1)-sea)*.085
+ glitch+=((active?1-q:0)-glitch)*.18
+ power+=((active?.15+.7*q+rand()*.14*(1-q):.24+.08*Math.sin(t*1.15))-power)*.12
+ const pct=v=>Math.round(100*v)+'%',put=(id,v)=>$(id).textContent=v
+ put('state',!active?'바다로 복귀':q<.62?'수신 불안정':'구역 수신 중');put('node',active?.id||'—');put('db',active?Math.round(active.r)+' dBm':'—')
+ put('fan',pct(power));put('wave',pct(sea));put('fx',pct(glitch));put('where',(x*30).toFixed(1)+' m')
+ put('jv','±'+$('jitter').value+' dB');put('mv',$('margin').value+' dB');put('tv',limit+' ms');put('volume',$('vol').value+'%')
+ if(ctx){let ramp=(g,v,d=.06)=>g.setTargetAtTime(v,ctx.currentTime,d)
+ ramp(master.gain,on('sound')?$('vol').value*.003:0);ramp(surf.gain,sea*(.56+.28*Math.sin(t*1.15)))
+ ramp(filter.frequency,active?[850,1900,3800][stations.indexOf(active)]:600,.24)
+ ramp(air.gain,(1-sea)*(Math.random()<glitch*.65?.025:.46),.018)}
+ draw(t)
+}
+function draw(t){
+ m.clearRect(0,0,960,156);m.font='18px monospace';m.textAlign='center';m.fillStyle='#718182';m.fillRect(36,77,888,1)
+ for(let s of stations){let u=36+s.x*888;m.fillStyle=s===active?'#bcffb1':'#9aabab';m.fillText(s.id+'  '+(performance.now()-s.last<$('timeout').value?Math.round(s.r):'—'),u,38);m.fillRect(u-2,62,4,32)}
+ m.fillStyle='#fff';m.beginPath();m.arc(36+888*x,78,10,0,7);m.fill();m.fillText('↓',36+888*x,124)
+ c.fillStyle='#102128';c.fillRect(0,0,960,270)
+ for(let j=0;j<70;j++){let y=55+j*3,off=Math.random()<glitch*.34?rand()*glitch*155:0
+ c.strokeStyle=off?'#caffc5':'rgba(164,211,216,'+(.24+.43*Math.cos(j*.08)**2)+')';c.beginPath()
+ for(let i=-160;i<1130;i+=4){let u=i*.012+j*.043;c.lineTo(i+off,y+(10+sea*13)*Math.sin(u+t*.6)*Math.cos(u*.54-t*.37)+5*Math.sin(i*.043+j*.3+t)+rand()*glitch*5)}c.stroke()}
+}
+let clock=0,paused=false
+const g=$('group').getContext('2d')
+function group(){
+ const sizes=$('teams').value.split('').map(Number),d=+$('duration').value,h=+$('gap').value,cycle=Math.max(d,h*3)
+ $('minutes').textContent=d+'분';$('interval').textContent=h+'분'
+ let n=sizes.reduce((a,b)=>a+b),total=0,count=0
+ g.clearRect(0,0,960,260);g.textAlign='center';g.font='20px system-ui'
+ ;['A  실내','B  야외','C  실내'].forEach((v,i)=>{g.fillStyle=i===1?'#213c39':'#1c2e32';g.fillRect(180+i*255,0,253,195);g.fillStyle='#b2c5c4';g.fillText(v,307+i*255,30)})
+ sizes.forEach((size,i)=>{
+ let y=66+i*51,p=((clock-i*h)%cycle)/d,live=clock>=i*h&&p<1
+ g.fillStyle='#e1ece9';g.fillText((i+1)+'팀 · '+size+'명',81,y+6)
+ if(!live){g.fillText('입장 대기',266,y+6);return}
+ let sum=0
+ for(let k=0;k<size;k++){
+ let z=clamp(p+(k-(size-1)/2)*.021),q=clamp(1-6*Math.min(...[.16,.5,.82].map(a=>Math.abs(a-z))))
+ sum+=q;g.fillStyle=['#bcffb1','#ffc895','#a1cbff'][i];g.beginPath();g.arc(180+z*765,y,5+q*3,0,7);g.fill()}
+ total+=sum/size;count++
+ })
+ let mean=count?total/count:0
+ g.fillStyle='#bcffb1';g.fillText('공용 '+Math.round(mean*100)+'%',81,236);g.fillRect(180,221,765*mean,14)
+ $('capacity').textContent='가상 경과 '+clock.toFixed(1)+'분　·　동시 '+count+'팀　·　시간당 평균 최대 '+(60*n/cycle).toFixed(1)+'명　·　'+(d>3*h?'3팀 한도 때문에 다음 입장이 '+(d-3*h)+'분 밀립니다.':'설정한 간격으로 입장 가능')
+}
+$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'계속 걷기':'일시 정지'}
+$('restart').onclick=()=>{clock=0;group()}
+group();setInterval(()=>{if(!paused)clock+=.025;group()},50)
+tick(performance.now());setInterval(()=>tick(performance.now()),50)
+</script></html>

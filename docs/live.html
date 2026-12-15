@@ -1,0 +1,248 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>나모아레 · 9인 리허설</title>
+<style>
+*{box-sizing:border-box}body{background:#101718;color:#e9efed;font:14px/1.55 system-ui,"Malgun Gothic",sans-serif;margin:0 auto;padding:20px;max-width:1550px}header,nav,.line,label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header,.line,label{justify-content:space-between}header{padding-bottom:18px}header b{font:600 23px monospace;letter-spacing:4px}main{display:grid;grid-template-columns:1.12fr 1fr .9fr;gap:12px}section{background:#192324;border:1px solid #344142;border-radius:15px;padding:16px;min-width:0}h2{font-size:15px;margin:0 0 12px}small,p,summary{color:#acc0bc;font-size:12px}button,select,.file{cursor:pointer;background:#263535;color:inherit;border:1px solid #455656;border-radius:9px;font:inherit;padding:8px 11px}button:hover,button.on,.file:hover{background:#cdf997;color:#132313}.file{display:inline-block;font-size:12px}input{accent-color:#ccf49e;max-width:100%}input[type=range]{flex:1;min-width:60px}canvas{width:100%;display:block;border-radius:10px;background:#0e1819}#map{max-height:58vh;object-fit:contain}#monitor{margin:10px 0}nav,label{margin:9px 0}strong,output{color:#cdf997}#clock{font:26px monospace}#cards button{width:100%;display:grid;grid-template-columns:34px 1fr 1fr 1fr;align-items:center;text-align:right;font:13px monospace;padding:11px 7px;margin:4px 0;gap:3px;background:#122021;color:#edf5f2;border-color:#233535}#cards button.on{border-color:#c7f99a}#cards button:nth-child(3n+1){margin-top:13px}#cards span{background:linear-gradient(90deg,#394946 var(--w),transparent var(--w));padding:4px}#time{width:100%}hr{border:0;border-top:1px solid #374849;margin:16px 0}.strip{margin:0 0 12px}#meter{height:5px;width:100%;accent-color:#d9f89e}.warn{color:#ffb596}footer{margin-top:12px}#oscstate{overflow-wrap:anywhere}@media(max-width:1050px){main{grid-template-columns:1fr 1fr}section:last-child{grid-column:1/-1}}@media(max-width:700px){main{display:block}body{padding:10px}section{margin-bottom:10px}#map{max-height:none}}
+</style>
+<header><b>NAMOARE</b><span>04　/　실내 리허설　·　3팀 9명</span><nav><select id="space" aria-label="공간"><option>D-Cave</option><option>드라마센터</option><option>심재순관</option></select><select id="beacons" aria-label="비콘 수"><option>3</option><option selected>6</option><option>8</option></select>비콘</nav></header>
+<section class="strip"><div class="line"><nav><button id="play" class="on">▶ 재생</button><select id="speed" aria-label="배속"><option value="1">1배</option><option value="5">5배</option><option selected value="20">20배</option></select><button id="first">처음</button><button id="nine">9명 합류</button><button id="end">A팀 나무 아래</button></nav><nav>출발 간격<select id="gap"><option value="180">3분</option><option selected value="240">4분</option><option value="120">2분</option></select><span id="clock"></span></nav></div><input type=range id=time aria-label="전체 시간" min=0 max=1140 step=.05 value=510><div class="line" id="stages"></div></section>
+<main><section><h2>01　동선과 수신</h2><canvas id=map width=640 height=712></canvas><p id=note></p><small>점은 관객, 사각형은 비콘. 선은 선택한 관객의 수신 경로야. 서로 겹친 점은 화면에서만 살짝 벌렸어.</small>
+<label>팀 안 간격 <input type=range id=spread min=.35 max=3 value=1.1 step=.05><output id=dist></output></label>
+<nav><button id=block class=on>차폐 켬</button><button id=door>유리문 닫힘</button></nav>
+</section>
+<section><div class=line><h2>02　개인별 헤드셋</h2><small>가상값 · 클릭해 청취</small></div>
+<div class=line><small>ID</small><small>최강 dBm</small><small>누락 효과</small><small>팬 강도</small></div><div id=cards></div>
+<div class=line><strong id=selected></strong><small id=source></small></div>
+<label>선택 관객 위치 조절 <input id=offset type=range min=-6 max=6 step=.2 value=0><output id=shift></output></label>
+<nav><button id=cut>수신 끊기</button><button id=restore>전체 복원</button></nav>
+<p id=detail></p><hr><h2>03　TouchDesigner</h2><nav><button id=osc>OSC 전송</button><button id=usb>USB 수신</button></nav><small id=oscstate></small><p id=serial>시뮬레이션 · 실제 모터 출력 없음</p>
+</section>
+<section><div class=line><h2>04　공용 모니터</h2><strong id=live></strong></div><canvas width=512 height=300 id=monitor></canvas>
+<div class=line><small>합산 글리치</small><output id=glitch></output></div><progress id=meter max=1></progress>
+<hr><h2>05　소리 실험</h2><nav><button id=a>A　겹침</button><button id=b class=on>B　누락</button></nav><p id=desc></p>
+<nav><button id=listen>소리 켜기</button><span id=ear></span></nav>
+<label>출력 <input type=range min=0 max=30 value=8 id=vol><output id=volume></output></label>
+<label class=file>잎 녹음 열기<input hidden type=file id=leaf accept="audio/*"></label> <label class=file>파도 녹음 열기<input hidden type=file id=sea accept="audio/*"></label>
+<p id=files></p><small>기본은 합성한 비음악적 환경 효과음이야. 직접 녹음한 파일은 이 창에서만 반복 재생해. 재생을 멈춰도 정지한 위치에서 A/B 청취가 가능해.</small>
+<p class=warn id=msg></p><hr>
+<details><summary>계산과 한계</summary><p>실내 24 × 22 m 가정. 1 m에서 −45 dBm, 거리 10배마다 24 dB 손실. 벽 10, 문 4, 층판 16 dB. −72 dBm 이상을 가상 수신으로 표시해. 중첩과 관객 간 거리는 연출 입력이야. 누락 효과는 실제 패킷 손실률과 달라. 팬은 제어 목표 비율이고 회전수는 미측정이야.</p></details></section></main>
+<footer><small>세 팀은 각자 11분 동안 이동해. 09:35에 출구를 통과하고, 10:00부터 도우미의 안내로 헤드셋을 벗고 60초 동안 나뭇잎을 바라봐. 종료 팀은 공용 효과 집계에서도 제외해.</small></footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),pi=Math.PI,clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),mix=(a,b,t)=>a+(b-a)*t,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),lerp=(a,b,t)=>a.map((x,i)=>mix(x,b[i],t))
+let path,bs,L,walls,blocks,slab,room=0,free=false,person,heading=0
+function layout(k){
+ room=k;free=false
+ let routes=[
+ [[3,19],[3,11],[4,4],[12,4],[21,4],[21,12],[14,12],[11,16],[12,20]],
+ [[3,19],[2,14],[2,6],[6,4.8],[12,4.8],[21,5],[22.9,14],[20,18],[12,20]],
+ [[3,19],[3,10],[3,4],[11,4],[11,17],[20,17],[20,4],[20,19],[12,20]]]
+ path=routes[k].map((p,i)=>({p,time:[0,46,110,184,258,335,410,486,560][i]}))
+ path.push({p:[12,22],time:575},{p:[12,26],time:600},{p:[12,26],time:660})
+ L=0;path.forEach((a,i)=>a.s=L+=i?dist(a.p,path[i-1].p):0)
+ bs=[[2,18],[4,2],[21,2],[15,5],[23,13],[14,19],[1,11],[3,18,5.1]].map(([x,y,z=1.7])=>[x,y,z])
+ blocks=[[[0,0],[24,0],[24,22],[0,22]]]
+ walls=[];let add=(a,b,h=7,glass=false)=>walls.push({a,b,h,glass})
+ add([0,0],[24,0]);add([24,0],[24,22]);add([24,22],[14,22]);add([14,22],[10,22],7,true);add([10,22],[0,22]);add([0,22],[0,0])
+ function box(poly,h){blocks.push(poly);poly.forEach((a,i)=>add(a,poly[(i+1)%poly.length],h))}
+ if(!k){box([[7,8],[10,8],[10,14],[7,14]],3);box([[15,7],[18,7],[18,9],[15,9]],2.8)}
+ if(k===1){box([[5,0.2],[19,0.2],[19,2.5],[15,2.5],[14,3.5],[10,3.5],[9,2.5],[5,2.5]],.78)
+ for(let i=0;i<7;i++)for(let j=0;j<12;j++){
+ let pt=(r,a)=>[12+r*Math.sin(a),2+r*Math.cos(a)]
+ let a=(j-6)*.13+.012,b=a+.108,r=6+i*1.2
+ box([pt(r,a),pt(r,b),pt(r+.82,b),pt(r+.82,a)],.72+i*.13)
+ }}
+ if(k===2){add([7,7],[7,22],3.2);add([16,0],[16,14],3.2)}
+ slab=[[0,0],[4.5,0],[4.5,22],[0,22]]
+ $('note').textContent=['복층 블랙박스를 가정한 설치안 · 두 설치물 사이를 지나 출구로 이동','기록 도면의 돌출 무대와 부채꼴 객석을 단순화 · 로비에서 무대 앞으로 이동','전시층 한 곳에 가벽 두 장을 둔 가상 배치 · 굽은 복도를 통과'][k]+'　/　실측 전'
+}
+function at(key,n){let i=path.findIndex(a=>a[key]>=n);if(i<=0)return path[i===0?0:path.length-1];let a=path[i-1],b=path[i],f=(n-a[key])/(b[key]-a[key]);return {time:mix(a.time,b.time,f),p:lerp(a.p,b.p,f),s:mix(a.s,b.s,f)}}
+const cross=(x,y,u,v)=>x*v-y*u
+function cut(a,b,c,d){let x=b[0]-a[0],y=b[1]-a[1],u=d[0]-c[0],v=d[1]-c[1],m=cross(x,y,u,v);if(Math.abs(m)<1e-9)return -1;let i=c[0]-a[0],j=c[1]-a[1],t=cross(i,j,u,v)/m,q=cross(i,j,x,y)/m;return q>=0&&q<1&&t>0&&t<1?t:-1}
+function inside([x,y],poly){let yes=false;poly.forEach(([u,v],i)=>{let [a,b]=poly[(i+1)%poly.length];if((v>y)!=(b>y)&&x<u+(y-v)*(a-u)/(b-v))yes=!yes});return yes}
+let cfg={};const defaults={wall:10,glass:4,floor:16,limit:-72}
+function radio(p,b){
+ let w=0,g=0,f=0
+ for(let face of walls){let t=cut(p,b,face.a,face.b);if(t<0)continue;let z=mix(1.6,b[2],t);if(z>face.h)continue;if(face.glass&&z<2.8){if(!cfg.open)g++}else w++}
+ if(b[2]>3.5&&inside(lerp(p,b,1.9/(b[2]-1.6)),slab))f++
+ let raw=-45-24*Math.log10(Math.max(1,Math.hypot(dist(p,b),b[2]-1.6)))
+ return {raw,v:raw-(cfg.block?w*cfg.wall+g*cfg.glass+f*cfg.floor:0),w,g,f}
+}
+const sample=p=>bs.slice(0,cfg.n).map(b=>radio(p,b))
+let time=510,gap=240,focusId=0,mode=1,playing=false,spread=1.1,offsets=Array(9).fill(0),cuts=new Set(),frames=[],liveRx=null,shared=0
+cfg={...defaults,n:6,block:true,open:false}
+const colors=['#cbf894','#ffb893','#96cbff'],pct=x=>Math.round(100*x)+'%',clock=t=>[Math.floor(t/60),Math.floor(t%60)].map(x=>String(x).padStart(2,'0')).join(':'),unit=x=>clamp(x,0,1)
+function simulate(t,now){
+ let rows=Array.from({length:9},(_,i)=>{
+ let team=Math.floor(i/3),age=t-team*gap,active=age>=0&&age<600,stage=age<0?0:age<575?1:age<600?2:age<660?3:4
+ let s=at('time',clamp(age,0,600)).s
+ let p=at('s',clamp(s+((i%3-1)*spread+offsets[i])*Math.min(1,s/4,(L-s)/6,Math.abs(age-575)/15),age>=575?at('time',575).s:0,age<575?at('time',575).s:L)).p
+ let rx=liveRx?.id===i+11
+ let vals=rx?bs.map((_,j)=>{let q=liveRx.data.get(j+1);return q&&now-q.time<900?q.r:-120}):sample(p).map(o=>o.v)
+ if(cuts.has(i)||!active)vals=vals.map(()=>-120)
+ let seen=vals.map((v,j)=>v>=(rx?-119:cfg.limit)?j:-1).filter(j=>j>=0)
+ return {i,team,p,age,stage,active,rx,seen,rssi:Math.max(...vals),near:0,loss:0,fan:0,overlap:0,glitch:0,water:0}
+ })
+ let sum=0
+ for(let r of rows)if(r.active){
+ let d=Math.min(...rows.filter(x=>x!==r&&x.active).map(x=>dist(x.p,r.p)))
+ r.near=unit(1-d/3.6)
+ if(!r.seen.length){r.loss=1;r.glitch=1}
+ else{
+ r.overlap=unit((r.seen.length-1)/3)
+ let hit=.65*r.near+.35*r.overlap,weak=unit((-r.rssi-49)/27)
+ r.loss=unit(weak*.53+(mode?.69*hit:.08*(1-hit)))
+ r.water=mode?.22+.32*hit:.09+.86*hit
+ r.fan=unit(hit*(1-r.loss*.65));r.glitch=unit(.67*r.loss+.33*r.overlap)
+ }
+ sum+=r.glitch
+ }
+ shared=sum/9
+ return rows
+}
+function model(){frames=simulate(time,performance.now())}
+function vector(){return [shared,frames.filter(r=>r.active).length,mode,...frames.flatMap(r=>[+r.active,r.stage,r.rssi,r.seen.length,r.near,r.overlap,r.loss,r.fan,r.water])]}
+let C=$('map').getContext('2d'),M=$('monitor').getContext('2d')
+function map(){
+ const xy=p=>[32+24*p[0],31+24*p[1]]
+ function line(ps,color,width=1,fill){C.beginPath();ps.forEach(p=>C.lineTo(...xy(p)));if(fill){C.fillStyle=fill;C.fill()}C.strokeStyle=color;C.lineWidth=width;C.stroke()}
+ C.clearRect(0,0,640,712)
+ for(let i=0;i<=24;i++){line([[i,0],[i,22]],'#203031');if(i<=22)line([[0,i],[24,i]],'#203031')}
+ for(let q of blocks.slice(1))line([...q,q[0]],'#58706e',1,'#29393b')
+ for(let w of walls)if(w.h>=2)line([w.a,w.b],w.glass?(cfg.open?'#89dddf':'#ffac80'):'#819692',4)
+ for(let j=0;j<36;j++){C.fillStyle=j%2?'#325540':'#244737';C.fillRect(232+(j*83%172),594+(j*31%82),15,15)}
+ C.setLineDash([6,7]);line(path.map(a=>a.p),'#acbeb3',2);C.setLineDash([])
+ let r=frames[focusId]
+ for(let i of r.seen)line([r.p,bs[i]],colors[r.team]+'78',2)
+ C.font='bold 17px monospace';C.textAlign='center';C.textBaseline='middle'
+ bs.forEach((p,i)=>{if(i>=cfg.n&&!r.rx)return;let [x,y]=xy(p);C.fillStyle=r.seen.includes(i)?'#fff3ce':'#758986';C.fillRect(x-12,y-12,24,24);C.fillStyle='#131f1d';C.fillText(i+1,x,y)})
+ let placed=[]
+ for(let q of frames.filter(r=>r.stage>0&&r.stage<4)){
+ let [x,y]=xy(q.p),u=x,v=y
+ for(let j=1;j<60&&placed.some(a=>dist([u,v],a)<33);j++){u=x+14*Math.sqrt(j)*Math.sin(j*2.4);v=y+14*Math.sqrt(j)*Math.cos(j*2.4)}
+ placed.push([u,v]);C.beginPath();C.arc(u,v,15,0,2*pi);C.fillStyle=colors[q.team];C.fill()
+ if(q.i===focusId){C.strokeStyle='white';C.lineWidth=3;C.stroke()}
+ C.fillStyle='#101716';C.fillText(q.i+11,u,v)
+ }
+ C.fillStyle='#cad9d4';C.fillText('OUT',190,628)
+}
+function monitor(t){
+ M.fillStyle='#0b1012';M.fillRect(0,0,512,300)
+ if(!shared)return
+ for(let j=0;j<49;j++){
+ let y=6*j,x=Math.sin(j*2.5+Math.floor(t*3))*shared*61
+ for(let k=0;k<84;k++){
+ let a=Math.sin(k*.34+t*.52+j*.21)+Math.sin(k*.37-j*.14)+Math.cos(j*.46-t*.43)
+ if(a<.5+shared*.48)continue
+ M.fillStyle='rgba(225,240,227,'+(.22+.62*a/3)+')';M.fillRect(k*6+x,y,5,5)
+ }}
+ for(let j=0;j<shared*20;j++){M.fillStyle='#ebf7f18f';M.fillRect(80+Math.sin(Math.floor(t*3)+j)*100,(j*47+Math.floor(t*3)*11)%300,80+j*12,2)}
+}
+function seek(t){time=clamp(t,0,660+2*gap);render()}
+function render(){
+ model();map();let r=frames[focusId]
+ $('clock').textContent=clock(time)+' / '+clock(660+2*gap);$('time').value=time
+ $('stages').innerHTML=[0,1,2].map(i=>{let a=frames[3*i];return '<span style="color:'+colors[i]+'">'+'ABC'[i]+'팀　'+['대기 '+clock(-a.age),'실내 '+clock(a.age),'출구 통과','벗기 · '+Math.ceil(660-a.age)+'초','종료'][a.stage]+'</span>'}).join('')
+ for(let q of frames){
+ let b=$('id'+q.i);b.classList.toggle('on',q.i===focusId)
+ b.innerHTML='<b style="color:'+colors[q.team]+'">'+(11+q.i)+'</b>'+(q.active?(q.seen.length?q.rssi.toFixed(0):'없음')+'<span style="--w:'+pct(q.loss)+'">'+pct(q.loss)+'</span><span style="--w:'+pct(q.fan)+'">'+pct(q.fan)+'</span>':'<span style="grid-column:2/5">'+(q.stage===3?'헤드셋 벗기':q.stage===0?'대기':'종료')+'</span>')
+ }
+ $('selected').textContent='H'+(11+focusId)+' · '+'ABC'[r.team]+'팀'
+ $('source').textContent=r.rx?'USB · 실수신':'가상 수신'
+ $('detail').textContent='수신 '+r.seen.length+'개　근접도 '+pct(r.near)+'　중첩 '+pct(r.overlap)
+ $('live').textContent=frames.filter(x=>x.active).length+' / 9명'
+ $('glitch').textContent=pct(shared);$('meter').value=shared
+ $('cut').textContent=cuts.has(focusId)?'연결 복구':'수신 끊기'
+ $('shift').textContent=offsets[focusId]+' m';$('dist').textContent=spread+' m'
+ $('offset').value=offsets[focusId];$('volume').textContent=$('vol').value+'%'
+ $('play').textContent=playing?'Ⅱ 정지':'▶ 재생'
+ $('a').classList.toggle('on',!mode);$('b').classList.toggle('on',!!mode)
+ $('desc').textContent=mode?'가까울수록 소리의 일부가 사라지고 공용 화면의 빈틈이 커져.':'가까울수록 두 환경음이 겹치고 파도 소리가 선명해져.'
+ $('ear').textContent=!r.active?'음소거':!r.seen.length?'수신 없음':'H'+(11+focusId)+' 모니터'
+ audio(r)
+}
+for(let i=0;i<9;i++){let b=document.createElement('button');b.id='id'+i;b.onclick=()=>{focusId=i;render()};$('cards').append(b)}
+$('space').onchange=e=>{layout(e.target.selectedIndex);render()}
+$('beacons').onchange=e=>{cfg.n=+e.target.value;render()}
+$('gap').onchange=e=>{gap=+e.target.value;$('time').max=660+2*gap;seek(time)}
+$('time').oninput=e=>{playing=false;seek(+e.target.value)}
+$('spread').oninput=e=>{spread=+e.target.value;render()}
+$('offset').oninput=e=>{offsets[focusId]=+e.target.value;render()}
+$('play').onclick=()=>{if(time>=660+2*gap)time=0;playing=!playing;render()}
+for(let [id,fn] of Object.entries({first:()=>0,nine:()=>2*gap+15,end:()=>600}))$(id).onclick=()=>{playing=false;focusId=0;seek(fn())}
+$('cut').onclick=()=>{if(cuts.has(focusId))cuts.delete(focusId);else cuts.add(focusId);render()}
+$('restore').onclick=()=>{cuts.clear();offsets.fill(0);render()}
+$('a').onclick=()=>{mode=0;render()};$('b').onclick=()=>{mode=1;render()}
+$('block').onclick=()=>{cfg.block=!cfg.block;$('block').textContent='차폐 '+(cfg.block?'켬':'끔');$('block').classList.toggle('on',cfg.block);render()}
+$('door').onclick=()=>{cfg.open=!cfg.open;$('door').textContent='유리문 '+(cfg.open?'열림':'닫힘');render()}
+let ctx,master,gains=[],sources=[],names=['잎 효과음','파도 효과음'],listening=false
+function effect(i){
+ let rate=ctx.sampleRate,b=ctx.createBuffer(1,rate*13,rate),a=b.getChannelData(0),low=0,env=0
+ for(let j=0;j<a.length;j++){
+ let noise=Math.random()*2-1;low+=.085*(noise-low)
+ if(!i&&Math.random()<.00055)env=Math.random()
+ env*=.99935
+ a[j]=i?low*(.36+.22*Math.sin(1.34*j/rate)+.19*Math.sin(2.09*j/rate)):(noise-low)*(.018+.16*env)
+ }
+ return b
+}
+function load(i,b){
+ if(sources[i]){sources[i].stop();sources[i].disconnect()}
+ let s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.connect(gains[i]);s.start();sources[i]=s
+}
+function init(){
+ if(ctx)return
+ ctx=new AudioContext();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination)
+ for(let i=0;i<2;i++){let g=ctx.createGain();g.gain.value=0;g.connect(master);gains.push(g);load(i,effect(i))}
+}
+function audio(r){
+ if(!ctx)return
+ let t=ctx.currentTime,mute=!listening||!r.active||!r.seen.length||document.hidden
+ let gate=Math.sin((Math.floor(t*7)+focusId*31)*87.123)*247.19
+ let gain=mute?0:($('vol').value/100)*(gate-Math.floor(gate)<r.loss?0:1)
+ master.gain.setTargetAtTime(gain,t,mute?.006:.019)
+ gains[0].gain.setTargetAtTime(1-.44*r.water,t,.08);gains[1].gain.setTargetAtTime(r.water,t,.08)
+}
+$('listen').onclick=async()=>{init();await ctx.resume();listening=!listening;$('listen').textContent=listening?'소리 끄기':'소리 켜기';render()}
+function files(){$('files').textContent=names.join('　/　')}
+for(let [i,id] of ['leaf','sea'].entries())$(id).onchange=async e=>{let f=e.target.files[0];if(!f)return;try{init();load(i,await ctx.decodeAudioData(await f.arrayBuffer()));names[i]=f.name;files();$('msg').textContent=''}catch{$('msg').textContent='오디오를 읽지 못했어. WAV나 MP3로 시도해 줘.'}}
+$('vol').oninput=render
+let serialPort,reader,sending=false,pending=false
+function receive(line,now){
+ let v=line.trim().split(',')
+ if(v.length!==6||v.some(x=>!/^[-]?\d+$/.test(x)))return
+ let [ms,id,b,flag,seq,r]=v.map(Number)
+ if(!liveRx||flag!==1||id<11||id>19||b<1||b>8||r>=0||r< -119||seq<0||seq>255)return
+ if(!liveRx.id){liveRx.id=id;focusId=id-11}
+ if(id===liveRx.id){liveRx.data.set(b,{r,time:now});$('serial').textContent='USB H'+id+' · B'+b+' · '+r+' dBm · 그 외 관객은 가상'}
+}
+$('usb').onclick=async()=>{
+ if(reader){await reader.cancel();return}
+ if(!navigator.serial){$('serial').textContent='Chrome 또는 Edge에서 로컬 실행해 줘.';return}
+ try{
+ serialPort=await navigator.serial.requestPort();await serialPort.open({baudRate:115200})
+ reader=serialPort.readable.getReader();liveRx={id:null,data:new Map()};$('usb').textContent='USB 해제';$('serial').textContent='첫 비콘 패킷 대기 · 현재 가상값'
+ let buf='',decoder=new TextDecoder()
+ while(true){let {value,done}=await reader.read();if(done)break;let lines=(buf+decoder.decode(value,{stream:true})).split('\n');buf=lines.pop().slice(-128);for(let l of lines)receive(l,performance.now())}
+ }catch{$('msg').textContent='USB 연결이 종료됐어. 시리얼 모니터를 닫고 다시 시도해 줘.'}
+ finally{reader?.releaseLock();reader=null;liveRx=null;await serialPort?.close().catch(()=>{});serialPort=null;$('usb').textContent='USB 수신';$('serial').textContent='가상 수신으로 복귀'}
+}
+const local=location.hostname==='127.0.0.1'
+$('oscstate').textContent=local?'UDP 127.0.0.1 · 9000 · 10 Hz':'OSC는 NAMOARE-Live.cmd로 실행해 줘.'
+$('osc').disabled=!local
+async function send(){
+ if(!sending||pending)return
+ pending=true
+ try{let r=await fetch('/frame',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(vector()),signal:AbortSignal.timeout(1200)})
+ if(!r.ok)throw Error()
+ if(sending)$('oscstate').textContent='송신 중 · UDP 9000 · 수신 여부는 별도 확인'
+ }catch{sending=false;$('oscstate').textContent='브리지 연결 실패';$('osc').textContent='OSC 전송'}
+ finally{pending=false}
+}
+$('osc').onclick=()=>{sending=!sending;$('osc').textContent=sending?'전송 중지':'OSC 전송';$('oscstate').textContent=sending?'연결 중':'전송 중지 · 1초 내 초기화';send()}
+document.onvisibilitychange=()=>{if(document.hidden){playing=false;sending=false;$('osc').textContent='OSC 전송';$('oscstate').textContent=local?'다시 전송하려면 OSC 전송을 눌러 줘.':'NAMOARE-Live.cmd로 실행해 줘.';render()}}
+layout(0);files();render();monitor(0)
+let prev=performance.now()
+setInterval(()=>{let now=performance.now(),dt=Math.min(.25,(now-prev)/1000);prev=now
+ if(playing){time=Math.min(660+2*gap,time+dt*Number($('speed').value));if(time>=660+2*gap){playing=false;render()}}
+ if(!document.hidden){if(playing||liveRx)render();else audio(frames[focusId]);monitor(now/1000);send()}
+},100)
+</script></html>
