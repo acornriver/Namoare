@@ -7,19 +7,83 @@
 <meta name="description" content="세 사람이 함께 걸으며 나뭇잎과 파도 사이의 소리를 듣는 11분간의 참여형 설치 작업. 나모아레의 기획과 실험을 공개합니다.">
 <meta property="og:image" content="https://acornriver.github.io/Namoare/images/NM01.jpg">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#1a211d;font:16px/1.8 system-ui,'Malgun Gothic',sans-serif;word-break:keep-all}a{color:inherit;text-decoration:none}a:hover,button:hover{opacity:.7}button{font:inherit;cursor:pointer;border:none;background:none;color:inherit;padding:0}h1,h2,h3,p,figure{margin:0}header,footer,.row,nav,.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}main,header,footer{width:min(91%,1470px);margin:auto}header{padding:24px 0}nav{gap:24px;font-size:14px}.brand,.tag,small{font:500 12px/1.6 ui-monospace,monospace;letter-spacing:.08em}.brand{font-size:17px;font-weight:800}.brand:before{content:'';display:inline-block;background:#ff602e;width:12px;height:12px;margin-right:9px}.hero{isolation:isolate;position:relative;overflow:hidden;background:#101d18;color:#f5f7ef;min-height:min(750px,76vh);padding:clamp(24px,4vw,72px);display:flex;flex-direction:column;justify-content:space-between;gap:50px}.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.hero:after{position:absolute;inset:0;content:'';background:linear-gradient(90deg,#101d18 3%,#101d18ca 33%,transparent 78%);z-index:-1}.hero .tag{color:#dbf6ac}h1{font:500 clamp(48px,9.2vw,160px)/1 Arial,sans-serif;letter-spacing:-.074em;margin-left:-.055em}.hero h2{font-weight:500;font-size:clamp(20px,2.45vw,38px);letter-spacing:-.04em;line-height:1.45;margin:22px 0}.hero p{font-size:14px;color:#d3dbd2}.pill{background:#d4fba5;color:#14241b;border-radius:40px;padding:12px 23px;font-weight:650;display:inline-block;font-size:14px}.foot label{font-size:13px;display:flex;align-items:center;gap:12px;background:#102219cf;padding:9px 15px;border-radius:28px}input{accent-color:#d4fba5;max-width:30vw}section{padding:clamp(44px,6vw,98px) 0;border-bottom:1px solid #b9c2ba}.split{display:grid;grid-template-columns:1fr 2.3fr;gap:4vw}.index{color:#4a6052;font:14px monospace;display:flex;gap:14px;align-items:baseline}.index:before{content:'';height:8px;width:8px;background:#fd6530}h2{font-size:clamp(26px,3.4vw,52px);letter-spacing:-.055em;line-height:1.35;font-weight:580}section p{max-width:690px;margin:20px 0 0;color:#435049}h3{font-size:21px;font-weight:600;letter-spacing:-.04em}.sequence,.links{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}.sequence article,.links a{border-top:1px solid #a5b0a8;padding:20px 0}.sequence h3,.links h3{margin:18px 0 6px}.sequence p,.links p{margin:0;font-size:15px}.links a{background:#e3e8df;padding:24px;border:0;display:block}.links a:first-child{background:#d4fba5}.links a:after{content:'열기 ↗';display:block;margin-top:26px;font-size:14px;font-weight:700}img{width:100%;display:block}.gallery{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px 14px}.gallery button{text-align:left;font-size:13px}.gallery img{height:auto;aspect-ratio:1.35;object-fit:contain;background:#e4e7e3;margin-bottom:8px}.gallery button:nth-child(-n+2){grid-column:span 2}.gallery button:nth-child(-n+2) img{aspect-ratio:1.62}dialog{padding:16px;background:#121b18;color:white;border:none;width:min(1280px,96vw)}dialog::backdrop{background:#0c1211eb}dialog img{height:74vh;object-fit:contain}dialog nav{padding:12px 0}.under{text-decoration:underline;text-underline-offset:5px}footer{font-size:13px;padding:30px 0 60px}.extra{margin-top:22px;display:flex;gap:20px;flex-wrap:wrap;font-size:14px}
-@media(max-width:720px){header{gap:10px}header nav{gap:14px;font-size:13px}.hero{min-height:580px}.hero:after{background:linear-gradient(0deg,#101d18f2 10%,#101d1877 80%)}.split,.sequence,.links{grid-template-columns:1fr;gap:20px}.gallery{grid-template-columns:1fr 1fr}.sequence article{padding-bottom:0}.hero p{font-size:13px}.foot{gap:12px}.hero h1{font-size:14vw}.index{margin-bottom:10px}dialog img{height:60vh}}
+*{box-sizing:border-box}
+:root{--ink:#090e0d;--paper:#f3f4ec;--lime:#c2fa92;--rule:#b9bfb5;--mono:ui-monospace,Consolas,monospace;--pad:clamp(22px,5vw,110px)}
+body{margin:0;background:var(--paper);color:#151c19;font:16px/1.85 system-ui,'Malgun Gothic',sans-serif;word-break:keep-all}
+a,button{color:inherit;text-decoration:none;transition:color .2s,background .2s}button{font:inherit;border:0;padding:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid #6ba4ff;outline-offset:5px}
+h1,h2,h3,p,figure{margin:0}
+header,nav,.row,.foot,footer,.extra,.control{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+header,.hero,#lab,footer{background:var(--ink);color:var(--paper)}
+header{padding:24px var(--pad);border-bottom:1px solid #ffffff25}
+nav{font-size:14px;gap:clamp(16px,3vw,60px)}
+nav a:hover,footer a:hover{color:var(--lime)}
+.brand{display:flex;align-items:center;gap:13px;font-size:17px;font-weight:650;letter-spacing:.08em}
+.mark{width:31px;height:27px;background:repeating-linear-gradient(112deg,var(--lime) 0 1px,transparent 1px 3px);border-radius:50%;transform:rotate(-15deg)}
+.mark:after{content:'';display:block;height:100%;background:inherit;transform:rotate(35deg);border-radius:50%}
+.tag,.index,small,.count,.coord{font:12px/1.6 var(--mono);letter-spacing:.07em}
+.hero{min-height:max(680px,calc(100svh - 79px));position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:38px var(--pad) 26px}
+#light{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090e0df9 0%,#090e0dc9 25%,transparent 64%),linear-gradient(0deg,#090e0d 0%,transparent 21%)}
+.tag{color:#d8ded6}.tag span,.coord,.count{color:var(--lime)}
+.tag span:before,.index:before{content:'';display:inline-block;width:7px;height:7px;background:currentColor;margin-right:11px}
+.copy{margin:6vh 0;pointer-events:none}
+h1{font:500 clamp(65px,9.75vw,215px)/1 Arial,sans-serif;letter-spacing:-.084em;margin-left:-.052em}
+.hero h2{font-size:clamp(22px,2.25vw,46px);font-weight:450;line-height:1.45;margin:32px 0 12px}
+.hero p{font-size:14px;color:#bcc8bf}
+.actions{display:flex;gap:24px;align-items:center;margin-top:37px;pointer-events:auto;width:fit-content}
+.pill,.under{font-size:14px;font-weight:600}.pill{padding:13px 21px;background:var(--lime);color:#101712;display:inline-block}.pill:hover{background:white}
+.under{border-bottom:1px solid;padding:4px 0}.under:hover{opacity:.7}
+.foot{border-top:1px solid #ffffff3b;padding-top:22px;font-size:13px}
+.foot label{display:flex;gap:14px;align-items:center}input{width:clamp(80px,13vw,230px);accent-color:var(--lime);height:4px;cursor:ew-resize}
+output{min-width:4ch;color:var(--lime);font:14px var(--mono)}#motion{border:1px solid #ffffff55;padding:6px 12px;font-size:12px}
+section{padding:clamp(65px,8vw,140px) var(--pad);border-bottom:1px solid var(--rule)}
+.split{display:grid;grid-template-columns:1fr 2fr;gap:4vw}.index{font-size:14px}.index:before{color:#52735b}#lab .index:before{color:var(--lime)}
+h2{font-size:clamp(30px,3.6vw,70px);line-height:1.32;font-weight:550;letter-spacing:-.055em}
+section p{margin-top:24px;max-width:700px;color:#404c44}
+h3{font-size:clamp(21px,1.8vw,36px);font-weight:550;letter-spacing:-.04em}
+.sequence{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:52px}
+.sequence article{border-top:1px solid;padding:23px 0}
+.sequence h3{margin-top:32px}.sequence p,.links p{margin-top:8px;font-size:15px}
+.sequence small{font-size:15px}.sequence article:last-child{border-top:4px double}
+#walk>p,#lab>p:last-child,#archive>p{font-size:14px}
+#lab p{color:#bac5bc}.links{margin-top:52px;border-bottom:1px solid #526058}
+.links a{display:grid;align-items:center;grid-template-columns:18% 28% 1fr auto;gap:16px;padding:34px 0;border-top:1px solid #526058}
+.links a:hover{background:#18271e;color:var(--lime)}.links a:after{content:'↗';font-size:28px}.links small{color:var(--lime)}.links p{margin:0}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 16px;margin-top:44px}
+.gallery button{width:100%;text-align:left;font-size:13px;cursor:zoom-in}
+.gallery img{display:block;width:100%;height:auto;aspect-ratio:1.26;object-fit:contain;background:#e0e3de;margin-bottom:10px;transition:filter .2s}
+.gallery button:hover img{filter:brightness(.85)}.gallery figure:first-child,.gallery figure:nth-child(2){grid-column:span 2}
+.gallery figure:nth-child(2) img{background:#d3d6d5}
+.extra{justify-content:flex-start;gap:22px;margin-top:25px;font-size:14px}
+footer{font-size:12px;padding:30px var(--pad)}
+dialog{padding:16px;background:var(--ink);color:white;border:0;width:min(1280px,96vw)}
+dialog::backdrop{background:#09100fed}dialog img{height:74vh;width:100%;object-fit:contain}dialog nav{padding:12px 0}
+@media(max-width:760px){
+header{padding:15px var(--pad)}.brand{font-size:15px}.mark{width:23px;height:21px}nav{gap:14px;font-size:12px}
+.hero{min-height:max(700px,calc(100svh - 61px));padding-top:24px}
+.hero:before{background:linear-gradient(0deg,#090e0d 1%,#090e0dcc 29%,transparent 63%)}
+.tag,.coord{font-size:10px}.copy{margin:0 0 28px;margin-top:auto}h1{font-size:17vw}.hero h2{margin-top:16px;font-size:22px}.hero p{font-size:12px}.actions{margin-top:22px;gap:18px}.pill{padding:11px 14px}
+.coord{display:none}.foot,.control{gap:8px}.control{width:100%}.foot label{gap:10px}input{width:28vw}
+.split,.sequence{grid-template-columns:1fr;gap:20px}.sequence article{padding:16px 0}.sequence h3{margin-top:10px}
+.links a{grid-template-columns:1fr auto;gap:4px;padding:23px 0}.links h3,.links p{grid-column:1}.links a:after{grid-column:2;grid-row:1/3}
+.gallery{grid-template-columns:1fr 1fr;gap:16px 9px}.gallery button{font-size:12px}dialog img{height:60vh}dialog nav{gap:10px}
+}
+@media(max-width:370px){header nav{gap:9px}.tag{letter-spacing:0}.actions{gap:10px}.foot label{gap:5px}.under,.pill{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><a href="#" class="brand">NAMOARE</a><nav><a href="#concept">기획</a><a href="#walk">동선</a><a href="#lab">체험</a><a href="#archive">이미지</a><a href="#join">참여</a></nav></header>
+<header><a href="#" class="brand" aria-label="나모아레 처음으로"><i aria-hidden="true" class="mark"></i>나모아레</a><nav><a href="#concept">기획</a><a href="#walk">동선</a><a href="#lab">체험</a><a href="#archive">이미지</a><a href="#join">참여</a></nav></header>
 <main>
 <div class="hero">
 <canvas aria-hidden="true" id="light"></canvas>
-<div class="tag">나모아레　 /　 INTERACTIVE INSTALLATION　 ·　 STUDY 04</div>
-<div><h1>NAMOARE</h1><h2>잎이 부딪히는 소리에서<br>언제부터 바다가 들렸을까.</h2>
-<p>서울예술대학교 남산캠퍼스 기획안　·　2027년 6월 목표</p></div>
-<div class="foot"><a class="pill" href="live.html">9인 리허설 체험하기 ↗</a><label>빛의 누락 <input aria-label="빛의 누락 비율" type="range" id="loss" min="0" max="100" value="32"><output id="val">32%</output></label></div>
+<div class="row tag"><span>INTERACTIVE INSTALLATION</span><div>SEOUL　 /　 2027.06</div></div>
+<div class="copy"><h1>NAMOARE</h1><h2>잎이 부딪히는 소리에서<br>언제부터 바다가 들렸을까.</h2>
+<p>서울예술대학교 남산캠퍼스 기획안　·　2027년 6월 목표</p>
+<div class="actions"><a class="pill" href="live.html">9인 리허설 체험하기　↗</a><a class="under" href="#concept">기획 읽기　↓</a></div></div>
+<div class="foot"><span class="coord">01　/　빛의 틈　　마우스로 나무를 쓸어 보세요.</span>
+<div class="control"><label>빛의 누락 <input type="range" id="loss" min="0" max="100" value="24"><output id="val" for="loss">24%</output></label><button id="motion">Ⅱ　멈추기</button></div></div>
 </div>
 <section id="concept" class="split"><div class="index">01　작품 기획</div><div>
 <h2>나무 아래에서<br>두 겹의 무늬가 만난다.</h2>
@@ -35,7 +99,7 @@
 <p>현재 세 팀의 동선을 시험 중이다. D-Cave, 드라마센터, 심재순관이 후보이며 장소와 시간은 현장 검토 후 정한다.</p></section>
 <section id="lab"><div class="index">03　온라인 체험</div><br><h2>같은 장면을 두 번 들어보기</h2>
 <p>리허설에서 H11을 선택하고 ‘소리 켜기’를 누른다. 시간을 멈춘 채 A와 B를 바꿔 보자. A에서는 서로 가까울수록 소리가 겹치고 B에서는 더 자주 사라진다.</p>
-<div class="links"><a href="live.html"><small>01　/　SOUND</small><h3>9인 리허설</h3><p>팀 사이 거리와 개인의 청취, 공용 모니터를 한 화면에서 비교한다.</p></a>
+<div class="links"><a href="live.html"><small>01　/　SOUND</small><h3>9인 리허설</h3><p>관객 사이의 거리를 바꾸고 개인의 소리와 공용 화면을 비교한다.</p></a>
 <a href="indoor.html"><small>02　/　SPACE</small><h3>실내 1인칭 걷기</h3><p>후보 공간을 걸으며 벽과 출입문이 신호에 미치는 영향을 가정해 본다.</p></a>
 <a href="field.html"><small>03　/　SIGNAL</small><h3>비콘 배치도</h3><p>평면과 입체 보기에서 3개, 6개, 8개 배치를 비교한다.</p></a></div>
 <p>현재 공개한 소리는 테스트용 합성 환경음이다. 도면과 신호 세기는 가상 조건이며 실제 관람 안내나 측정 결과로 사용할 수 없다.</p></section>
@@ -60,24 +124,84 @@
 <footer><span>NAMOARE　 /　 2026 — 2027</span><a href="https://www.openstreetmap.org/copyright">배치도 참고 © OpenStreetMap contributors · ODbL</a><a href="#">맨 위로 ↑</a></footer></main>
 <dialog><img alt=""><nav><button id="prev">← 이전</button><span></span><button id="next">다음 →</button><button id="dismiss">닫기 ×</button></nav></dialog>
 <script>
-const el=id=>document.getElementById(id),canvas=el('light'),c=canvas.getContext('2d')
-function paint(){
- let w=canvas.width=canvas.clientWidth*1.5,h=canvas.height=canvas.clientHeight*1.5,k=+el('loss').value/100
- el('val').value=Math.round(k*100)+'%'
- let seed=438,r=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
- c.fillStyle='#172b21';c.fillRect(0,0,w,h)
- for(let i=0;i<430;i++){
- let x=w*(.12+r()),y=h*r(),a=r()*6,b=r()*w*.112
- c.beginPath();c.ellipse(x,y,b,b*.35,a,0,Math.PI*2);c.fillStyle=['#385640','#5e7950','#253d2d','#8ca86a','#c4d998'][i%5];c.fill()
+const el=id=>document.getElementById(id),canvas=el('light'),c=canvas.getContext('2d'),hero=canvas.parentElement
+let seed=3309
+const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296),{sin,cos,PI}=Math
+const layers=Array.from({length:7},()=>[]),inks=['#294038','#476350','#668662','#95b981','#bfdf9e','#dffbb8','#fafef1']
+function put(x,y,z,size,shade,drift){
+ layers[Math.max(0,Math.min(6,Math.floor(shade)))].push({x,y,z,size,r:rand(),drift})
+}
+function limb(x,y,z,len,angle,depth){
+ const bend=(rand()-.5)*.66,dx=len*sin(angle),dy=-len*cos(angle),dz=len*(rand()-.5)*1.3
+ for(let i=0;i<len*(depth+1)*.93;i++){
+ const f=rand(),u=(rand()-.5)*(depth*depth*.32+1.4)
+ put(x+f*dx+sin(f*PI)*bend*len*.18+u,y+f*dy+u*.35,z+f*dz,1+rand()*1.5,1+rand()*4,0)
  }
- let size=Math.max(7,Math.floor(w/156))
- for(let x=0;x<w;x+=size)for(let y=0;y<h;y+=size){
- let v=Math.sin(x*.024+y*.016)+Math.cos(x*.014-y*.033)+Math.sin((x+y)*.062),p=r()
- if(p<k){c.fillStyle='#11231c';c.fillRect(x,y,size,size)}
- else if(v>1.3){c.fillStyle=p>.77?'#f6f7db':'#d4fba5';c.fillRect(x,y,size-1,size-1)}
+ x+=dx;y+=dy;z+=dz
+ if(depth===0){
+ const w=12+rand()*28,v=8+rand()*15
+ for(let i=0;i<68;i++){
+ let a=rand()*PI*2,b=Math.sqrt(rand()),r=rand()
+ put(x+cos(a)*w*b,y+sin(a)*v*b,z+rand()*18,r>.98?5:1+rand()*2,2.6+rand()*3.8-1.6*b-sin(a),1)
+ }
+ return
+ }
+ const count=depth===5?5:depth===4?3:2
+ for(let j=0;j<count;j++){
+ const u=j/(count-1)-.5
+ limb(x,y,z,len*(.64+rand()*.22),angle*.87+u*(depth===5?2.55:1.05)+(rand()-.5)*.52,depth-1)
  }
 }
-paint();el('loss').oninput=paint;window.onresize=paint
+limb(0,0,0,90,-.09,5)
+for(let i=0;i<1400;i++)put((rand()-.5)*640,-rand()*395,rand()*95,rand()*2,rand()*4,1)
+let w,h,scale,ox,oy,px=-999,py=-999,clock=0,prev=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=true,raf=0
+function paint(){
+ const loss=Number(el('loss').value)/100
+ el('val').textContent=Math.round(loss*100)+'%'
+ c.clearRect(0,0,w,h);c.save();c.translate(ox,oy);c.scale(scale,scale)
+ const wind=sin(clock*.6),yaw=.13*sin(clock*.24),tx=(px-ox)/scale,ty=(py-oy)/scale
+ for(let j=0;j<67;j++){
+  const t=j/67;c.beginPath()
+  for(let x=-900;x<=530;x+=4){
+   const a=x*.024+t*5,b=x*.009-t*4
+   const y=t*153+sin(a+clock*.64)*sin(b+clock*.38)*(4+t*25)+cos(x*.013-clock*.52+t*10)*t*14
+   c.lineTo(x,y)
+  }
+  c.strokeStyle='rgba(174,220,166,'+(.43*(1-t)+.035)+')';c.lineWidth=.7;c.stroke()
+ }
+ for(let l=0;l<7;l++){
+ c.fillStyle=inks[l]
+ for(const p of layers[l]){
+  const k=p.drift,phase=p.x*.015+p.y*.02+clock
+  let x=p.x+p.z*yaw+(k?3.4*sin(phase)+wind*3:0),y=p.y+(k?2*cos(phase*.78):0)
+  const dx=x-tx,dy=y-ty,q=Math.max(0,1-(dx*dx+dy*dy)/11000)
+  if(p.r<loss)continue
+  if(q>0){x+=q*dx*.58;y+=q*dy*.58}
+  if(p.r<loss+.085*k){y+=((clock*17+p.r*850)%122);x+=6*sin(y*.07+clock)}
+  const s=p.size*(1+q*.8)
+  c.fillRect(x,y,s,s)
+ }
+ }
+ c.restore()
+}
+function resize(){
+ const d=Math.min(devicePixelRatio||1,1.65)
+ w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);c.setTransform(d,0,0,d,0,0)
+ const mobile=w<=760
+ scale=mobile?Math.min(w/550,h/990):Math.min(w/960,h/650)
+ ox=w*(mobile?.53:.731);oy=mobile?Math.min(h*.485,scale*415+50):h*.759
+ paint()
+}
+function loop(ms){raf=0;if(!playing||!visible||document.hidden)return
+ if(ms-prev>40){clock+=Math.min((ms-prev)/1000,.08);prev=ms;paint()}
+ raf=requestAnimationFrame(loop)}
+function sync(){el('motion').textContent=playing?'Ⅱ  멈추기':'▷  움직이기';if(!raf&&visible&&playing&&!document.hidden)raf=requestAnimationFrame(loop)}
+el('motion').onclick=()=>{playing=!playing;sync()}
+hero.onpointermove=e=>{const b=canvas.getBoundingClientRect();px=e.clientX-b.left;py=e.clientY-b.top;if(!playing)paint()}
+hero.onpointerleave=()=>{px=py=-999;if(!playing)paint()}
+el('loss').oninput=paint;window.onresize=resize;document.onvisibilitychange=sync
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(hero)
+resize();sync()
 const imgs=[...document.querySelectorAll('figure img')],d=document.querySelector('dialog'),big=d.querySelector('img')
 let pos=0
 function show(i){pos=(i+imgs.length)%imgs.length;big.src=imgs[pos].src;big.alt=imgs[pos].alt;d.querySelector('span').textContent=(pos+1)+' / '+imgs.length+'　'+big.alt;if(!d.open)d.showModal()}
