@@ -55,6 +55,11 @@ h3{font-size:clamp(21px,1.8vw,36px);font-weight:550;letter-spacing:-.04em}
 .gallery img{display:block;width:100%;height:auto;aspect-ratio:1.26;object-fit:contain;background:#e0e3de;margin-bottom:10px;transition:filter .2s}
 .gallery button:hover img{filter:brightness(.85)}.gallery figure:first-child,.gallery figure:nth-child(2){grid-column:span 2}
 .gallery figure:nth-child(2) img{background:#d3d6d5}
+.viewer{margin-top:38px;background:#cdd5ce;position:relative;min-height:clamp(350px,55vw,650px);overflow:hidden}
+.viewer model-viewer{display:block;width:100%;height:clamp(350px,55vw,650px);background:#cdd5ce;touch-action:pan-y}
+.viewer .hint{position:absolute;left:20px;bottom:16px;background:#101a17e9;color:white;padding:8px 13px;font:12px var(--mono);pointer-events:none}
+.viewer .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#cdd5ce}
+.viewer model-viewer:not(:defined) .fallback{z-index:1}
 .extra{justify-content:flex-start;gap:22px;margin-top:25px;font-size:14px}
 footer{font-size:12px;padding:30px var(--pad)}
 dialog{padding:16px;background:var(--ink);color:white;border:0;width:min(1280px,96vw)}
@@ -105,6 +110,7 @@ header{padding:15px var(--pad)}.brand{font-size:15px}.mark{width:23px;height:21p
 <p>현재 공개한 소리는 테스트용 합성 환경음이다. 도면과 신호 세기는 가상 조건이며 실제 관람 안내나 측정 결과로 사용할 수 없다.</p></section>
 <section id="archive"><div class="row"><div class="index">04　제작 이미지</div><small>12 IMAGES　 /　 누르면 확대</small></div><br><h2>귀에 닿는 장치에서 공간까지</h2>
 <p>헤드셋 NM01의 반투명 덮개 안에는 두 겹의 그릴이 있다. 오른쪽에는 회로를, 왼쪽에는 작은 팬을 배치했다. 내부 수납과 착용감을 살피기 위한 3D 시안이다.</p>
+<div class="viewer"><model-viewer src="models/NM01.glb" poster="images/NM01.jpg" alt="헤드셋 NM01의 회전 가능한 3D 시안" camera-controls auto-rotate rotation-per-second="12deg" interaction-prompt="auto" loading="lazy" reveal="auto" shadow-intensity=".8" exposure="1.3" touch-action="pan-y"><img class="fallback" slot="poster" src="images/NM01.jpg" alt="NM01 3D 시안 미리보기"></model-viewer><div class="hint">DRAG TO ROTATE　 /　 드래그하거나 손가락으로 돌려보세요</div></div>
 <div class="gallery"><figure><button><img loading="lazy" src="images/NM01.jpg" alt="NM01 · 헤드셋">01　NM01 · 헤드셋 ＋</button></figure>
 <figure><button><img loading="lazy" src="images/NM01-Exploded.jpg" alt="분해도">02　분해도 ＋</button></figure>
 <figure><button><img loading="lazy" src="images/Right.jpg" alt="오른쪽 회로">03　오른쪽 회로 ＋</button></figure>
@@ -207,4 +213,4 @@ let pos=0
 function show(i){pos=(i+imgs.length)%imgs.length;big.src=imgs[pos].src;big.alt=imgs[pos].alt;d.querySelector('span').textContent=(pos+1)+' / '+imgs.length+'　'+big.alt;if(!d.open)d.showModal()}
 imgs.forEach((x,i)=>x.parentNode.onclick=()=>show(i));el('prev').onclick=()=>show(pos-1);el('next').onclick=()=>show(pos+1);el('dismiss').onclick=()=>d.close()
 d.onkeydown=e=>{if(e.key==='ArrowLeft')show(pos-1);if(e.key==='ArrowRight')show(pos+1)}
-</script></body></html>
+</script><script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script></body></html>
