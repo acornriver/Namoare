@@ -35,8 +35,8 @@ function estimate({form='handfan',units=11,beacons=6,fan=form==='headset'?7150:3
  for(const x of [units,beacons,fan,amp,shell])if(!Number.isSafeInteger(x)||x<0||x>1000000)throw Error('정수 범위 오류');
  if(units<1||units>30)throw Error('1~30대 선택');
  if(beacons<1||beacons>20)throw Error('비콘 1~20대 선택');
- // 보드, 전원, PCB, 기타, 보호소자는 같다. 헤드셋만 귀덮개와 좌우 앰프·스피커가 든다
- const each=10560+13000+8000+5000+3000+fan+shell+(form==='headset'?22990+2*(1430+amp):1430+amp);
+ // 보드, 전원, PCB, 기타, 보호소자는 같다. 헤드셋은 귀덮개와 좌우 앰프·스피커, 손선풍기는 누름 버튼이 든다
+ const each=10560+13000+8000+5000+3000+fan+shell+(form==='headset'?22990+2*(1430+amp):1100+1430+amp);
  const common=693000+beacons*30000;
  const total=units*each+common;
  return {form,each,units,beacons,common,total,remaining250:2500000-total,remaining200:2000000-total};

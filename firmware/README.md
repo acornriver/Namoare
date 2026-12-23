@@ -5,7 +5,7 @@
 | 파일 | 보드 | 하는 일 |
 | --- | --- | --- |
 | beacon1.bin | 손잡이 시험기 B1 | 비콘 1번. 신호를 계속 보낸다 |
-| fan11.bin | [작동 손선풍기](../hardware/fan/README.md) R11 | 비콘 1번의 세기로 소리와 팬을 바꾼다. 세기도 USB로 내보낸다. receiver11과 번호가 같다 |
+| fan11.bin | [작동 손선풍기](../hardware/fan/README.md) R11 | 비콘 1번의 세기로 소리와 팬을 바꾼다. 버튼으로 멈추고 현장 값을 정한다. 세기도 USB로 내보낸다. receiver11과 번호가 같다 |
 | receiver11.bin | 손잡이 시험기 R11 | 수신기 11번. 세기를 USB로 내보낸다. 신호는 보내지 않는다 |
 | receiver12.bin | 손잡이 시험기 R12 | 수신기 12번 |
 | beacon.bin | 비콘 1번 | 거리 시험용. 받은 세기도 USB로 내보낸다 |
@@ -40,7 +40,7 @@ python -m esptool --chip esp32s3 --port COM3 write_flash 0x0 beacon1.bin
 | 파일 | SHA-256 |
 | --- | --- |
 | beacon1.bin | ad9396b146bc4b927e1b04f03adce27060cf870d3d9c33e22060be5ee78c7879 |
-| fan11.bin | 33b4a7175d68c93a5b7ba9d1a65b9c8c4906944590d52aec3be8a5d73750f248 |
+| fan11.bin | 5f8d3c9b2489794e2998a586be2ef09ccafa0c56128ccf84a5666124ec35888a |
 | receiver11.bin | 5be3485ffe4efdb72bbf90b546bd51fc62af73d733dd9523005a94dfed94f7ac |
 | receiver12.bin | 164bb51064c5e01068cf7983096bf580e816da3d08ef8356ecf6f3ba22ee1b4b |
 | beacon.bin | 1f2f1ba6c84f8838b76d40719f1ea5b29ded5074fe97047a796a14dfbad08f0a |

@@ -28,6 +28,16 @@ int main(int argc,char** argv){
     if(ms==8000) need(breeze(s,v.swell)>.9f,"near fan");
     if(cut>0&&ms==cut+1000) need(breeze(s,v.swell)==0,"fan stops in silence");
   }
+  // 버튼: 떨림은 거르고, 짧은 횟수와 1초 누름을 구분하고, 누르고 있어도 한 번만 알린다
+  Button b; Stop st; int got=0,events=0; int64_t t=0;
+  auto run=[&](bool down,int ms){ for(int64_t end=t+ms;t<end;t+=10){ int n=b.tick(down,t); if(n){ got=n; events++; if(n==HELD) st.stopped=!st.stopped; } st.tick(t); } };
+  run(false,500); run(true,20); run(false,1000); need(events==0,"bounce ignored");
+  run(true,150); run(false,800); need(events==1&&got==1&&!st.stopped,"one click");
+  for(int i=0;i<3;i++){ run(true,120); run(false,200); } run(false,800); need(events==2&&got==3,"three clicks");
+  run(true,980); need(events==2,"under 1 s"); run(true,5000); need(events==3&&got==HELD&&st.stopped&&st.gain==0,"hold stops once");
+  run(false,60000); need(events==3&&st.gain==0,"silent for 60 s without signal rules");
+  run(true,1100); run(false,1400); need(!st.stopped&&st.gain>.3f&&st.gain<.7f,"fades back"); run(false,2500); need(st.gain==1&&events==4,"full again");
+  Scene z; z.level=-63; need(bars(z)==1,"1 bar"); z.level=-51.5f; need(bars(z)==3,"3 bars"); z.level=-30; need(bars(z)==5,"5 bars");
   auto rms=[](double e,int n){ return std::sqrt(e/n); };
   double f=rms(far_e,fn),n=rms(near_e,nn),q=rms(quiet_e,qn),w=rms(sea_e,sn);
   std::printf("cut %lld ms, wave +%lld ms, peak %d, rms far %.0f near %.0f silence %.0f wave %.0f\n",(long long)cut,(long long)(sea-cut),peak,f,n,q,w);

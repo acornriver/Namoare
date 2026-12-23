@@ -33,6 +33,43 @@ struct Scene {
   }
 };
 
+// 버튼 하나로 길게 누르기와 짧게 누른 횟수를 구분한다
+constexpr int HOLD_MS=1000, CLICK_GAP_MS=450, SETTLE_MS=30, STOP_MS=2000, START_MS=3000;
+constexpr int HELD=-1;
+struct Button {
+  bool raw=false, down=false, held=false;
+  int clicks=0;
+  int64_t raw_at=0, edge=0;
+  // 0은 아무 일 없음, HELD는 1초 누름, 1 이상은 짧게 누른 횟수
+  int tick(bool pressed,int64_t ms){
+    if(pressed!=raw){ raw=pressed; raw_at=ms; }
+    if(raw!=down && ms-raw_at>=SETTLE_MS){          // 접점 떨림을 거른다
+      down=raw; edge=ms;
+      if(down) held=false; else if(!held) clicks++;
+    }
+    if(down && !held && ms-edge>=HOLD_MS){ held=true; clicks=0; return HELD; }
+    if(!down && clicks && ms-edge>=CLICK_GAP_MS){ int n=clicks; clicks=0; return n; }
+    return 0;
+  }
+};
+
+// 신호와 관계없이 2초에 걸쳐 멈추고 3초에 걸쳐 돌아온다
+struct Stop {
+  bool stopped=false;
+  float gain=1;                                    // 소리와 바람에 곱한다
+  int64_t last=0;
+  void tick(int64_t ms){
+    float step=float(ms-last)/(stopped?STOP_MS:START_MS); last=ms;
+    gain=std::clamp(gain+(stopped?-step:step),0.f,1.f);
+  }
+};
+
+// 신호 세기를 삐 소리 1~5번으로. 끊기는 곳 근처가 1, 가까운 곳이 5
+inline int bars(const Scene& s){
+  float span=float(std::max(6,s.range.near_dbm-s.range.cut_dbm));
+  return 1+int(std::clamp((s.level-s.range.cut_dbm)/span,0.f,1.f)*4+.5f);
+}
+
 // 잎은 부딪히는 짧은 잡음 알갱이, 파도는 느리게 부푸는 잡음이다.
 struct Voice {
   uint32_t seed=0x6e616d6f;

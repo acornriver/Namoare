@@ -1,4 +1,4 @@
-"""NAMOARE 작동 손선풍기. 40 mm 팬, 40 mm 스피커, 400핀 빵판이 들어가는 케이스. 단위 mm.
+"""NAMOARE 작동 손선풍기. 40 mm 팬, 40 mm 스피커, 400핀 빵판, 누름 버튼이 들어가는 케이스. 단위 mm.
 필요한 것: Python 3.12, pip install build123d trimesh networkx lxml
 실행: python fan.py  (print 폴더의 STL, STEP, 3MF를 새로 만든다)
 """
@@ -17,6 +17,9 @@ FAN, FAN_T = 40.0, 10.0
 SPK_D = 40.0
 BB_W, BB_L, BB_T = 55.0, 82.0, 8.5
 PLUG_W = 14.0
+# 버튼 W12N-M. 구멍 12는 판매처 표기, 벽 안쪽 길이는 사진 비율로 약 32라서 36으로 잡았다. 너트 크기도 어림이다.
+BTN_D, BTN_IN, BTN_NUT = 12.0, 36.0, 17.4
+BTN_Y, BTN_Z = 33.3, 21.0                 # 앞에서 보아 왼쪽 위
 
 WALL, FLOOR, FACE = 3.0, 2.0, 2.4
 IN_W, IN_L, DEPTH = 60.0, 92.0, 47.0      # 머리 안쪽 폭, 길이, 앞판을 뺀 바깥 깊이
@@ -35,6 +38,11 @@ def block(x0, x1, y0, y1, z0, z1):
 
 def cylinder(r, z0, z1, x=0, y=0):
     return Pos(x, y, (z0 + z1) / 2) * Cylinder(r, z1 - z0)
+
+
+def across(r, x0, x1, y, z):
+    """x 방향으로 누운 원통"""
+    return Pos((x0 + x1) / 2, y, z) * Rot(0, 90, 0) * Cylinder(r, x1 - x0)
 
 
 def rounded(w, l, r, z0, z1, y=0):
@@ -67,6 +75,7 @@ def body():
         shell -= block(-OUT_W / 2 - 1, -IN_W / 2 + 1, y - 1.5, y + 1.5, 13, 32)
     for x in range(-15, 16, 6):
         shell -= block(x - 1.5, x + 1.5, IN_L / 2 - 1, OUT_L / 2 + 1, 13, 32)
+    shell -= across(BTN_D / 2 + .3, -OUT_W / 2 - 1, -IN_W / 2 + 1, BTN_Y, BTN_Z)      # 버튼 구멍
     # 앞판 걸쇠 홈
     for s in (-1, 1):
         for y in CLIP_Y:
@@ -197,12 +206,15 @@ if __name__ == "__main__":
         "fan": block(-FAN / 2, FAN / 2, FAN_Y - FAN / 2, FAN_Y + FAN / 2, inside - FAN_T, inside),
         "speaker-rim": cylinder(SPK_D / 2, inside - 1.5, inside, 0, SPK_Y),
         "speaker-back": cylinder(16, inside - 16, inside - 1.5, 0, SPK_Y),
+        "button": across(BTN_D / 2, -OUT_W / 2, -OUT_W / 2 + BTN_IN, BTN_Y, BTN_Z),
+        "button-nut": across(BTN_NUT / 2, -IN_W / 2, -IN_W / 2 + 3, BTN_Y, BTN_Z),
     }
     vol = lambda a, b: round(sum(s.volume for s in (a & b).solids()) if (a & b) else 0, 2)
     clash = {"body-face": vol(parts["body"], front)}
     for k, v in things.items():
         clash[f"body-{k}"], clash[f"face-{k}"] = vol(parts["body"], v), vol(front, v)
-    for a, b in (("jumpers", "fan"), ("jumpers", "speaker-back"), ("amp", "speaker-back"), ("capacitor", "fan"), ("mosfet", "fan"), ("fan", "speaker-rim")):
+    for a, b in (("jumpers", "fan"), ("jumpers", "speaker-back"), ("amp", "speaker-back"), ("capacitor", "fan"), ("mosfet", "fan"), ("fan", "speaker-rim"),
+                 *((b, o) for b in ("button", "button-nut") for o in ("breadboard", "xiao", "amp", "mosfet", "capacitor", "jumpers", "fan", "speaker-back"))):
         clash[f"{a}-{b}"] = vol(things[a], things[b])
     standing = Rot(90, 0, 0) * parts["body"]                  # 앞면이 -y를 본다
     bb = standing.bounding_box()

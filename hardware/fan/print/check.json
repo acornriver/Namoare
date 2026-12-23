@@ -5,7 +5,7 @@
    206.0,
    47.0
   ],
-  "volume_cm3": 127.7
+  "volume_cm3": 127.3
  },
  "face": {
   "size_mm": [
@@ -44,12 +44,32 @@
   "face-speaker-rim": 0,
   "body-speaker-back": 0,
   "face-speaker-back": 0,
+  "body-button": 0,
+  "face-button": 0,
+  "body-button-nut": 0,
+  "face-button-nut": 0,
   "jumpers-fan": 0,
   "jumpers-speaker-back": 0,
   "amp-speaker-back": 0,
   "capacitor-fan": 0,
   "mosfet-fan": 0,
   "fan-speaker-rim": 0,
+  "button-breadboard": 0,
+  "button-xiao": 0,
+  "button-amp": 0,
+  "button-mosfet": 0,
+  "button-capacitor": 0,
+  "button-jumpers": 0,
+  "button-fan": 0,
+  "button-speaker-back": 0,
+  "button-nut-breadboard": 0,
+  "button-nut-xiao": 0,
+  "button-nut-amp": 0,
+  "button-nut-mosfet": 0,
+  "button-nut-capacitor": 0,
+  "button-nut-jumpers": 0,
+  "button-nut-fan": 0,
+  "button-nut-speaker-back": 0,
   "body-stand": 0
  }
 }
