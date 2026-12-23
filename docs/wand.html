@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나모아레 | 손잡이 시험기 조립</title>
+<meta name="description" content="신호 세기를 재는 손잡이 시험기에 들어가는 부품과 조립 순서">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#090e0d;--paper:#f3f4ec;--lime:#c2fa92;--rule:#b9bfb5;--green:#52735b;--pad:clamp(20px,5vw,90px)}
+body{margin:0;background:var(--paper);color:#151c19;font:16px/1.8 system-ui,'Malgun Gothic',sans-serif;word-break:keep-all}
+a{color:inherit}:focus-visible{outline:3px solid #6ba4ff;outline-offset:4px}
+h1,h2,h3,p,figure,ul{margin:0}
+header{background:var(--ink);color:var(--paper);padding:22px var(--pad) clamp(38px,5vw,70px)}
+header>a{font-size:14px}h1{font-size:clamp(32px,4.4vw,68px);font-weight:550;letter-spacing:-.05em;line-height:1.3;margin:clamp(28px,4vw,56px) 0 14px}
+header p{max-width:42em;color:#dfe6dc}header b{color:var(--lime);font-weight:600}
+main{max-width:1500px;margin:auto}
+section{padding:clamp(44px,5.5vw,90px) var(--pad);border-bottom:1px solid var(--rule)}
+h2{font-size:clamp(25px,2.7vw,42px);font-weight:550;letter-spacing:-.045em;line-height:1.4}
+h3{font-size:19px;font-weight:600;letter-spacing:-.02em}
+section>p{margin-top:12px;max-width:44em;color:#404c44}
+.kind{margin-top:38px;padding-bottom:8px;border-bottom:1px solid}
+.parts{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px;margin-top:20px}
+.parts.made{grid-template-columns:repeat(5,1fr)}
+figure svg{display:block;width:100%;height:auto;background:#e4e9dd}
+.parts figcaption{margin-top:10px;font-size:14px;line-height:1.65}.parts b,.parts span{display:block}.parts b{font-size:16px}.parts span{color:var(--green)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 22px;margin:34px 0 0;padding:0;list-style:none}
+.steps h3{margin-top:14px}.steps p{font-size:15px;color:#404c44;margin-top:4px}
+.steps i{font-style:normal;color:var(--green);margin-right:9px}
+.plug{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 22px;margin-top:34px}.plug p{font-size:15px;color:#404c44;margin-top:4px}.plug h3{margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px 5vw}.two ul{padding-left:1.2em;margin-top:14px}.two li{margin:7px 0}
+.links{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;font-size:15px}
+svg text{font-family:system-ui,'Malgun Gothic',sans-serif;fill:#151c19}
+.new{stroke:#151c19;stroke-width:1.1}
+@media(max-width:900px){.parts,.parts.made{grid-template-columns:1fr 1fr}.steps,.plug{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+@media(max-width:560px){.steps,.plug{grid-template-columns:1fr}.steps svg{max-height:115vw}}
+@media print{header{background:none;color:black}header p,header b{color:black}li,figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<!-- 좌표는 wand.py와 같은 mm. 위아래만 뒤집었다. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#151c19"/></marker>
+<g id="shell" stroke="#5d6b61" stroke-width=".7">
+<rect x="-15" y="0" width="30" height="142" rx="7" fill="#cbd2c6"/><circle r="36" fill="#cbd2c6"/><path d="M-14.6 32.9V44H14.6V32.9z" fill="#cbd2c6" stroke="none"/>
+<circle r="33" fill="#eef0e8"/>
+<path d="M-5-37V-31H5V-37z" fill="#e4e9dd" stroke="none"/>
+<path d="M-6.5 29V64H-3.5V142H3.5V64H6.5V29z" fill="#aab4a7"/>
+<g fill="#7d8a7f" stroke="none"><path d="M-7.4 70h2.2v4h-2.2zM5.2 70h2.2v4H5.2zM-7.4 106h2.2v4h-2.2zM5.2 106h2.2v4H5.2z"/></g>
+</g>
+<g id="seat" stroke="#5d6b61" stroke-width=".6"><rect x="-23" y="-23" width="46" height="15" fill="#d9ded3"/>
+<rect x="-5" y="-8" width="10" height="24" fill="#d9ded3"/>
+<path d="M-10.6 5.5h1.5v8h-1.5zM9.1 5.5h1.5v8H9.1zM-10.7 20.25h3.9V32h-3.9zM6.8 20.25h3.9V32H6.8z" fill="#8f9c91"/></g>
+<g id="board"><rect x="-8.9" y="-1" width="17.8" height="21" rx="1.4" fill="#1f4d3a"/>
+<rect x="-6.2" y="1" width="11" height="10" rx=".6" fill="#b9c1ba"/>
+<g fill="#e5c46b"><path d="M-8.9 .6h1.7v1.5h-1.7zM-8.9 3.1h1.7v1.5h-1.7zM-8.9 5.6h1.7v1.5h-1.7zM-8.9 8.1h1.7v1.5h-1.7zM-8.9 10.6h1.7v1.5h-1.7zM-8.9 13.1h1.7v1.5h-1.7zM-8.9 15.6h1.7v1.5h-1.7zM7.2 3.1h1.7v1.5H7.2zM7.2 5.6h1.7v1.5H7.2zM7.2 8.1h1.7v1.5H7.2zM7.2 10.6h1.7v1.5H7.2zM7.2 13.1h1.7v1.5H7.2zM7.2 15.6h1.7v1.5H7.2z"/></g>
+<circle cx="6.6" cy="1" r="1.35" fill="#f0d27a" stroke="#6b5520" stroke-width=".4"/>
+<rect x="-4.5" y="14" width="9" height="7.5" rx="1" fill="#dfe3df" stroke="#5d6b61" stroke-width=".5"/></g>
+<g id="ant"><rect x="-20" y="-20" width="40" height="8" rx="1" fill="#33403a"/><path d="M-17-16H12M-17-18.200h9M-17-13.800h9" stroke="#c9a24e" stroke-width=".7" fill="none"/></g>
+<path id="lead" d="M14-13C17-4 12-4 6.600 1" fill="none" stroke="#33403a" stroke-width="1.2"/>
+<g id="cable"><path d="M0 46V170" stroke="#26302b" stroke-width="4"/><rect x="-6" y="22.600" width="12" height="25" rx="2" fill="#26302b"/></g>
+<g id="ties" fill="#f3f4ec" stroke="#26302b" stroke-width=".6"><rect x="-8" y="70.600" width="16" height="2.800" rx=".8"/><rect x="-8" y="106.600" width="16" height="2.800" rx=".8"/></g>
+<g id="cover"><path fill-rule="evenodd" d="M-36 0a36 36 0 1 0 72 0a36 36 0 1 0-72 0zM-12-2V21H12V-2z" fill="#95b981" stroke="#3f5a45" stroke-width=".8"/>
+<g stroke="#eef0e8" stroke-width="3" stroke-linecap="round"><path id="fin" d="M18.500 0H27"/><use href="#fin" transform="rotate(26)"/><use href="#fin" transform="rotate(-26)"/><use href="#fin" transform="rotate(180)"/><use href="#fin" transform="rotate(154)"/><use href="#fin" transform="rotate(206)"/></g></g>
+<g id="foot" fill="#6d8674" stroke="#33463a" stroke-width=".7"><path d="M-45 147v-3.500l1.500-1.500h87l1.500 1.500v3.500z"/><path d="M-18.300 142v-29h12.300v29zM18.300 142v-29H6v29z"/></g>
+<g id="inside"><use href="#shell"/><use href="#seat"/><use href="#ant"/><use href="#board"/><use href="#lead"/></g>
+</defs></svg>
+
+<header><a href="index.html">← 나모아레 홈</a>
+<h1>손잡이 시험기,<br>무엇을 어떻게 넣나</h1>
+<p>신호 세기를 재는 도구다. 안에는 <b>보드와 안테나만</b> 들어가고 전기는 USB 케이블로 받는다. 납땜, 회로기판(PCB), 배터리는 필요 없다.</p></header>
+<main>
+<section><h2>필요한 부품</h2><p>같은 손잡이를 세 개 만든다. 괄호 안은 세 개를 모두 만들 때의 수량이다.</p>
+<h3 class="kind">사는 것</h3>
+<div class="parts">
+<figure><svg viewBox="-20 -11 40 41" role="img" aria-label="XIAO ESP32-S3 보드"><use href="#board"/></svg><figcaption><b>XIAO ESP32-S3 보드</b><span>1개 (3개)</span>신호를 보내거나 잰다. 엄지손톱만 하다.</figcaption></figure>
+<figure><svg viewBox="-24 -40 48 49" role="img" aria-label="납작한 안테나와 가는 선"><use href="#ant"/><use href="#lead"/><circle cx="6.600" cy="1" r="1.700" fill="#f0d27a" stroke="#6b5520" stroke-width=".5"/></svg><figcaption><b>안테나</b><span>1개 (3개)</span>보드 묶음에 들어 있다. 받으면 개수를 센다. 실제 모양은 다를 수 있다.</figcaption></figure>
+<figure><svg viewBox="0 0 100 102" role="img" aria-label="USB 케이블"><path d="M27 36V62C27 92 73 92 73 62V44" fill="none" stroke="#26302b" stroke-width="5"/><rect x="19" y="24" width="16" height="22" rx="3" fill="#26302b"/><rect x="22.500" y="13" width="9" height="11" rx="3" fill="#b9c1ba"/><rect x="63" y="24" width="20" height="24" rx="2" fill="#26302b"/><rect x="66" y="11" width="14" height="13" fill="#b9c1ba"/><text x="27" y="9" font-size="7.500" text-anchor="middle">C</text><text x="73" y="8" font-size="7.500" text-anchor="middle">A</text></svg><figcaption><b>USB-C 데이터 케이블</b><span>1개 (3개)</span>C는 보드에, A는 충전기나 노트북에 꽂는다. 충전 전용은 안 된다.</figcaption></figure>
+<figure><svg viewBox="0 0 100 102" role="img" aria-label="케이블타이"><g fill="none" stroke="#26302b" stroke-width="3"><path d="M20 36H80"/><path d="M20 66H80"/></g><rect x="14" y="31" width="10" height="10" fill="#26302b"/><rect x="14" y="61" width="10" height="10" fill="#26302b"/></svg><figcaption><b>케이블타이</b><span>2개 (6개)</span>케이블이 당겨져도 빠지지 않게 묶는다.</figcaption></figure>
+<figure><svg viewBox="0 0 100 102" role="img" aria-label="USB 충전기"><path d="M41 14v14M59 14v14" stroke="#7d8a7f" stroke-width="5"/><rect x="27" y="27" width="46" height="52" rx="6" fill="#fafbf6" stroke="#26302b" stroke-width="1.500"/><rect x="37" y="58" width="11" height="5" fill="#26302b"/><rect x="52" y="58" width="11" height="5" fill="#26302b"/></svg><figcaption><b>USB 충전기</b><span>B1에만 (1개)</span>나머지 두 개는 노트북에 꽂는다.</figcaption></figure>
+</div>
+<h3 class="kind">3D 프린터로 뽑는 것</h3>
+<div class="parts made">
+<figure><svg viewBox="-94.500 -44 189 194" role="img" aria-label="몸체"><use href="#shell"/><use href="#seat"/></svg><figcaption><b>몸체</b><span>1개 (3개)</span>머리 지름 7.2 cm, 길이 17.8 cm.</figcaption></figure>
+<figure><svg viewBox="-48 -49 96 98" role="img" aria-label="뚜껑"><use href="#cover"/><text y="-13" font-size="12" font-weight="700" text-anchor="middle">R11</text></svg><figcaption><b>뚜껑</b><span>1개 (3개)</span>B1, R11, R12 이름이 새겨져 있다.</figcaption></figure>
+<figure><svg viewBox="-55 76 110 112" role="img" aria-label="받침"><use href="#foot"/></svg><figcaption><b>받침</b><span>세워 둘 때 (3개)</span>손에 들고 잴 때는 필요 없다.</figcaption></figure>
+</div>
+</section>
+
+<section><h2>조립 순서</h2><p>먼저 보드에 <a href="https://github.com/acornriver/Namoare/blob/main/firmware/README.md">펌웨어</a>를 올려 둔다. 앞에서 본 그림이고, 밝은 초록색이 그 단계에서 움직이는 부분이다.</p>
+<ol class="steps">
+<li><figure><svg viewBox="-30 -30 60 60" role="img" aria-label="안테나 선을 보드 단자에 끼운다"><use href="#ant" transform="translate(0 -5)"/><path d="M14-18C24-8 17-13 6.600-6" fill="none" stroke="#33403a" stroke-width="1.200"/><circle cx="6.600" cy="-6" r="1.700" fill="#c2fa92" class="new" style="stroke-width:.5"/><use href="#board" transform="translate(0 4)"/><circle cx="6.600" cy="5" r="3" fill="none" stroke="#8fe04f" stroke-width="1"/><path d="M6.600-3.600V.8" stroke="#151c19" stroke-width=".7" marker-end="url(#tip)"/><path d="M10 5H14" stroke="#151c19" stroke-width=".4"/><text x="14.600" y="4.500" font-size="2.900">동그란</text><text x="14.600" y="8.300" font-size="2.900">단자</text></svg></figure>
+<h3><i>1</i>안테나를 보드에 끼운다</h3><p>선 끝을 작은 금색 단자에 똑바로 대고 누른다. 비스듬히 누르면 단자가 망가질 수 있다.</p></li>
+<li><figure><svg viewBox="-42 -42 84 84" role="img" aria-label="USB 단자가 아래로 가게 보드를 걸쇠에 끼운다"><use href="#shell"/><use href="#seat"/><use href="#board"/><rect x="-8.900" y="-1" width="17.800" height="21" rx="1.400" fill="none" stroke="#8fe04f" stroke-width="1.300"/><path d="M-24 9.500H-12.500M24 9.500H12.500" stroke="#151c19" stroke-width=".5"/><text x="-24" y="6" font-size="4" text-anchor="middle">걸쇠</text><text x="24" y="6" font-size="4" text-anchor="middle">걸쇠</text><path d="M4.500 19H15" stroke="#151c19" stroke-width=".5"/><text x="15.600" y="20.500" font-size="4">USB</text></svg></figure>
+<h3><i>2</i>보드를 걸쇠에 끼운다</h3><p>USB 단자가 손잡이 쪽을 향하게 놓고, 양쪽 걸쇠에 걸릴 때까지 위에서 누른다.</p></li>
+<li><figure><svg viewBox="-42 -42 84 84" role="img" aria-label="안테나를 위쪽 선반에 붙인다"><use href="#inside"/><rect x="-20" y="-20" width="40" height="8" rx="1" fill="none" stroke="#8fe04f" stroke-width="1.300"/><text y="-25.500" font-size="4" text-anchor="middle">위쪽 선반</text></svg></figure>
+<h3><i>3</i>안테나를 선반에 붙인다</h3><p>안테나 뒷면의 스티커로 붙인다. 스티커가 없으면 얇은 양면테이프를 쓴다. 선은 걸쇠에 끼지 않게 둔다.</p></li>
+<li><figure><svg viewBox="-52 -44 104 206" role="img" aria-label="USB 케이블을 홈에 눕히고 두 곳을 묶는다"><use href="#inside"/><use href="#cable"/><path d="M0 48V170" stroke="#8fe04f" stroke-width="1.200"/><rect x="-6" y="22.600" width="12" height="25" rx="2" fill="none" stroke="#8fe04f" stroke-width="1.300"/><use href="#ties"/><g stroke="#151c19" stroke-width=".5"><path d="M8 72H20M8 108H20M-6 36H-21"/></g><text x="21" y="74" font-size="5.500">묶기</text><text x="21" y="110" font-size="5.500">묶기</text><text x="-22" y="50" font-size="5.500" text-anchor="middle">꽂기</text><path d="M-21 36V44" stroke="#151c19" stroke-width=".5"/></svg></figure>
+<h3><i>4</i>케이블을 꽂고 묶는다</h3><p>USB-C를 보드에 꽂고 손잡이 홈에 눕힌다. 구멍 두 쌍에 케이블타이를 끼워 묶고 남은 끝을 자른다.</p></li>
+<li><figure><svg viewBox="-52 -44 104 206" role="img" aria-label="뚜껑을 덮어 누른다"><use href="#inside"/><use href="#cable"/><use href="#ties"/><use href="#cover"/><circle r="36" fill="none" stroke="#8fe04f" stroke-width="1.500"/><text y="-13" font-size="12" font-weight="700" text-anchor="middle">R11</text><g stroke="#151c19" stroke-width=".5"><path d="M10 17L28 45"/></g><text x="20" y="51" font-size="5.500">버튼 창</text></svg></figure>
+<h3><i>5</i>뚜껑을 눌러 닫는다</h3><p>이름이 바로 보이게 놓고 양옆을 누른다. 가운데 창으로 보드의 버튼과 불빛이 보인다.</p></li>
+<li><figure><svg viewBox="-52 -44 104 206" role="img" aria-label="받침에 세운다. 케이블은 앞쪽 홈으로 나온다"><use href="#shell"/><use href="#board"/><path d="M0 46V139C0 152 22 154 52 154" fill="none" stroke="#26302b" stroke-width="4"/><rect x="-6" y="22.600" width="12" height="25" rx="2" fill="#26302b"/><use href="#ties"/><use href="#cover"/><text y="-13" font-size="12" font-weight="700" text-anchor="middle">B1</text><use href="#foot"/><path d="M0 110V139C0 152 22 154 52 154" fill="none" stroke="#26302b" stroke-width="4"/><path d="M-22 50V108" stroke="#151c19" stroke-width=".7" marker-start="url(#tip)" marker-end="url(#tip)"/><text x="-25" y="76" font-size="5.500" text-anchor="end">잡는</text><text x="-25" y="83" font-size="5.500" text-anchor="end">곳</text></svg></figure>
+<h3><i>6</i>들거나 세운다</h3><p>들 때는 손잡이만 잡는다. 머리를 손으로 가리면 신호가 약해진다. 고정할 때는 받침에 꽂고 케이블을 앞으로 뺀다.</p></li>
+</ol></section>
+
+<section><h2>케이블 반대쪽은 어디에 꽂나</h2><p>세 개 모두 안에 든 부품은 같다. 보드에 올린 펌웨어와 케이블을 꽂는 곳만 다르다.</p>
+<div class="plug">
+<div><figure><svg viewBox="0 0 200 112" role="img" aria-label="B1은 충전기에 꽂는다"><g transform="translate(45 25) scale(.5)"><use href="#shell"/><use href="#cover"/><text y="-12" font-size="14" font-weight="700" text-anchor="middle">B1</text><use href="#foot"/></g><path d="M45 92C60 108 110 104 142 76" fill="none" stroke="#26302b" stroke-width="2.500"/><path d="M137 27v9M151 27v9" stroke="#7d8a7f" stroke-width="4"/><rect x="127" y="35" width="34" height="40" rx="4" fill="#fafbf6" stroke="#26302b"/><text x="144" y="59" font-size="9" text-anchor="middle">충전기</text></svg></figure><h3>B1 · 신호를 보낸다</h3><p>전기만 있으면 된다. 콘센트가 없으면 보조배터리도 되지만, 전기를 적게 써서 저절로 꺼지는 제품이 있다.</p></div>
+<div><figure><svg viewBox="0 0 200 112" role="img" aria-label="R11은 노트북에 꽂는다"><g transform="translate(45 25) scale(.5)"><use href="#shell"/><use href="#cover"/><text y="-12" font-size="14" font-weight="700" text-anchor="middle">R11</text></g><path d="M45 94C52 110 92 106 108 84" fill="none" stroke="#26302b" stroke-width="2.500"/><rect x="116" y="34" width="62" height="42" rx="3" fill="#26302b"/><rect x="120" y="38" width="54" height="34" fill="#f3f4ec"/><path d="M124 64l9-9 9 5 10-14 9 8 9-4" fill="none" stroke="#52735b" stroke-width="2"/><path d="M106 78h82l5 8H101z" fill="#8f9c91"/></svg></figure><h3>R11 · 신호를 잰다</h3><p>잰 값을 USB로 보내므로 노트북이 필요하다. 보조배터리에 꽂으면 켜지기만 하고 기록이 남지 않는다.</p></div>
+<div><figure><svg viewBox="0 0 200 112" role="img" aria-label="R12도 노트북에 꽂는다"><g transform="translate(45 25) scale(.5)"><use href="#shell"/><use href="#cover"/><text y="-12" font-size="14" font-weight="700" text-anchor="middle">R12</text></g><path d="M45 94C52 110 92 106 108 84" fill="none" stroke="#26302b" stroke-width="2.500"/><rect x="116" y="34" width="62" height="42" rx="3" fill="#26302b"/><rect x="120" y="38" width="54" height="34" fill="#f3f4ec"/><path d="M124 60l9-4 9 8 10-11 9 3 9-9" fill="none" stroke="#52735b" stroke-width="2"/><path d="M106 78h82l5 8H101z" fill="#8f9c91"/></svg></figure><h3>R12 · 비교용으로 잰다</h3><p>측정 화면은 한 번에 한 대만 읽는다. R11로 잰 뒤 바꿔 꽂아 같은 자리의 값을 비교한다.</p></div>
+</div>
+<p style="margin-top:28px">B1을 세워 두고 한 사람이 R11과 노트북을 들고 걷는다. 노트북에서는 <a href="field.html">비콘 배치와 측정</a>의 <b>02 수신 측정</b>을 Chrome이나 Edge로 연다.</p></section>
+
+<section class="two"><div><h2>들어가지 않는 것</h2><ul><li>보조배터리. 넣을 자리가 없다.</li><li>스피커, 앰프, 팬. 소리는 빵판에서 따로 시험한다.</li><li>회로기판(PCB). 나중에 헤드셋을 만들 때 쓴다.</li><li>보드와 함께 오는 검은 핀 막대. 이번에는 납땜하지 않고 보관한다.</li></ul></div>
+<div><h2>뽑기 전에</h2><ul><li>아직 출력해 보지 않은 설계다. 실물과 다를 수 있다.</li><li>보드와 케이블이 오면 끼움 확인 조각(0-fit)을 먼저 뽑아 맞춰 본다.</li><li>한 벌을 조립해 본 뒤 나머지를 뽑는다.</li></ul></div>
+<div class="links" style="grid-column:1/-1"><a href="buy.html">부품 구매표 (1단계)</a><a href="https://github.com/acornriver/Namoare/blob/main/hardware/wand/README.md">출력 설정과 파일</a><a href="https://github.com/acornriver/Namoare/blob/main/firmware/README.md">펌웨어 올리기</a></div></section>
+</main>
+</body>
+</html>
