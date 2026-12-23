@@ -40,7 +40,7 @@ python -m esptool --chip esp32s3 --port COM3 write_flash 0x0 beacon1.bin
 | 파일 | SHA-256 |
 | --- | --- |
 | beacon1.bin | ad9396b146bc4b927e1b04f03adce27060cf870d3d9c33e22060be5ee78c7879 |
-| fan11.bin | 5f8d3c9b2489794e2998a586be2ef09ccafa0c56128ccf84a5666124ec35888a |
+| fan11.bin | d884322547fa35c35179068e22a2d26fafcc732bfc4e6d8aacac308c2192a4b7 |
 | receiver11.bin | 5be3485ffe4efdb72bbf90b546bd51fc62af73d733dd9523005a94dfed94f7ac |
 | receiver12.bin | 164bb51064c5e01068cf7983096bf580e816da3d08ef8356ecf6f3ba22ee1b4b |
 | beacon.bin | 1f2f1ba6c84f8838b76d40719f1ea5b29ded5074fe97047a796a14dfbad08f0a |

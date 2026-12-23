@@ -24,8 +24,10 @@ static std::atomic<float> want_near{0}, want_wave{0}, volume{.5f}, gain{1}, sea_
 static std::atomic<float> tone{0};                 // 0은 장면 소리, 음수는 무음, 양수는 삐 소리 Hz
 static i2s_chan_handle_t speaker;
 static bool fan_on=true;
+static int fan_hz=25000;                           // 2선 팬 실측용: 25000 Hz 또는 100 Hz
 static int64_t kick_until=0, test_until=0, told=0;
 
+static void fan_freq(int hz){ fan_hz=(hz==100)?100:25000; ledc_set_freq(LEDC_LOW_SPEED_MODE,LEDC_TIMER_0,fan_hz); }
 static void fan_write(float v){ ledc_set_duty(LEDC_LOW_SPEED_MODE,LEDC_CHANNEL_0,uint32_t(v*1023)); ledc_update_duty(LEDC_LOW_SPEED_MODE,LEDC_CHANNEL_0); }
 
 static void audio_task(void*){
@@ -50,16 +52,17 @@ static void load(){
   if(nvs_get_i32(h,"near",&v)==ESP_OK) scene.range.near_dbm=v;
   if(nvs_get_i32(h,"cut",&v)==ESP_OK) scene.range.cut_dbm=v;
   if(nvs_get_i32(h,"vol",&v)==ESP_OK) volume=v/100.f;
+  if(nvs_get_i32(h,"pwm",&v)==ESP_OK && (v==100 || v==25000)) fan_hz=v;
   nvs_close(h);
 }
 static void save(){
   nvs_handle_t h; if(nvs_open("fan",NVS_READWRITE,&h)!=ESP_OK) return;
   nvs_set_i32(h,"near",scene.range.near_dbm); nvs_set_i32(h,"cut",scene.range.cut_dbm);
-  nvs_set_i32(h,"vol",int32_t(volume*100+.5f)); nvs_commit(h); nvs_close(h);
+  nvs_set_i32(h,"vol",int32_t(volume*100+.5f)); nvs_set_i32(h,"pwm",fan_hz); nvs_commit(h); nvs_close(h);
 }
 static void show(){
-  printf("# level=%.0f near=%d cut=%d volume=%.0f%% fan=%s linked=%d closeness=%.2f stopped=%d\n",scene.level,scene.range.near_dbm,
-         scene.range.cut_dbm,volume*100.f,fan_on?"on":"off",scene.linked,scene.near,stop.stopped);
+  printf("# level=%.0f near=%d cut=%d volume=%.0f%% fan=%s pwm=%dHz linked=%d closeness=%.2f stopped=%d\n",scene.level,scene.range.near_dbm,
+         scene.range.cut_dbm,volume*100.f,fan_on?"on":"off",fan_hz,scene.linked,scene.near,stop.stopped);
 }
 static void self_test(int64_t ms){ test_until=ms+1500; kick_until=0; }
 
@@ -83,11 +86,11 @@ static void amp_mute(){
 
 static void fan_start(){
   gpio_config_t b{}; b.pin_bit_mask=1ULL<<BUTTON; b.mode=GPIO_MODE_INPUT; b.pull_up_en=GPIO_PULLUP_ENABLE; ESP_ERROR_CHECK(gpio_config(&b));  // 누르면 GND
+  load();
   ledc_timer_config_t t{}; t.speed_mode=LEDC_LOW_SPEED_MODE; t.duty_resolution=LEDC_TIMER_10_BIT; t.timer_num=LEDC_TIMER_0;
-  t.freq_hz=25000; t.clk_cfg=LEDC_AUTO_CLK; ESP_ERROR_CHECK(ledc_timer_config(&t));
+  t.freq_hz=fan_hz; t.clk_cfg=LEDC_AUTO_CLK; ESP_ERROR_CHECK(ledc_timer_config(&t));
   ledc_channel_config_t c{}; c.gpio_num=FAN; c.speed_mode=LEDC_LOW_SPEED_MODE; c.channel=LEDC_CHANNEL_0; c.timer_sel=LEDC_TIMER_0;
   ESP_ERROR_CHECK(ledc_channel_config(&c));
-  load();
   i2s_chan_config_t ch=I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_0,I2S_ROLE_MASTER);
   ch.auto_clear=true;
   ESP_ERROR_CHECK(i2s_new_channel(&ch,&speaker,nullptr));
@@ -105,7 +108,7 @@ static void fan_start(){
   stop.last=now;
   if(gpio_get_level(BUTTON)==0){ bench=true; button.raw=button.down=button.held=true; }   // 이번 누름은 세지 않는다
   scene.cut_at=now; self_test(now); if(bench){ chime(3,now+1500); printf("# bench mode\n"); }  // 켜면 삐 소리와 바람으로 배선을 알린다
-  printf("# fan ready. n near, f far, + - volume, w fan, t test, s stop/start, r reset, ? status\n");
+  printf("# fan ready. n near, f far, + - volume, w fan, p pwm(25k/100Hz), t test, s stop/start, r reset, ? status\n");
 }
 
 static bool command(char c,int64_t ms){
@@ -116,9 +119,10 @@ static bool command(char c,int64_t ms){
   else if(c=='+'||c=='=') volume=std::min(1.f,volume+.1f);
   else if(c=='-') volume=std::max(0.f,volume-.1f);
   else if(c=='w') fan_on=!fan_on;
+  else if(c=='p') fan_freq(fan_hz==25000?100:25000);
   else if(c=='t') self_test(ms);
   else if(c=='s') stop.stopped=!stop.stopped;
-  else if(c=='r'){ r=Range{}; volume=.5f; fan_on=true; }
+  else if(c=='r'){ r=Range{}; volume=.5f; fan_on=true; fan_freq(25000); }
   else if(c!='?') return false;
   if(c!='?' && c!='t' && c!='w' && c!='s') save();
   show(); return ok;
@@ -135,6 +139,7 @@ static void press(int n,int64_t ms){
   else if(n==2) chime(command('n',ms)?2:0,ms);     // 여기를 가까운 곳으로
   else if(n==3) chime(command('f',ms)?3:0,ms);     // 여기를 끊기는 곳으로
   else if(n==4){ command('w',ms); chime(fan_on?4:1,ms); }
+  else if(n==5){ command('p',ms); chime(fan_hz==100?5:1,ms); }  // PWM 100 Hz(5번) ↔ 25 kHz(1번)
   else chime(0,ms);
 }
 

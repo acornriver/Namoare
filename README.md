@@ -41,7 +41,7 @@ Code 메뉴의 Download ZIP으로 전체를 받아 압축을 푼다. 파일 하�
 - Windows PowerShell에서 `.\setup.ps1`은 검사만 실행한다. 옵션은 따로 실행할 수 있다. -Git은 로컬 저장소 초기화, -Mcp는 Codex에 namoare 서버 등록, -KiCad는 winget 설치, -Firmware는 uv를 통한 PlatformIO 설치와 세 환경 빌드다. Node, Git, Codex CLI, winget, uv가 각각 필요하다. MCP 등록 후 새 세션에서 확인한다. GitHub 푸시와 기기 플래시는 자동 실행하지 않는다.
 - 전역 설정을 건드리지 않고 프로젝트 전용 Codex를 시작하려면 Windows PowerShell 7에서 `.\NAMOARE-Codex.ps1`을 실행한다. `.\NAMOARE-Codex.ps1 mcp get namoare`로 확인할 수 있다. VS Code용 설정은 .vscode/mcp.json에 있다.
 - Windows에서 NAMOARE-Codex.cmd를 다시 실행하면 MCP 0.3의 8개 도구를 읽는다. `node tools/test.mjs --kicad`는 작업 원본과 KiCad 예제의 검사, ngspice 조건 변경, 별도 생성본 재생성을 시험한다. 이 명령은 hardware/generated 안의 생성 파일을 교체한다. 해당 폴더에서 직접 편집하지 않는다.
-- 1차 실험 견적은 docs/prototype.csv 및 `node tools/namoare.mjs prototype`을 사용한다. 11대 예산과 별도다. 무선 3대는 49,890원, 손선풍기 1대분과 공구까지 포함하면 117,436원이다. 2026년 12월 24일 조회 기준이며 주문 직전에 가격과 재고를 다시 확인한다. 점퍼선만 보유한 것으로 본다. 팬은 빵판에서 MOSFET으로 켜고 끄며 질감만 시험한다. 귀덮개와 블로워는 헤드셋 보류 품목이라 합계에서 뺐다. 소리와 팬은 fan11 펌웨어만 다룬다.
+- 1차 실험 견적은 docs/prototype.csv 및 `node tools/namoare.mjs prototype`을 사용한다. 11대 예산과 별도다. 무선 3대는 49,120원, 손선풍기 1대분과 공구, 점퍼선까지 포함하면 114,191원이다. 2026년 12월 24일 조회 기준이며 주문 직전에 가격과 재고를 다시 확인한다. 팬은 빵판에서 MOSFET으로 켜고 끄며 질감만 시험한다. 귀덮개와 블로워는 헤드셋 보류 품목이라 합계에서 뺐다. 소리와 팬은 fan11 펌웨어만 다룬다.
 
 ## 팀 작업
 
