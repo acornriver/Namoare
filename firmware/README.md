@@ -1,10 +1,11 @@
 # 펌웨어 파일
 
-2026-12-24에 빌드했다. 여섯 가지 모두 성공했다. **실제 보드에는 아직 올려 보지 않았다.** 통신 시험용이며 소리와 팬은 제어하지 않는다.
+2026-12-24에 빌드했다. 일곱 가지 모두 성공했다. **실제 보드에는 아직 올려 보지 않았다.** fan11만 소리와 팬을 제어하고 나머지는 통신 시험용이다.
 
 | 파일 | 보드 | 하는 일 |
 | --- | --- | --- |
 | beacon1.bin | 손잡이 시험기 B1 | 비콘 1번. 신호를 계속 보낸다 |
+| fan11.bin | [작동 손선풍기](../hardware/fan/README.md) R11 | 비콘 1번의 세기로 소리와 팬을 바꾼다. 세기도 USB로 내보낸다. receiver11과 번호가 같다 |
 | receiver11.bin | 손잡이 시험기 R11 | 수신기 11번. 세기를 USB로 내보낸다. 신호는 보내지 않는다 |
 | receiver12.bin | 손잡이 시험기 R12 | 수신기 12번 |
 | beacon.bin | 비콘 1번 | 거리 시험용. 받은 세기도 USB로 내보낸다 |
@@ -33,12 +34,13 @@ python -m esptool --chip esp32s3 --port COM3 write_flash 0x0 beacon1.bin
 ## 빌드 기록
 
 - PlatformIO Core 6.2.0, espressif32 6.10.0, ESP-IDF 5.4.0
-- 앱 공간 1 MB 중 약 68%, 정적 RAM 약 10% 사용
+- 앱 공간 1 MB 중 68~72%, 정적 RAM 약 10% 사용
 - 처음 빌드에 약 20분, 이후 환경 하나에 약 2분. 개발 도구가 약 5 GB를 차지한다.
 
 | 파일 | SHA-256 |
 | --- | --- |
 | beacon1.bin | ad9396b146bc4b927e1b04f03adce27060cf870d3d9c33e22060be5ee78c7879 |
+| fan11.bin | a06334ab28568a3ae4e0ab2ced16b8cd7a2ee7fbee7651d81334ec1e551f5a49 |
 | receiver11.bin | 5be3485ffe4efdb72bbf90b546bd51fc62af73d733dd9523005a94dfed94f7ac |
 | receiver12.bin | 164bb51064c5e01068cf7983096bf580e816da3d08ef8356ecf6f3ba22ee1b4b |
 | beacon.bin | 1f2f1ba6c84f8838b76d40719f1ea5b29ded5074fe97047a796a14dfbad08f0a |

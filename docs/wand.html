@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>나모아레 | 손잡이 시험기 조립</title>
+<title>나모아레 | 비콘 손잡이 조립</title>
 <meta name="description" content="신호 세기를 재는 손잡이 시험기에 들어가는 부품과 조립 순서">
 <style>
 *{box-sizing:border-box}
@@ -67,10 +67,10 @@ svg text{font-family:system-ui,'Malgun Gothic',sans-serif;fill:#151c19}
 </defs></svg>
 
 <header><a href="index.html">← 나모아레 홈</a>
-<h1>손잡이 시험기,<br>무엇을 어떻게 넣나</h1>
-<p>신호 세기를 재는 도구다. 안에는 <b>보드와 안테나만</b> 들어가고 전기는 USB 케이블로 받는다. 납땜, 회로기판(PCB), 배터리는 필요 없다.</p></header>
+<h1>비콘 손잡이,<br>무엇을 어떻게 넣나</h1>
+<p>소리와 팬이 없는 작은 손잡이다. 비콘 B1에 쓰고, 신호 세기만 잴 때도 쓴다. 소리와 바람이 나오는 것은 <a href="fan.html">작동 손선풍기</a>다. 안에는 <b>보드와 안테나만</b> 들어가고 전기는 USB 케이블로 받는다. 납땜, 회로기판(PCB), 배터리는 필요 없다.</p></header>
 <main>
-<section><h2>필요한 부품</h2><p>같은 손잡이를 세 개 만든다. 괄호 안은 세 개를 모두 만들 때의 수량이다.</p>
+<section><h2>필요한 부품</h2><p>비콘용으로 하나면 된다. 괄호 안은 측정용까지 세 개를 만들 때의 수량이다.</p>
 <h3 class="kind">사는 것</h3>
 <div class="parts">
 <figure><svg viewBox="-20 -11 40 41" role="img" aria-label="XIAO ESP32-S3 보드"><use href="#board"/></svg><figcaption><b>XIAO ESP32-S3 보드</b><span>1개 (3개)</span>신호를 보내거나 잰다. 엄지손톱만 하다.</figcaption></figure>
@@ -111,7 +111,7 @@ svg text{font-family:system-ui,'Malgun Gothic',sans-serif;fill:#151c19}
 </div>
 <p style="margin-top:28px">B1을 세워 두고 한 사람이 R11과 노트북을 들고 걷는다. 노트북에서는 <a href="field.html">비콘 배치와 측정</a>의 <b>02 수신 측정</b>을 Chrome이나 Edge로 연다.</p></section>
 
-<section class="two"><div><h2>들어가지 않는 것</h2><ul><li>보조배터리. 넣을 자리가 없다.</li><li>스피커, 앰프, 팬. 소리는 빵판에서 따로 시험한다.</li><li>회로기판(PCB). 나중에 헤드셋을 만들 때 쓴다.</li><li>보드와 함께 오는 검은 핀 막대. 이번에는 납땜하지 않고 보관한다.</li></ul></div>
+<section class="two"><div><h2>들어가지 않는 것</h2><ul><li>보조배터리. 넣을 자리가 없다.</li><li>스피커, 앰프, 팬. <a href="fan.html">작동 손선풍기</a>에 들어간다.</li><li>회로기판(PCB). 나중에 헤드셋을 만들 때 쓴다.</li><li>보드와 함께 오는 검은 핀 막대. 이번에는 납땜하지 않고 보관한다.</li></ul></div>
 <div><h2>뽑기 전에</h2><ul><li>아직 출력해 보지 않은 설계다. 실물과 다를 수 있다.</li><li>보드와 케이블이 오면 끼움 확인 조각(0-fit)을 먼저 뽑아 맞춰 본다.</li><li>한 벌을 조립해 본 뒤 나머지를 뽑는다.</li></ul></div>
 <div class="links" style="grid-column:1/-1"><a href="buy.html">부품 구매표 (1단계)</a><a href="https://github.com/acornriver/Namoare/blob/main/hardware/wand/README.md">출력 설정과 파일</a><a href="https://github.com/acornriver/Namoare/blob/main/firmware/README.md">펌웨어 올리기</a></div></section>
 </main>

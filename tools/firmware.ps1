@@ -12,5 +12,5 @@ if (!(Test-Path '.venv\Scripts\pio.exe')) {
 $pio=(Resolve-Path '.venv\Scripts\pio.exe').Path
 & $pio run -e beacon -e headset -e headset2
 Check-NamoareExit
-& $pio run -d namsan/field/radio -e beacon1 -e receiver11 -e receiver12
+& $pio run -d namsan/field/radio -e beacon1 -e fan11 -e receiver11 -e receiver12
 Check-NamoareExit

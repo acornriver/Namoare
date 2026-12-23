@@ -8,7 +8,7 @@ const won=n=>n.toLocaleString('ko-KR');
 const day=q.asOf.split('-').map(Number);
 const groups=[
  ['1','무선 시험','보드 3개를 PC와 충전기에 연결해 신호 세기를 잰다. 납땜은 필요 없다.'],
- ['2','소리와 공구','앰프와 스피커를 빵판에서 시험한다. 인두와 측정기도 여기에 들어 있다.'],
+ ['2','작동 손선풍기와 공구','소리가 나고 팬이 도는 시제품 1대를 만든다. 인두와 측정기도 여기에 들어 있다.'],
  ['3','헤드셋 실측','팬의 바람과 소음을 비교하고, 귀덮개 안쪽 치수를 잰다.']];
 const line=i=>`<tr data-stage="${i.stage}" data-shop="${esc(i.shop)}"><td><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.part)} ↗</a><small>${esc(i.why)}</small></td><td class="wait">${esc(i.wait)}${i.returns?`<b>${esc(i.returns)}</b>`:''}</td><td><input aria-label="${esc(i.part)} 수량" type="number" min="0" max="100" value="${i.qty}"></td><td><input aria-label="${esc(i.part)} 단가" type="number" min="0" value="${i.unit}"></td><td><output>${won(i.amount)}</output></td></tr>`;
 const body=groups.map(([n,name,about])=>`<tbody><tr class="group"><th colspan="4">${n}. ${name}<small>${about}</small></th><th><output data-sum="${n}"></output></th></tr>${q.items.filter(i=>i.stage===+n).map(line).join('')}</tbody>`).join('');
@@ -26,11 +26,11 @@ const html=`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="vie
 <li><b>반품.</b> 앰프, 블로워, 전원 케이블은 반품이 안 된다고 적혀 있다. 품번과 수량을 한 번 더 본다.</li>
 <li><b>옵션.</b> 핀헤더는 색상을 고른다. 귀덮개는 헤드밴드형 H9A를 고른다. 비슷한 이름의 H9P3E는 헬멧용이다.</li>
 <li><b>PC 단자.</b> 케이블은 네모난 USB-A다. 수신기 2대를 동시에 기록하려면 USB-A 단자 2개가 필요하다. USB-C만 있는 노트북이면 허브를 준비한다.</li>
-<li><b>점퍼선 종류.</b> 가지고 있는 점퍼선에 양쪽이 모두 핀인 수-수 선이 20가닥 이상 있는지 본다.</li></ul>
+<li><b>점퍼선 종류.</b> 가지고 있는 점퍼선에 양쪽이 모두 핀인 수-수 선이 14가닥 이상 있는지 본다. 그중 2가닥은 잘라서 스피커 선으로 쓴다.</li></ul>
 <h2>아직 사지 않는 것</h2><ul>
 <li>PCB 0.4와 거기에 올릴 표면 실장 부품. 빵판 시험을 마친 뒤 주문한다.</li>
 <li>헤드셋 9대 분량의 보드, 앰프, 팬, 귀덮개. 1대로 소리와 착용을 확인한 뒤 정한다.</li>
-<li>보조배터리. 집에 있는 제품으로 먼저 시험한다. 전류가 작으면 저절로 꺼지는 제품이 있다.</li>
+<li>보조배터리. 손선풍기를 들고 다닐 때 쓴다. 집에 있는 제품으로 먼저 시험한다. 전류가 작으면 저절로 꺼지는 제품이 있다.</li>
 <li>출력용 PLA 필라멘트는 이 표에 없다. P2S에 남은 양을 먼저 확인한다.</li></ul>
 <p><small>디바이스마트 상품 금액은 부가세 포함이며 66,000원 이상이면 기본 배송비가 없고, 미만이면 2,700원이다. 도서산간과 분할 배송은 따로 계산한다. 귀덮개는 가격비교 최저가라 판매처에 따라 다르다. 저항은 한 봉지 가격으로 적었다.</small></p>
 <script>
