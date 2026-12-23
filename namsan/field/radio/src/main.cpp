@@ -26,6 +26,9 @@ void receive(const esp_now_recv_info_t* info,const uint8_t* data,int length){
   xQueueSend(readings,&r,0);
 }
 extern "C" void app_main(){
+#ifdef WITH_FAN
+  amp_mute();
+#endif
   setvbuf(stdout,nullptr,_IONBF,0);
   ESP_ERROR_CHECK(nvs_flash_init());
   ESP_ERROR_CHECK(esp_netif_init());

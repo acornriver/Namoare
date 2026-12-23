@@ -5,14 +5,15 @@
 #include <cstdint>
 
 struct Range { int near_dbm=-40, cut_dbm=-63; };   // 가까움, 끊김. 현장에서 바꾼다
-constexpr int LOST_MS=900, SILENCE_MS=1500, WAVE_IN_MS=4000, BACK_DB=3;
+constexpr int LOST_MS=900, SILENCE_MS=1500, WAVE_IN_MS=4000, RETURN_MS=3000, BACK_DB=3;
 constexpr int RATE=32000;                          // MAX98357A가 받는 주파수
 
 struct Scene {
   Range range;
   float level=-100, near=0, wave=0;                // 평균 세기, 가까움 0~1, 파도 0~1
   bool linked=false;
-  int64_t heard=-100000, cut_at=0;
+  float wave_from=0;                               // 돌아올 때 남아 있던 파도
+  int64_t heard=-100000, cut_at=0, back_at=0;
   void hear(int rssi,int64_t ms){
     level = ms-heard>LOST_MS ? float(rssi) : level+.25f*(rssi-level);
     heard=ms;
@@ -22,10 +23,13 @@ struct Scene {
     // 경계에서 켜졌다 꺼지지 않도록 돌아올 때는 3 dB 더 세야 한다
     bool on=fresh && level>=range.cut_dbm+(linked?0:BACK_DB);
     if(linked && !on) cut_at=ms;
+    if(!linked && on){ back_at=ms; wave_from=wave; }
     linked=on;
     float span=float(std::max(6,range.near_dbm-range.cut_dbm));
-    near = on ? std::clamp((level-range.cut_dbm)/span,0.f,1.f) : 0;
-    wave = on ? 0 : std::clamp(float(ms-cut_at-SILENCE_MS)/WAVE_IN_MS,0.f,1.f);
+    // 돌아오면 3초 동안 파도가 빠지고 잎이 차오른다
+    float back=std::clamp(float(ms-back_at)/RETURN_MS,0.f,1.f);
+    near = on ? std::clamp((level-range.cut_dbm)/span,0.f,1.f)*back : 0;
+    wave = on ? wave_from*(1-back) : std::clamp(float(ms-cut_at-SILENCE_MS)/WAVE_IN_MS,0.f,1.f);
   }
 };
 

@@ -58,11 +58,14 @@ static void show(){
 }
 static void self_test(int64_t ms){ test_until=ms+1500; kick_until=0; }
 
-static void fan_start(){
-  // 앰프를 끈 채로 시작한다. SD는 LOW 또는 놓기만 하고 HIGH를 내보내지 않는다.
+// 켜자마자 부른다. 앰프를 끄고 시작한다. SD는 LOW 또는 놓기만 하고 HIGH를 내보내지 않는다.
+static void amp_mute(){
   gpio_set_level(AMP_SD,0);
   gpio_config_t sd{}; sd.pin_bit_mask=1ULL<<AMP_SD; sd.mode=GPIO_MODE_OUTPUT_OD; ESP_ERROR_CHECK(gpio_config(&sd));
   gpio_set_level(AMP_SD,0);
+}
+
+static void fan_start(){
   ledc_timer_config_t t{}; t.speed_mode=LEDC_LOW_SPEED_MODE; t.duty_resolution=LEDC_TIMER_10_BIT; t.timer_num=LEDC_TIMER_0;
   t.freq_hz=25000; t.clk_cfg=LEDC_AUTO_CLK; ESP_ERROR_CHECK(ledc_timer_config(&t));
   ledc_channel_config_t c{}; c.gpio_num=FAN; c.speed_mode=LEDC_LOW_SPEED_MODE; c.channel=LEDC_CHANNEL_0; c.timer_sel=LEDC_TIMER_0;

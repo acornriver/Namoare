@@ -1,5 +1,5 @@
 // 손선풍기 소리를 보드 없이 들어보고 규칙을 검사한다. 펌웨어와 같은 scene.hpp를 쓴다.
-// 비콘에 다가갔다가 멀어지고, 신호가 끊긴 뒤 다시 잡히는 24초를 가상 신호로 만든다.
+// 비콘에 다가갔다가 멀어지고, 신호가 끊긴 뒤 다시 잡히는 28초를 가상 신호로 만든다.
 #include <cstdio>
 #include <cstdlib>
 #include <vector>
@@ -10,7 +10,7 @@ static void need(bool ok,const char* what){ if(!ok){ std::printf("FAIL %s\n",wha
 int main(int argc,char** argv){
   Scene s; Voice v; std::vector<int16_t> pcm; int64_t cut=-1, sea=-1; int peak=0;
   double far_e=0, near_e=0, quiet_e=0, sea_e=0; int fn=0,nn=0,qn=0,sn=0;
-  for(int ms=0;ms<24000;ms++){
+  for(int ms=0;ms<28000;ms++){
     float dbm = ms<6000 ? -60+20*ms/6000.f : ms<9000 ? -40 : ms<12000 ? -40-30*(ms-9000)/3000.f : -45;
     bool sent = ms<12000 || ms>=22000;
     if(sent && ms%102==0) s.hear(int(std::lround(dbm))+(ms/102%3-1)*2,ms);
@@ -23,6 +23,8 @@ int main(int argc,char** argv){
       if(ms>300&&ms<1500){far_e+=e;fn++;} if(ms>7000&&ms<9000){near_e+=e;nn++;}
       if(cut>0&&ms>cut+500&&ms<cut+1400){quiet_e+=e;qn++;} if(cut>0&&ms>cut+5500&&ms<22000){sea_e+=e;sn++;}
     }
+    if(ms==23000) need(s.linked && s.wave>.4f && s.wave<.9f,"3 s return starts");
+    if(ms==25500) need(s.wave==0 && s.near>.7f,"3 s return ends");
     if(ms==8000) need(breeze(s,v.swell)>.9f,"near fan");
     if(cut>0&&ms==cut+1000) need(breeze(s,v.swell)==0,"fan stops in silence");
   }
