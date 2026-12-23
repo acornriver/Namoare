@@ -16,7 +16,7 @@ Code 메뉴의 Download ZIP으로 전체를 받아 압축을 푼다. 파일 하�
 | TouchDesigner로 값 보내기 | NAMOARE-Live.cmd | Node.js 20 이상 |
 | 보드 펌웨어 빌드 | NAMOARE-Build.cmd | uv, 인터넷 |
 
-자세한 순서는 [리허설과 보드 사용법](media/Live.md)에 있다. 빌드 스크립트와 실제 보드 동작은 아직 확인하지 않았다.
+자세한 순서는 [리허설과 보드 사용법](media/Live.md)에 있다. 2026-12-24에 여섯 환경의 빌드가 모두 성공했다. 첫 빌드는 20분 안팎, 저장 공간은 약 5 GB가 든다. 빌드하지 않으려면 [완성된 펌웨어 파일](firmware/README.md)을 쓴다. 실제 보드 동작은 아직 확인하지 않았다.
 
 ## 손잡이 시험기
 
