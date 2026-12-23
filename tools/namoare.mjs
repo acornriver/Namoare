@@ -13,8 +13,9 @@ function run(exe,args){
  const r=spawnSync(exe,args,{cwd:root,encoding:'utf8',windowsHide:true,timeout:30000});
  return {code:r.status,output:(r.error?.message||r.stdout+r.stderr).trim().slice(0,3000)};
 }
-function check(mode,demo=false){
- const base=demo?join(dirname(k),'..','share','kicad','demos','ecc83','ecc83-pp_v2'):join(root,'hardware','namoare');
+function check(mode,demo=false,rev='03'){
+ const is04=rev==='04';
+ const base=demo?join(dirname(k),'..','share','kicad','demos','ecc83','ecc83-pp_v2'):is04?join(root,'hardware','rev04','namoare04'):join(root,'hardware','namoare');
  const isPCB=mode==='drc',file=base+'.kicad_'+(isPCB?'pcb':'sch');
  if(!existsSync(file))throw Error('설계 파일 없음 '+file);
  const folder=mkdtempSync(join(tmpdir(),'namo-')),out=join(folder,'report.json');
@@ -29,13 +30,16 @@ function check(mode,demo=false){
  return r;
  }finally{rmSync(folder,{recursive:true,force:true})}
 }
-function estimate({units=11,fan=6500,amp=16390,shell=25000}={}){
- for(const x of [units,fan,amp,shell])if(!Number.isSafeInteger(x)||x<0||x>1000000)throw Error('정수 범위 오류');
+function estimate({units=11,beacons=6,fan=7150,amp=10769,shell=25000}={}){
+ for(const x of [units,beacons,fan,amp,shell])if(!Number.isSafeInteger(x)||x<0||x>1000000)throw Error('정수 범위 오류');
  if(units<1||units>30)throw Error('1~30대 선택');
- const each=29480+16555+2860+2*amp+fan+shell+13000+8000+5000+3000;
- return {each,units,total:units*each+823000,remaining250:2500000-units*each-823000};
+ if(beacons<1||beacons>20)throw Error('비콘 1~20대 선택');
+ const each=22990+10560+2860+2*amp+fan+shell+13000+8000+5000+3000;
+ const common=693000+beacons*30000;
+ const total=units*each+common;
+ return {each,units,beacons,common,total,remaining250:2500000-total,remaining200:2000000-total};
 }
-const actions={status:()=>({node:process.version,kicad:run(k,['version']),pio:run(existsSync(p)?p:'pio',['--version'])}),estimate,erc:()=>check('erc'),drc:()=>check('drc')};
+const actions={status:()=>({node:process.version,kicad:run(k,['version']),pio:run(existsSync(p)?p:'pio',['--version'])}),estimate,erc:({rev='03'}={})=>check('erc',false,rev),drc:({rev='03'}={})=>check('drc',false,rev)};
 actions.kicad_demo=()=>{
  const erc=check('erc',true),drc=check('drc',true);
  return {target:'KiCad ecc83-pp_v2 demo only',erc,drc,code:[erc,drc].every(r=>[0,5].includes(r.code))?0:1};
@@ -62,22 +66,28 @@ function engineering(script,args=[]){
  return JSON.parse(r.stdout);
 }
 const bounds={rail:[4.75,5.25],resistance:[.03,.8],fan:[.30,1.5],audio:[.05,1.2]};
-actions.generate=()=>{
- const result=engineering('design.py');
- return {...result,code:Object.values(result.checks).some(Boolean)?1:0};
+actions.generate=({rev='03'}={})=>{
+ const result=rev==='04'?engineering('design04.py',['--force']):engineering('design.py');
+ return {...result,rev,code:Object.values(result.checks).some(Boolean)?1:0};
 };
 actions.rail_sim=(args={})=>{
  const flags=[];
  for(const [key,x] of Object.entries(args)){
+  if(key==='rev'){
+   if(x!=='03'&&x!=='04'&&x!=='3'&&x!=='4')throw Error('Invalid rev '+x);
+   flags.push('--rev',String(x).slice(-1));
+   continue;
+  }
   if(!Object.hasOwn(bounds,key)||!Number.isFinite(x)||x<bounds[key][0]||x>bounds[key][1])throw Error('Invalid parameter '+key);
   flags.push('--'+key,String(x));
  }
  return engineering('rail.py',flags);
 };
-names.push('고정 설계 템플릿에서 회로도와 배치·배선, PDF, 3D 미리보기를 hardware/generated에 재생성. 이 폴더의 기존 생성본만 교체하며 작업 원본은 유지','ngspice 전원부 과도 해석. rail 전압 V, resistance 전원선 왕복 Ω, fan 기동 A, audio 두 앰프 합산 A. 파일 변경 없음');
-const tools=Object.keys(actions).map((name,i)=>({name,description:names[i],inputSchema:{type:'object',additionalProperties:false,properties:i===1?Object.fromEntries(['units','fan','amp','shell'].map(x=>[x,{type:'integer',minimum:0}])):name==='rail_sim'?Object.fromEntries(Object.entries(bounds).map(([k,[minimum,maximum]])=>[k,{type:'number',minimum,maximum}])):{}}}));
+names.push('고정 설계 템플릿에서 회로도와 배치·배선, PDF, 3D 미리보기를 재생성. rev "03"(기본, hardware/generated) 또는 "04"(hardware/rev04)','ngspice 전원부 과도 해석. rev("03"|"04"), rail 전압 V, resistance 전원선 왕복 Ω, fan 기동 A, audio 두 앰프 합산 A. 파일 변경 없음');
+const revProp={rev:{type:'string',enum:['03','04']}};
+const tools=Object.keys(actions).map((name,i)=>({name,description:names[i],inputSchema:{type:'object',additionalProperties:false,properties:i===1?Object.fromEntries(['units','beacons','fan','amp','shell'].map(x=>[x,{type:'integer',minimum:0}])):name==='rail_sim'?{...Object.fromEntries(Object.entries(bounds).map(([k,[minimum,maximum]])=>[k,{type:'number',minimum,maximum}])),...revProp}:['erc','drc','generate'].includes(name)?revProp:{}}}));
 if(process.argv[2]){
- console.log(JSON.stringify(actions[process.argv[2]](),null,2));
+ console.log(JSON.stringify(actions[process.argv[2]](JSON.parse(process.argv[3]||'{}')),null,2));
 }else for await(const line of createInterface({input:process.stdin})){
  let id=null;
  try{

@@ -28,6 +28,8 @@ part('Q2','AO3401A',['PGATE',P,'VFUSE'],(17,32.3,0),(105,50),'Transistor_FET:Q_P
 part('R9','10k',['PGATE',G],(17.6,36,0),(135,50),'Device:R',R8,(17.6,37.9))
 part('C1','470u / 10V',[P,G],(11.75,25.3,0),(165,50),'Device:C_Polarized','Capacitor_THT:CP_Radial_D8.0mm_P2.50mm',(6.6,25.3))
 part('D2','SS14',['XIAO_5V',P],(21.4,24.2,0),(200,50),'Device:D_Schottky','Diode_SMD:D_SMA',(21.4,26.8))
+part('C4','22u / 10V',['XIAO_5V',G],(15.6,3.2,0),(230,50),'Device:C',C8,(15.6,1.4))
+part('C5','100n',['XIAO_5V',G],(15.6,5.74,0),(258,50),'Device:C',C8,(15.6,7.4))
 part('U1','XIAO L',[None,None,None,'BCLK','LRCLK','DIN',None],(8,3.2,0),(50,92),C7,SOCK,(11.2,20.8))
 part('U4','XIAO R',['XIAO_5V',G,None,'SD_R','SD_L','FAN_EN',None],(23.24,3.2,0),(85,92),C7,SOCK,(20,20.8))
 part('U2','AMP L',['LRCLK','BCLK','DIN','GAIN_L','SD_L',G,P],(28,17.5,90),(125,92),C7,SOCK,(35.6,9.6))
@@ -233,9 +235,15 @@ def board(path,netlist):
     else: raise RuntimeError('routing failed: '+bad)
     for p in pads:
         if p['ref']=='TP2': r.ground(p)
-    for x,y in [(26,24.2),(45.1,20),(45.5,38),(63.5,33),(50,44),(5,20),(32,24),(19,44),(65,12),(5,12),(49,32)]:  # 앞뒤 접지면 연결
+    for x,y in [(26,24.2),(45.1,20),(45.5,38),(63.5,33),(50,44),(5,20),(32,24),(19,44),(65,12),(5,12),(49,32),(15.6,14),(36,6),(55,6),(15.6,22)]:  # 앞뒤 접지면 연결
         m=r.mask(G,VIA/2,True); n=round(y/STEP)*(NX+1)+round(x/STEP)
         if not(m[0][n] or m[1][n]): r.vias.append((G,(x,y)))
+    split=[]  # 다른 배선의 중간에 닿는 이음새에서 배선을 나눈다. 모양은 그대로다
+    for n,l,a,b,w in r.tracks:
+        mid={p for t in r.tracks if t[:2]==(n,l) for p in t[2:4] if segdist(*p,*a,*b)<1e-6 and min(math.dist(p,a),math.dist(p,b))>.01}
+        pts=[a,*sorted(mid,key=lambda p:math.dist(p,a)),b]
+        split+=[(n,l,p,q,w) for p,q in zip(pts,pts[1:])]
+    r.tracks=split
     for net,l,a,b,w in r.tracks:
         t=pcbnew.PCB_TRACK(bd); t.SetStart(vec(*a)); t.SetEnd(vec(*b)); t.SetWidth(mm(w)); t.SetLayer(pcbnew.B_Cu if l else pcbnew.F_Cu); t.SetNet(nets['/'+net]); bd.Add(t)
     for net,at in r.vias:
@@ -248,7 +256,7 @@ def board(path,netlist):
     for x0,y0,x1,y1 in [(6.72,.4,24.52,21.3),(26.73,.99,44.51,20.04),(45.73,.99,63.51,20.04)]: rect(x0,y0,x1,y1,pcbnew.Dwgs_User,.12)
     def text(x,y,s,size=.85):
         t=pcbnew.PCB_TEXT(bd); t.SetText(s); t.SetPosition(vec(x,y)); t.SetLayer(pcbnew.F_SilkS); t.SetTextSize(pcbnew.VECTOR2I(mm(size),mm(size))); t.SetTextThickness(mm(max(.13,size*.14))); bd.Add(t)
-    text(15.6,8,'XIAO'); text(15.6,10,'USB UP',.8); text(35.6,11.8,'AMP L'); text(54.6,11.8,'AMP R')
+    text(15.6,9.3,'XIAO'); text(15.6,11,'USB UP',.8); text(35.6,11.8,'AMP L'); text(54.6,11.8,'AMP R')
     for x0 in (28,47):
         for i,s in enumerate(['LRC','BCK','DIN','GA','SD','GND','VIN']): text(x0+2.54*i,14.9,s,.8)
     for i,s in enumerate(['D0','D1','D2','D3','D4','D5','D6']): text(11.1,3.2+2.54*i,s,.8)

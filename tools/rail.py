@@ -7,6 +7,7 @@ arg.add_argument('--rail',type=float,default=5)
 arg.add_argument('--fan',type=float,default=.60)
 arg.add_argument('--audio',type=float,default=.45)
 arg.add_argument('--resistance',type=float,default=.18)
+arg.add_argument('--rev',choices=['3','4'],default='3')
 arg.add_argument('--save',action='store_true')
 opts=arg.parse_args()
 if not (4.75<=opts.rail<=5.25 and .3<=opts.fan<=1.5 and .05<=opts.audio<=1.2 and .03<=opts.resistance<=.8):raise ValueError("Parameters outside model range")
@@ -45,7 +46,34 @@ for name,r,cap,fan,audio in [
     ('combined',opts.resistance,470,opts.fan,opts.audio),
     ('high_R',.50,470,opts.fan,opts.audio),
     ('small_C',opts.resistance,47,opts.fan,opts.audio)]:
-    deck=f"""NAMOARE J1 rail / {name} / assumed loads, not device models
+    if opts.rev=='4':
+        deck=f"""NAMOARE rev04 J1 rail / {name} / assumed loads, not device models
+.model SS14 D(IS=1e-5 N=1.05 RS=0.08)
+V1 src 0 {opts.rail}
+Rlead src vin {r}
+Rfuse vin vfuse 0.18
+Rq2 vfuse rail 0.055
+Resr rail bulk 0.080
+C1 bulk 0 {cap}u
+C2 rail 0 100n
+C3 rail 0 100n
+D2 rail xiao5v SS14
+Resr4 xiao5v xbulk 0.050
+C4 xbulk 0 22u
+C5 xiao5v 0 100n
+Ixiao xiao5v 0 PWL(0 .08 1.9m .08 1.92m .35 3.5m .35 3.52m .08)
+Iamp rail 0 PWL(0 .05 1.8m .05 1.82m {audio} 7m {audio} 7.02m .05)
+Ifan rail 0 PWL(0 0 2m 0 2.02m {fan} 4m {fan} 4.02m .30 9m .30 9.02m 0)
+RswitchL rail sdl 150k
+RmoduleL rail sdl 1meg
+RinL sdl 0 100k
+RswitchR rail sd 470k
+RmoduleR rail sd 1meg
+RinR sd 0 100k
+.tran 2u 10m 0 2u
+.end"""
+    else:
+        deck=f"""NAMOARE J1 rail / {name} / assumed loads, not device models
 V1 src 0 {opts.rail}
 Rlead src rail {r}
 Resr rail bulk 0.080
@@ -68,12 +96,15 @@ Rin sd 0 100k
     row=dict(case=name,ohm=r,uF=cap,peakFan_A=fan,peakAudio_A=audio,min_V=round(min(v),5),
              after100us_V=round(v[ix(.0021)],5),sdMin_V=round(min(sd),5),sdMax_V=round(max(sd),5),
              rightWindow=(min(sd)>.77 and max(sd)<1.4))
+    if opts.rev=='4':
+        xv,sdl=map(vector,['v(xiao5v)','v(sdl)'])
+        row.update(xiaoMin_V=round(min(xv),5),sdLMin_V=round(min(sdl),5),leftWindow=(min(sdl)>1.4))
     summary.append(row)
-    if opts.save:
+    if opts.save and opts.rev=='3':
         (dest/(name+'.cir')).write_text(deck+'\n',encoding='ascii')
         with (dest/(name+'.csv')).open('w',newline='') as out:
             wr=csv.writer(out);wr.writerow(['time_s','J1_V','right_SD_V']);wr.writerows(zip(t,v,sd))
     command('destroy all')
-result=dict(engine=next((v for v in log if 'ngspice-' in v.lower()),'ngspice.dll'),source_V=opts.rail,results=summary)
-if opts.save:(dest/'summary.json').write_text(json.dumps(result,indent=2),encoding='utf8')
+result=dict(engine=next((v for v in log if 'ngspice-' in v.lower()),'ngspice.dll'),rev='0'+opts.rev,source_V=opts.rail,results=summary)
+if opts.save and opts.rev=='3':(dest/'summary.json').write_text(json.dumps(result,indent=2),encoding='utf8')
 print(json.dumps(result))

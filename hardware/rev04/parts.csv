@@ -5,6 +5,8 @@ Q2,AO3401A,Package_TO_SOT_SMD:SOT-23,PGATE | V5 | VFUSE,17,32.3,0
 R9,10k,Resistor_SMD:R_0805_2012Metric,PGATE | GND,17.6,36,0
 C1,470u / 10V,Capacitor_THT:CP_Radial_D8.0mm_P2.50mm,V5 | GND,11.75,25.3,0
 D2,SS14,Diode_SMD:D_SMA,XIAO_5V | V5,21.4,24.2,0
+C4,22u / 10V,Capacitor_SMD:C_0805_2012Metric,XIAO_5V | GND,15.6,3.2,0
+C5,100n,Capacitor_SMD:C_0805_2012Metric,XIAO_5V | GND,15.6,5.74,0
 U1,XIAO L,Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical,NC | NC | NC | BCLK | LRCLK | DIN | NC,8,3.2,0
 U4,XIAO R,Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical,XIAO_5V | GND | NC | SD_R | SD_L | FAN_EN | NC,23.24,3.2,0
 U2,AMP L,Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical,LRCLK | BCLK | DIN | GAIN_L | SD_L | GND | V5,28,17.5,90

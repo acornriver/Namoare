@@ -1105,6 +1105,161 @@
 		)
 		(embedded_fonts no)
 	)
+(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 (symbol "Connector_Generic:Conn_01x07"
 		(pin_names
 			(offset 1.016)
@@ -1398,161 +1553,6 @@
 					)
 				)
 				(number "7"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
-(symbol "Device:C"
-		(pin_numbers
-			(hide yes)
-		)
-		(pin_names
-			(offset 0.254)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "C"
-			(at 0.635 2.54 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "C"
-			(at 0.635 -2.54 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 0.9652 -3.81 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "cap capacitor"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_fp_filters" "C_*"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(symbol "C_0_1"
-			(polyline
-				(pts
-					(xy -2.032 0.762) (xy 2.032 0.762)
-				)
-				(stroke
-					(width 0.508)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -2.032 -0.762) (xy 2.032 -0.762)
-				)
-				(stroke
-					(width 0.508)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-		)
-		(symbol "C_1_1"
-			(pin passive line
-				(at 0 3.81 270)
-				(length 2.794)
-				(name ""
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 0 -3.81 90)
-				(length 2.794)
-				(name ""
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2305,6 +2305,16 @@
 (wire(pts(xy 203.2 49.53)(xy 208.28 49.53))(stroke(width 0)(type default))(uuid "364ebb68-8deb-584b-90a4-106eff94c24b"))
 (label "V5"(at 208.28 49.53 0)(effects(font(size 1.05 1.05))(justify left bottom))(uuid "6659c36e-ffd9-5e2d-af28-41292c401025"))
 (symbol (lib_id "Device:D_Schottky")(at 199.39 49.53 0)(unit 1)(in_bom yes)(on_board yes)(uuid "c4f3b351-a108-5f05-b8d5-130c59dbfd22")(property "Reference" "D2"(at 197.39 44.53 0)(effects(font(size 1.15 1.15))(justify left)))(property "Value" "SS14"(at 197.39 47.07 0)(effects(font(size 1.15 1.15))(justify left)))(property "Footprint" "Diode_SMD:D_SMA"(at 197.39 49.61 0)(effects(font(size 1.15 1.15))(justify left)(hide yes)))(pin "1"(uuid "735c2749-a988-55cc-9a69-44bb27bcdb96"))(pin "2"(uuid "08d13977-62d0-5453-a8bb-0e86c5b545f4"))(instances(project "namoare04"(path "/5d226976-bb5f-5974-91b0-e62b0a692a55"(reference "D2")(unit 1)))))
+(wire(pts(xy 229.87 45.72)(xy 229.87 41.91))(stroke(width 0)(type default))(uuid "f8e8eb6b-af7f-5324-81fa-369ea99aaeaa"))
+(label "XIAO_5V"(at 229.87 41.91 180)(effects(font(size 1.05 1.05))(justify right bottom))(uuid "608e12a4-aa5c-5c53-8145-a2fc5b8163f3"))
+(wire(pts(xy 229.87 53.34)(xy 229.87 57.15))(stroke(width 0)(type default))(uuid "daeaadb6-97b3-52c7-8ee3-6f852b7af5aa"))
+(label "GND"(at 229.87 57.15 180)(effects(font(size 1.05 1.05))(justify right bottom))(uuid "9b1b3392-899b-5bba-b886-9eb18572fc86"))
+(symbol (lib_id "Device:C")(at 229.87 49.53 0)(unit 1)(in_bom yes)(on_board yes)(uuid "50d5396f-4fc2-5e83-8e65-f78a0f6ebc05")(property "Reference" "C4"(at 233.87 48.26 0)(effects(font(size 1.15 1.15))(justify left)))(property "Value" "22u / 10V"(at 233.87 50.8 0)(effects(font(size 1.15 1.15))(justify left)))(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"(at 233.87 53.339999999999996 0)(effects(font(size 1.15 1.15))(justify left)(hide yes)))(pin "1"(uuid "0e032a2e-56c9-5a4d-98c7-150347e27138"))(pin "2"(uuid "e8af09a9-0b54-585c-8f05-260915cbf12d"))(instances(project "namoare04"(path "/5d226976-bb5f-5974-91b0-e62b0a692a55"(reference "C4")(unit 1)))))
+(wire(pts(xy 257.81 45.72)(xy 257.81 41.91))(stroke(width 0)(type default))(uuid "93de29f7-bc05-52b9-9c86-cf8ece701b05"))
+(label "XIAO_5V"(at 257.81 41.91 180)(effects(font(size 1.05 1.05))(justify right bottom))(uuid "9f89750b-c5e7-5805-9d3b-a861d8fd3c65"))
+(wire(pts(xy 257.81 53.34)(xy 257.81 57.15))(stroke(width 0)(type default))(uuid "5a033ee1-736a-5531-a3dc-b92668317c8c"))
+(label "GND"(at 257.81 57.15 180)(effects(font(size 1.05 1.05))(justify right bottom))(uuid "df33ae8f-5769-5e1b-bfce-f6a121cb128c"))
+(symbol (lib_id "Device:C")(at 257.81 49.53 0)(unit 1)(in_bom yes)(on_board yes)(uuid "7a4ee8be-bd4d-556e-bfdd-6f65aadcc12c")(property "Reference" "C5"(at 261.81 48.26 0)(effects(font(size 1.15 1.15))(justify left)))(property "Value" "100n"(at 261.81 50.8 0)(effects(font(size 1.15 1.15))(justify left)))(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"(at 261.81 53.339999999999996 0)(effects(font(size 1.15 1.15))(justify left)(hide yes)))(pin "1"(uuid "5c39d271-7c2c-5890-a121-a38c42037693"))(pin "2"(uuid "040523ae-3e96-5e31-848a-874c13faf8ee"))(instances(project "namoare04"(path "/5d226976-bb5f-5974-91b0-e62b0a692a55"(reference "C5")(unit 1)))))
 (no_connect(at 44.45 83.82)(uuid "5ac50655-42db-553d-9111-f612c94be683"))
 (no_connect(at 44.45 86.36)(uuid "a2792e79-b4da-5145-a118-105935bbe20d"))
 (no_connect(at 44.45 88.9)(uuid "5bda1b40-529c-50b3-93bb-28b20acce8fa"))
