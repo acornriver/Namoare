@@ -15,7 +15,8 @@ assert.equal(JSON.parse(results[3].content[0].text).total,1993345);
 assert.equal(JSON.parse(results[4].content[0].text).node,process.version);
 assert.equal(results.length,calls.length);
 const quote=JSON.parse(results[7].content[0].text);
-assert.equal(quote.total,95254);
+assert.equal(quote.total,148321);
+assert.equal(quote.radioTotal,49890);
 console.log('MCP OK',results[1].tools.map(t=>t.name),'KRW',quote.total);
 if(process.argv.includes('--kicad')){
  const demo=JSON.parse(results[8].content[0].text);

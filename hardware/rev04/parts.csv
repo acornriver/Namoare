@@ -1,0 +1,41 @@
+﻿Ref,Value,Footprint,Pin nets in order,X mm,Y mm,Angle
+J1,5V IN,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,VIN | GND,10,40.5,0
+F1,PTC 1.1A,Fuse:Fuse_1812_4532Metric,VIN | VFUSE,10,32.6,0
+Q2,AO3401A,Package_TO_SOT_SMD:SOT-23,PGATE | V5 | VFUSE,17,32.3,0
+R9,10k,Resistor_SMD:R_0805_2012Metric,PGATE | GND,17.6,36,0
+C1,470u / 10V,Capacitor_THT:CP_Radial_D8.0mm_P2.50mm,V5 | GND,11.75,25.3,0
+D2,SS14,Diode_SMD:D_SMA,XIAO_5V | V5,21.4,24.2,0
+U1,XIAO L,Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical,NC | NC | NC | BCLK | LRCLK | DIN | NC,8,3.2,0
+U4,XIAO R,Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical,XIAO_5V | GND | NC | SD_R | SD_L | FAN_EN | NC,23.24,3.2,0
+U2,AMP L,Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical,LRCLK | BCLK | DIN | GAIN_L | SD_L | GND | V5,28,17.5,90
+U3,AMP R,Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical,LRCLK | BCLK | DIN | GAIN_R | SD_R | GND | V5,47,17.5,90
+R3,100k,Resistor_SMD:R_0805_2012Metric,GAIN_L | V5,35.3,21.6,0
+R6,150k,Resistor_SMD:R_0805_2012Metric,SD_L | V5,39.1,21.6,0
+R4,100k,Resistor_SMD:R_0805_2012Metric,GAIN_R | V5,54.2,21.6,0
+R5,470k,Resistor_SMD:R_0805_2012Metric,SD_R | V5,58,21.6,0
+C2,100n,Capacitor_SMD:C_0805_2012Metric,V5 | GND,42.9,21.6,0
+C3,100n,Capacitor_SMD:C_0805_2012Metric,V5 | GND,61.8,21.6,0
+R1,100R,Resistor_SMD:R_0805_2012Metric,FAN_EN | GATE,25,29,0
+R2,100k,Resistor_SMD:R_0805_2012Metric,GATE | GND,29.2,29,0
+Q1,AO3400A,Package_TO_SOT_SMD:SOT-23,GATE | GND | FAN_RET,25.6,32.3,0
+D1,SS14,Diode_SMD:D_SMA,V5 | FAN_RET,25,36,0
+J5,FAN,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,V5 | FAN_RET,23.5,41.4,0
+J6,AMP L OUT,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,AL_P | AL_N,35,29,90
+R7,68R,Resistor_SMD:R_1206_3216Metric,AL_P | SL_P,36.2,33.6,0
+J7,SPK L,Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,SL_P | NC | AL_N,34.5,41.4,0
+J8,AMP R OUT,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,AR_P | AR_N,54,29,90
+R8,68R,Resistor_SMD:R_1206_3216Metric,AR_P | SR_P,55.2,33.6,0
+J9,SPK R,Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,SR_P | NC | AR_N,53.5,41.4,0
+TP1,5V,TestPoint:TestPoint_Pad_D1.5mm,V5,46.5,26.5,0
+TP2,GND,TestPoint:TestPoint_Pad_D1.5mm,GND,46.5,32,0
+TP3,SD_L,TestPoint:TestPoint_Pad_D1.5mm,SD_L,41.5,26.5,0
+TP4,SD_R,TestPoint:TestPoint_Pad_D1.5mm,SD_R,60.5,26.5,0
+TP5,GATE,TestPoint:TestPoint_Pad_D1.5mm,GATE,29.2,25.5,0
+H1,M2.5,MountingHole:MountingHole_2.7mm_M2.5,,3.2,3.2,0
+H2,M2.5,MountingHole:MountingHole_2.7mm_M2.5,,66.8,3.2,0
+H3,M2.5,MountingHole:MountingHole_2.7mm_M2.5,,3.2,42.8,0
+H4,M2.5,MountingHole:MountingHole_2.7mm_M2.5,,66.8,42.8,0
+H5,M2,MountingHole:MountingHole_2.2mm_M2,,29.27,3.53,0
+H6,M2,MountingHole:MountingHole_2.2mm_M2,,41.97,3.53,0
+H7,M2,MountingHole:MountingHole_2.2mm_M2,,48.27,3.53,0
+H8,M2,MountingHole:MountingHole_2.2mm_M2,,60.97,3.53,0

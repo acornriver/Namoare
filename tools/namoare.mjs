@@ -42,14 +42,16 @@ actions.kicad_demo=()=>{
 };
 actions.prototype=()=>{
  const items=readFileSync(join(root,'docs','prototype.csv'),'utf8').trim().split(/\r?\n/).slice(1).map(row=>{
-  const [part,q,u,shop,link]=row.split(',');
-  if(!/^\d+$/.test(q)||!/^\d+$/.test(u)||!link?.startsWith('https://'))throw Error('Invalid BOM entry');
-  return {part,qty:+q,unit:+u,shop,link,amount:q*u};
+  const [part,q,u,shop,link,stage,wait,returns,why]=row.split(',');
+  if(!/^\d+$/.test(q)||!/^\d+$/.test(u)||!link?.startsWith('https://')||!/^[123]$/.test(stage))throw Error('Invalid BOM entry');
+  return {part,qty:+q,unit:+u,shop,link,amount:q*u,stage:+stage,wait,returns,why};
  });
  const sum=items.reduce((s,i)=>s+i.amount,0);
  const device=items.filter(i=>i.shop==='디바이스마트').reduce((s,i)=>s+i.amount,0);
  const shipping=(device>=66000?0:2700)+3000;
- return {asOf:'2026-12-13',currency:'KRW',items,device,shipping,total:sum+shipping,remaining:100000-sum-shipping};
+ const radioItems=items.filter(i=>i.stage===1);
+ const radioSubtotal=radioItems.reduce((s,i)=>s+i.amount,0);
+ return {asOf:'2026-12-24',currency:'KRW',items,device,shipping,total:sum+shipping,remaining:150000-sum-shipping,radioTotal:radioSubtotal+(radioSubtotal<66000?2700:0)};
 };
 const names=['설치 상태 확인','헤드셋과 공통비 예산 계산 (원, 팬 1개, 앰프 2개)','KiCad 회로 전기 규칙 검사','KiCad PCB 설계 규칙 검사','KiCad 번들 예제로만 ERC 및 DRC 연결 점검','1차 실험 부품 구매 링크와 배송비 포함 예산'];
 function engineering(script,args=[]){

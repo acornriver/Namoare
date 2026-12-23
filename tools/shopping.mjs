@@ -3,28 +3,57 @@ import {writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 const local=p=>fileURLToPath(new URL(p,import.meta.url));
 const q=JSON.parse(execFileSync(process.execPath,[local('namoare.mjs'),'prototype'],{encoding:'utf8'}));
-const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
-const rows=q.items.map(i=>`<tr data-shop="${esc(i.shop)}"><td><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.part)} ↗</a><small>${esc(i.shop)}</small></td><td><input aria-label="${esc(i.part)} 수량" type="number" min="0" max="100" value="${i.qty}"></td><td><input aria-label="${esc(i.part)} 단가" type="number" min="0" value="${i.unit}"></td><td><output>${i.amount.toLocaleString('ko-KR')}</output></td></tr>`).join('');
-writeFileSync(local('../NAMOARE-buy.html'),`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NAMOARE | 01 부품 구매표</title>
-<style>body{background:#f5f5f0;color:#192927;font:15px/1.6 system-ui,sans-serif;max-width:870px;padding:4%;margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}h1{font-size:clamp(30px,7vw,62px);letter-spacing:-.06em;margin:0}small{display:block;color:#58706e}section{background:#13332e;color:#d4ffbc;padding:18px;margin:20px 0}strong{font-size:26px}table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:10px 3px;border-bottom:1px solid #c4cbc8}td:first-child,th:first-child{text-align:left}input{width:6em;font:inherit;color:#125550;background:transparent;border:1px solid #acbdb9;text-align:right;padding:4px}td:nth-child(2) input{width:3em}a{color:inherit;text-decoration-color:#7a9992}button{font:inherit;padding:5px 12px;background:none;border:1px solid;border-radius:20px}footer{margin-top:20px}p{font-size:14px}@media(max-width:550px){body{font-size:12px}input{width:4.7em}td:nth-child(2) input{width:2em}}</style>
-<header><h1>NAMOARE</h1><span>01　책상 실험 · ${q.asOf}</span></header>
-<section><header><strong id="total">95,254원</strong><span id="balance">예산 잔액 4,746원</span></header><div id="delivery"></div></section>
-<form><table><thead><tr><th>판매처 열기</th><th>수량</th><th>단가 (원)</th><th>금액 (원)</th></tr></thead><tbody>${rows}</tbody></table>
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+const won=n=>n.toLocaleString('ko-KR');
+const day=q.asOf.split('-').map(Number);
+const groups=[
+ ['1','무선 시험','보드 3개를 PC와 충전기에 연결해 신호 세기를 잰다. 납땜은 필요 없다.'],
+ ['2','소리와 공구','앰프와 스피커를 빵판에서 시험한다. 인두와 측정기도 여기에 들어 있다.'],
+ ['3','헤드셋 실측','팬의 바람과 소음을 비교하고, 귀덮개 안쪽 치수를 잰다.']];
+const line=i=>`<tr data-stage="${i.stage}" data-shop="${esc(i.shop)}"><td><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.part)} ↗</a><small>${esc(i.why)}</small></td><td class="wait">${esc(i.wait)}${i.returns?`<b>${esc(i.returns)}</b>`:''}</td><td><input aria-label="${esc(i.part)} 수량" type="number" min="0" max="100" value="${i.qty}"></td><td><input aria-label="${esc(i.part)} 단가" type="number" min="0" value="${i.unit}"></td><td><output>${won(i.amount)}</output></td></tr>`;
+const body=groups.map(([n,name,about])=>`<tbody><tr class="group"><th colspan="4">${n}. ${name}<small>${about}</small></th><th><output data-sum="${n}"></output></th></tr>${q.items.filter(i=>i.stage===+n).map(line).join('')}</tbody>`).join('');
+const html=`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NAMOARE | 부품 구매표</title>
+<style>*{box-sizing:border-box}body{background:#f5f5f0;color:#192927;font:15px/1.6 system-ui,'Malgun Gothic',sans-serif;max-width:980px;padding:4%;margin:auto;word-break:keep-all}header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}h1{font-size:clamp(28px,6vw,52px);letter-spacing:-.05em;line-height:1.2;margin:18px 0 8px}h2{font-size:21px;margin:44px 0 8px}small{display:block;color:#58706e;font-weight:400}.sum{background:#13332e;color:#d4ffbc;padding:18px;margin:20px 0}strong{font-size:26px}table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:10px 4px;border-bottom:1px solid #c4cbc8;vertical-align:top}td:first-child,th:first-child{text-align:left}.group th{padding-top:30px;font-size:18px;border-bottom:2px solid #13332e}.group small{font-size:13px}.wait{white-space:nowrap}.wait b{display:block;color:#a33a16;font-size:13px}input{width:5.6em;font:inherit;color:#125550;background:transparent;border:1px solid #acbdb9;text-align:right;padding:4px}td:nth-child(3) input{width:3.2em}a{color:inherit;text-decoration-color:#7a9992}button{font:inherit;padding:8px 16px;background:none;color:inherit;border:1px solid;border-radius:20px;cursor:pointer}button[aria-pressed=true]{background:#13332e;color:#d4ffbc}.pick{display:flex;gap:8px;flex-wrap:wrap}footer{margin-top:20px}li{margin:6px 0}@media(max-width:620px){body{font-size:13px}table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid #c4cbc8}td,th{border:0!important;padding:0}td:first-child,.group th:first-child{grid-column:1/-1}.group th:last-child{grid-column:3}.wait{text-align:left;grid-column:1/-1}.wait b{display:inline;margin-left:8px}td:nth-child(3){text-align:left}.group{border-bottom:2px solid #13332e}}</style>
+<header><a href="__HOME__">← 기획 페이지로</a><span>${day[0]}년 ${day[1]}월 ${day[2]}일 가격 확인</span></header>
+<h1>부품 구매표</h1><p>책상 위 실험에 필요한 부품이다. 완성품 9대의 예산은 아니다. 단계를 고르면 그 단계까지의 합계가 나온다.</p>
+<div class="sum"><header><strong id="total">${won(q.total)}원</strong><span id="balance"></span></header><div id="delivery"></div></div>
+<div class="pick"><button type="button" data-upto="1">1단계만</button><button type="button" data-upto="2">2단계까지</button><button type="button" data-upto="3" aria-pressed="true">전부</button></div>
+<form><table><thead><tr><th>부품과 쓰임</th><th>준비 기간</th><th>수량</th><th>단가 (원)</th><th>금액 (원)</th></tr></thead>${body}</table>
 <footer><label>귀덮개 배송비 <input id="post" type="number" min="0" value="3000"> 원</label><button type="reset">처음 값으로</button></footer></form>
-<p>수량과 단가는 직접 수정할 수 있습니다. 디바이스마트는 기본 묶음배송 66,000원 이상 무료, 미만 2,700원으로 계산합니다. 도서산간·분할 배송은 별도입니다. 귀덮개는 H9A 헤드밴드형 옵션을 선택하세요. 판매가와 재고는 변동될 수 있습니다.</p>
-<p>보드 3개는 비콘 1대와 수신기 2대에 사용합니다. 음향은 1대분이며 두 모노 앰프의 좌우 채널 설정은 별도로 필요합니다. 60mm 팬은 외부 음색 실험용입니다. USB-C 데이터선과 전원, 브레드보드, 점퍼선, 납땜 공구는 보유한 것으로 가정했습니다. 배터리·모터 제어·PCB 제작은 제외했습니다.</p>
+<h2>주문 직전에 확인할 것</h2><ul>
+<li><b>보드 재고.</b> XIAO 3개 묶음은 해외에서 들어와 약 2주 걸린다. 같은 보드 낱개 두 상품은 모두 품절이다. 묶음까지 품절이면 핀이 납땜된 <a href="https://www.devicemart.co.kr/goods/view?no=15781779" target="_blank" rel="noopener">102010634 ↗</a>를 3개 산다. 개당 12,540원이고 역시 약 2주 걸린다.</li>
+<li><b>묶음 발송.</b> 한 번에 주문하면 가장 늦은 보드에 맞춰 전부 늦게 올 수 있다. 판매처에 나눠 보내는지 확인한다. 연말에 주문하면 도착은 1월 중순 이후로 본다.</li>
+<li><b>반품.</b> 앰프, 블로워, 전원 케이블은 반품이 안 된다고 적혀 있다. 품번과 수량을 한 번 더 본다.</li>
+<li><b>옵션.</b> 핀헤더는 색상을 고른다. 귀덮개는 헤드밴드형 H9A를 고른다. 비슷한 이름의 H9P3E는 헬멧용이다.</li>
+<li><b>PC 단자.</b> 케이블은 네모난 USB-A다. 수신기 2대를 동시에 기록하려면 USB-A 단자 2개가 필요하다. USB-C만 있는 노트북이면 허브를 준비한다.</li>
+<li><b>점퍼선 종류.</b> 가지고 있는 점퍼선에 양쪽이 모두 핀인 수-수 선이 20가닥 이상 있는지 본다.</li></ul>
+<h2>아직 사지 않는 것</h2><ul>
+<li>PCB 0.4와 거기에 올릴 표면 실장 부품. 빵판 시험을 마친 뒤 주문한다.</li>
+<li>헤드셋 9대 분량의 보드, 앰프, 팬, 귀덮개. 1대로 소리와 착용을 확인한 뒤 정한다.</li>
+<li>보조배터리. 집에 있는 제품으로 먼저 시험한다. 전류가 작으면 저절로 꺼지는 제품이 있다.</li>
+<li>출력용 PLA 필라멘트는 이 표에 없다. P2S에 남은 양을 먼저 확인한다.</li></ul>
+<p><small>디바이스마트 상품 금액은 부가세 포함이며 66,000원 이상이면 기본 배송비가 없고, 미만이면 2,700원이다. 도서산간과 분할 배송은 따로 계산한다. 귀덮개는 가격비교 최저가라 판매처에 따라 다르다. 저항은 한 봉지 가격으로 적었다.</small></p>
 <script>
 const el=id=>document.getElementById(id),won=n=>n.toLocaleString('ko-KR')+'원';
 function update(){
-let dm=0,h=0;
-for(const row of document.querySelectorAll('tbody tr')){
-const [n,u]=[...row.querySelectorAll('input')].map(x=>Math.max(0,Math.floor(+x.value)));
-row.querySelector('output').value=(n*u).toLocaleString('ko-KR');
-if(row.dataset.shop==='디바이스마트')dm+=n*u;else h+=n*u;
+ let dm=0,h=0;const part={1:0,2:0,3:0};
+ for(const row of document.querySelectorAll('tr[data-stage]')){
+  const [n,u]=[...row.querySelectorAll('input')].map(x=>Math.max(0,Math.floor(+x.value)));
+  row.querySelector('output').value=(n*u).toLocaleString('ko-KR');part[row.dataset.stage]+=n*u;
+  if(row.dataset.shop==='디바이스마트')dm+=n*u;else h+=n*u;
+ }
+ for(const x of document.querySelectorAll('[data-sum]'))x.value=won(part[x.dataset.sum]);
+ const fee=(dm>0&&dm<66000?2700:0)+(h?Math.max(0,Math.floor(+el('post').value)):0),sum=dm+h+fee;
+ el('total').textContent=won(sum);el('balance').textContent='실험비 15만 원에서 '+won(Math.abs(150000-sum))+(sum>150000?' 초과':' 남음');
+ el('delivery').textContent='디바이스마트 '+won(dm)+'　·　귀덮개 '+won(h)+'　·　배송 '+won(fee);
 }
-const fee=(dm>0&&dm<66000?2700:0)+(h?Math.max(0,Math.floor(+el('post').value)):0),sum=dm+h+fee;
-el('total').textContent=won(sum);el('balance').textContent=(sum>100000?'예산 초과 ':'예산 잔액 ')+won(Math.abs(100000-sum));
-el('delivery').textContent='디바이스마트 '+won(dm)+'　·　귀덮개 '+won(h)+'　·　배송 '+won(fee);
-}
-document.oninput=update;document.onreset=()=>setTimeout(update,0);update();
-</script></html>`);
+const picks=[...document.querySelectorAll('[data-upto]')],mark=n=>picks.forEach(b=>b.setAttribute('aria-pressed',b.dataset.upto===n));
+for(const b of picks)b.onclick=()=>{
+ for(const row of document.querySelectorAll('tr[data-stage]')){const n=row.querySelector('input');n.value=+row.dataset.stage<=+b.dataset.upto?n.defaultValue:0}
+ mark(b.dataset.upto);update();
+};
+document.oninput=()=>{mark('');update()};document.onreset=()=>setTimeout(()=>{mark('3');update()},0);update();
+</script></html>`;
+// 루트 사본과 공개 페이지 사본을 함께 만든다
+writeFileSync(local('../NAMOARE-buy.html'),html.replace('__HOME__','docs/index.html'));
+writeFileSync(local('../docs/buy.html'),html.replace('__HOME__','index.html'));

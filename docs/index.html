@@ -76,40 +76,120 @@ header{padding:15px var(--pad)}.brand{font-size:15px}.mark{width:23px;height:21p
 }
 @media(max-width:370px){header nav{gap:9px}.tag{letter-spacing:0}.actions{gap:10px}.foot label{gap:5px}.under,.pill{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 이해를 돕는 본문 */
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+.lead{font-size:clamp(17px,1.35vw,24px);line-height:1.75;color:#151c19}
+.hero .plain{font-size:clamp(15px,1.15vw,20px);color:#dfe6dc;max-width:34em;line-height:1.75}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0 2vw;margin:44px 0 0}
+.facts div{border-top:1px solid;padding:16px 0}.facts dt{font-size:14px;color:#52735b}.facts dd{margin:4px 0 0;font-size:clamp(19px,1.6vw,30px);font-weight:550;letter-spacing:-.03em;line-height:1.4}
+.facts dd small{display:block;font:14px/1.6 system-ui,'Malgun Gothic',sans-serif;letter-spacing:0;color:#404c44;font-weight:400;margin-top:4px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0 2vw;margin:44px 0 0;padding:0;list-style:none}
+.steps li{border-top:1px solid;padding:16px 0 22px}.steps li:last-child{border-top:4px double}
+.steps time{font:14px var(--mono);color:#52735b}.steps h3{margin-top:14px;line-height:1.45}.steps p{margin-top:8px;font-size:15px}
+#rules{background:#e4e9dd}
+.try{display:grid;grid-template-columns:minmax(230px,1fr) 2.1fr;gap:3vw;margin-top:40px;align-items:start}
+.tabs{display:grid;border-bottom:1px solid #8e998c}
+.tabs button{text-align:left;padding:15px 12px;border-top:1px solid #8e998c;line-height:1.5}
+.tabs button:hover{background:#d5dfcb}.tabs button[aria-selected=true]{background:var(--ink);color:var(--lime)}
+.scene{background:var(--ink);color:var(--paper);min-width:0}.scene svg{display:block;width:100%;height:auto}
+.scene dl{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin:0;padding:6px clamp(16px,2vw,34px) 28px}
+.scene dt{color:var(--lime);font-size:14px;line-height:1.85}.scene dd{margin:0}
+.scene svg *{transition:transform .5s,opacity .4s}
+.note{font-size:14px!important}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:44px 0 0;padding:0;list-style:none}
+.flow li{border:1px solid var(--rule);border-left-width:0;padding:22px;position:relative}.flow li:first-child{border-left-width:1px}
+.flow li:not(:last-child):after{content:'→';position:absolute;right:-.62em;top:20px;background:var(--paper);z-index:1;font-size:19px;line-height:1.3}
+.flow p{font-size:15px;margin-top:8px}.flow b{display:block;margin-top:14px;font-size:14px;color:#52735b;font-weight:600}
+#lab .tools{display:grid;grid-template-columns:repeat(2,1fr);gap:0 4vw;margin-top:44px}
+.tools article{border-top:1px solid #526058;padding:26px 0 38px;display:flex;flex-direction:column;align-items:flex-start}
+.tools h3{color:var(--paper)}#lab .tools p{margin-top:10px;font-size:15px}.tools .who{color:var(--lime)!important;font-size:14px!important;margin-top:4px!important}
+.tools ol{margin:16px 0 22px;padding-left:1.4em;font-size:15px;color:#dfe6dc}.tools li{margin:3px 0}
+.tools .under{margin-top:auto}
+.now{display:grid;grid-template-columns:repeat(3,1fr);gap:0 3vw;margin-top:44px}
+.now>div{border-top:4px solid var(--ink);padding:18px 0}.now>div:nth-child(2){border-top-style:dashed;border-top-width:2px}.now>div:nth-child(3){border-top-width:1px}
+.now ul,.jobs ol{padding-left:1.2em;margin:14px 0 0;font-size:15px}.now li,.jobs li{margin:8px 0}
+.order{margin:52px 0 0;padding:0;list-style:none;counter-reset:o}
+.order li{counter-increment:o;display:grid;grid-template-columns:3em minmax(9em,1fr) 3fr;gap:14px;border-top:1px solid var(--rule);padding:16px 0}
+.order li:before{content:counter(o);font:18px var(--mono);color:#52735b}.order b{font-weight:600}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 3vw;margin-top:44px}.jobs>div{border-top:1px solid;padding:20px 0}
+.jobs p{font-size:15px;margin-top:8px}.jobs .under{display:inline-block;margin-top:14px}
+.words{margin:44px 0 0;columns:2;column-gap:5vw}.words div{break-inside:avoid;padding:13px 0;border-top:1px solid var(--rule)}
+.words dt{font-weight:600}.words dd{margin:2px 0 0;font-size:15px;color:#404c44}
+@media(max-width:980px){.facts,.steps{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.flow li:nth-child(3){border-left-width:1px}.flow li:nth-child(2):after{display:none}.flow li:nth-child(n+3){border-top:0}.now,.jobs{grid-template-columns:1fr}}
+@media(max-width:760px){
+header{gap:12px}header nav{width:100%;justify-content:space-between;gap:8px;font-size:13px}
+.hero:before{background:linear-gradient(0deg,#090e0d 1%,#090e0de8 46%,transparent 74%)}
+.try,#lab .tools{grid-template-columns:1fr}.tabs{grid-template-columns:1fr}.tabs button{padding:11px 12px}.words{columns:1}
+.scene svg text{font-size:29px}#gapword{transform:translateY(16px)}
+.steps,.flow{grid-template-columns:1fr}.facts dd{font-size:18px}
+.flow li{border:1px solid var(--rule);border-top:0}.flow li:first-child{border-top:1px solid var(--rule)}.flow li:not(:last-child):after,.flow li:nth-child(2):after{display:block;content:'↓';right:auto;left:20px;top:auto;bottom:-.7em}
+.order li{grid-template-columns:2em 1fr}.order span{grid-column:2}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><a href="#" class="brand" aria-label="나모아레 처음으로"><i aria-hidden="true" class="mark"></i>나모아레</a><nav><a href="#concept">기획</a><a href="#walk">동선</a><a href="#lab">체험</a><a href="#archive">이미지</a><a href="#join">참여</a></nav></header>
+<header><a href="#" class="brand" aria-label="나모아레 처음으로"><i aria-hidden="true" class="mark"></i>나모아레</a><nav aria-label="주 메뉴"><a href="#concept">작품</a><a href="#rules">소리 규칙</a><a href="#lab">도구</a><a href="#status">진행 상황</a><a href="#team">할 일</a></nav></header>
 <main>
 <div class="hero">
 <canvas aria-hidden="true" id="light"></canvas>
 <div class="row tag"><span>INTERACTIVE INSTALLATION</span><div>SEOUL　 /　 2027.06</div></div>
 <div class="copy"><h1>NAMOARE</h1><h2>잎이 부딪히는 소리에서<br>언제부터 바다가 들렸을까.</h2>
-<p>서울예술대학교 남산캠퍼스 기획안　·　2027년 6월 목표</p>
-<div class="actions"><a class="pill" href="live.html">9인 리허설 체험하기　↗</a><a class="under" href="#concept">기획 읽기　↓</a></div></div>
+<p class="plain">헤드셋을 쓰고 셋이 함께 걷는 11분짜리 설치 작품이다. 서로의 거리와 벽에 따라 들리던 소리가 바뀐다. 마지막 1분은 헤드셋을 벗고 진짜 나뭇잎을 본다.</p>
+<div class="actions"><a class="pill" href="#concept">작품부터 이해하기　↓</a><a class="under" href="#team">내 할 일 보기　↓</a></div></div>
 <div class="foot"><span class="coord">01　/　빛의 틈　　마우스로 나무를 쓸어 보세요.</span>
 <div class="control"><label>빛의 누락 <input type="range" id="loss" min="0" max="100" value="24"><output id="val" for="loss">24%</output></label><button id="motion">Ⅱ　멈추기</button></div></div>
 </div>
-<section id="concept" class="split"><div class="index">01　작품 기획</div><div>
-<h2>나무 아래에서<br>두 겹의 무늬가 만난다.</h2>
-<p>나뭇잎 사이로 햇빛이 들어온다. 바람이 불면 방금까지 밝았던 자리가 비고, 다른 자리에 작은 빛이 생긴다. 이 장면을 오래 바라보다가 화면의 픽셀을 떠올렸다. 우리가 보는 풍경을 만드는 데 빠진 빛은 어떤 역할을 할까.</p>
+<section id="concept"><div class="index">01　어떤 작품인가</div><br><h2>신호가 끊기는 순간을<br>소리로 듣는 산책</h2>
+<p class="lead">관객은 도우미를 따라 실내를 걷는다. 길에는 작은 송신기인 비콘이 놓여 있고, 헤드셋은 그 신호의 세기를 잰다. 신호가 잘 잡히면 잎 소리, 벽에 가려 약해지면 파도 소리가 난다. 옆 사람이 가까이 오면 두 소리가 섞인다.</p>
+<dl class="facts"><div><dt>관객</dt><dd>한 회 9명<small>3명씩 3팀, 4분 간격 출발</small></dd></div><div><dt>시간</dt><dd>한 팀 11분<small>실내 10분, 나무 아래 1분</small></dd></div><div><dt>장소</dt><dd>남산캠퍼스 실내<small>D-Cave, 드라마센터, 심재순관 중에서 고른다</small></dd></div><div><dt>공개 목표</dt><dd>2027년 6월 초<small>지금은 책상 위 시험을 준비하는 단계다</small></dd></div></dl>
+<details><summary class="under" style="margin-top:34px;cursor:pointer;width:fit-content">왜 이 작품을 만드는지 읽기</summary><p>나뭇잎 사이로 햇빛이 들어온다. 바람이 불면 방금까지 밝았던 자리가 비고, 다른 자리에 작은 빛이 생긴다. 이 장면을 오래 바라보다가 화면의 픽셀을 떠올렸다. 우리가 보는 풍경을 만드는 데 빠진 빛은 어떤 역할을 할까.</p>
 <p>‘나모아레’는 나무 아래와 모아레를 포개어 만든 이름이다. 두 겹의 무늬가 어긋나면서 새로운 무늬가 나타나듯, 세 사람이 서로의 소리에 개입한다. 가까이 다가가면 잎과 파도가 겹치기도 하고, 방금 듣던 소리 한 조각이 사라지기도 한다.</p>
 <p>헤드셋에서는 각자의 소리가 변한다. 함께 보는 화면에서는 아홉 사람의 신호가 흰 틈으로 나타난다. 같은 길을 걷는 동안 우리는 얼마나 다른 풍경을 듣게 될까.</p>
-</div></section>
-<section id="walk"><div class="index">02　관객의 동선</div><br><h2>세 명씩, 4분 간격으로 걷는 11분</h2>
-<div class="sequence">
-<article><small>00:00 — 09:35</small><h3>실내에서, 서로의 거리</h3><p>세 사람이 헤드셋을 쓰고 도우미를 따라 걷는다. 벽을 지나거나 누군가 곁으로 다가올 때 소리와 화면이 어떻게 달라지는지 살핀다.</p></article>
-<article><small>09:35 — 10:00</small><h3>문을 지나 나무 쪽으로</h3><p>실내를 벗어나 나무 아래에 선다. 헤드셋 속 파도와 바깥에서 스며드는 잎 소리가 서로 닮아가는 순간을 듣는다.</p></article>
-<article><small>10:00 — 11:00</small><h3>헤드셋을 벗는 1분</h3><p>도우미가 나뭇잎을 가리킨다. 헤드셋을 벗고 잎 사이로 드나드는 빛을 바라본다. 마지막 60초는 그 자리에 있는 소리로 남긴다.</p></article></div>
-<p>현재 세 팀의 동선을 시험 중이다. D-Cave, 드라마센터, 심재순관이 후보이며 장소와 시간은 현장 검토 후 정한다.</p></section>
-<section id="lab"><div class="index">03　온라인 체험</div><br><h2>같은 장면을 두 번 들어보기</h2>
-<p>리허설에서 H11을 선택하고 ‘소리 켜기’를 누른다. 시간을 멈춘 채 A와 B를 바꿔 보자. A에서는 서로 가까울수록 소리가 겹치고 B에서는 더 자주 사라진다.</p>
-<div class="links"><a href="live.html"><small>01　/　SOUND</small><h3>9인 리허설</h3><p>관객 사이의 거리를 바꾸고 개인의 소리와 공용 화면을 비교한다.</p></a>
-<a href="indoor.html"><small>02　/　SPACE</small><h3>실내 1인칭 걷기</h3><p>후보 공간을 걸으며 벽과 출입문이 신호에 미치는 영향을 가정해 본다.</p></a>
-<a href="field.html"><small>03　/　SIGNAL</small><h3>비콘 배치도</h3><p>평면과 입체 보기에서 3개, 6개, 8개 배치를 비교한다.</p></a></div>
-<p>현재 공개한 소리는 테스트용 합성 환경음이다. 도면과 신호 세기는 가상 조건이며 실제 관람 안내나 측정 결과로 사용할 수 없다.</p></section>
-<section id="archive"><div class="row"><div class="index">04　제작 이미지</div><small>12 IMAGES　 /　 누르면 확대</small></div><br><h2>귀에 닿는 장치에서 공간까지</h2>
-<p>헤드셋 NM01의 반투명 덮개 안에는 두 겹의 그릴이 있다. 오른쪽에는 회로를, 왼쪽에는 작은 팬을 배치했다. 내부 수납과 착용감을 살피기 위한 3D 시안이다.</p>
+</details></section>
+<section id="walk"><div class="index">02　관객이 겪는 11분</div><br><h2>한 팀의 처음부터 끝까지</h2>
+<ol class="steps"><li><time>00:00</time><h3>셋이 함께 출발한다</h3><p>헤드셋을 쓰고 도우미를 따라 실내를 걷는다. 처음에는 잎 소리가 들린다.</p></li>
+<li><time>걷는 동안</time><h3>거리와 벽이 소리를 바꾼다</h3><p>일행이 다가오면 잎과 파도가 겹친다. 벽 뒤로 가면 잠시 조용해졌다가 파도가 밀려온다.</p></li>
+<li><time>09:35</time><h3>문을 지나 나무 쪽으로 간다</h3><p>건물 밖으로 나간다. 헤드셋 속 파도와 바깥의 잎 소리를 함께 듣는다.</p></li>
+<li><time>10:00 ~ 11:00</time><h3>헤드셋을 벗는다</h3><p>도우미가 나뭇잎을 가리킨다. 1분 동안 장치 없이 잎 사이의 빛과 소리를 만난다.</p></li></ol>
+<p class="note">두 번째 팀은 4분, 세 번째 팀은 8분에 출발한다. 19분에 모두 끝나면 11분 동안 소독과 충전을 확인하고 30분마다 다음 9명을 받는다. 시간은 시험 전 계획이다.</p></section>
+<section id="rules"><div class="index">03　소리 규칙</div><br><h2>상황을 눌러 보면<br>무엇이 들리는지 나온다</h2>
+<div class="try"><div class="tabs" role="tablist" aria-label="상황"></div><div class="scene" role="tabpanel" id="panel" aria-live="polite"><svg viewBox="0 0 720 300" role="img" aria-labelledby="scene-title"><title id="scene-title">비콘과 관객 세 명의 위치</title>
+<g id="wall" opacity="0"><rect x="196" y="34" width="13" height="222" fill="#6f7d72"/><text x="222" y="54" fill="#bcc8bf" font-size="16">벽</text></g>
+<g fill="none" stroke="#c2fa92" id="waves"><path d="M92 118a45 45 0 0 1 0 64M112 100a72 72 0 0 1 0 100M132 82a98 98 0 0 1 0 136" stroke-width="2"/><path id="link" d="M150 150H424" stroke-dasharray="3 9" stroke-width="2"/></g>
+<rect x="52" y="132" width="36" height="36" fill="#c2fa92"/><text x="70" y="200" fill="#dfe6dc" font-size="16" text-anchor="middle">비콘</text>
+<g id="left"><circle cx="330" cy="150" r="17" fill="#7f9384"/></g><g id="right"><circle cx="570" cy="150" r="17" fill="#7f9384"/></g>
+<g id="me"><circle cx="450" cy="150" r="22" fill="#f3f4ec"/><path d="M424 151a26 26 0 0 1 52 0" fill="none" stroke="#c2fa92" stroke-width="6" id="cans"/><text x="450" y="206" fill="#f3f4ec" font-size="16" text-anchor="middle">나</text></g>
+<g id="tree" opacity="0" fill="#95b981"><circle cx="640" cy="92" r="52"/><circle cx="600" cy="116" r="34"/><circle cx="680" cy="122" r="30"/><path d="M633 138h14v118h-14z"/></g>
+<text id="gapword" x="450" y="262" fill="#bcc8bf" font-size="16" text-anchor="middle"></text></svg><dl><dt>들리는 소리</dt><dd id="hear"></dd><dt>함께 보는 화면</dt><dd id="see"></dd><dt>이유</dt><dd id="why"></dd></dl></div></div>
+<p class="note">사람이 가까우면 소리 <b>조각</b>이 빠지고, 비콘이 멀면 소리 <b>전체</b>가 빈다. 이 둘을 구분하는 것이 규칙의 핵심이다. 거리와 시간은 시작값이며 직접 들어보고 바꾼다.</p></section>
+<section id="how"><div class="index">04　장치의 흐름</div><br><h2>신호가 소리와 화면이 되기까지</h2>
+<ol class="flow"><li><h3>비콘</h3><p>벽이나 천장 근처에 두는 송신기. 1초에 열 번쯤 “나 여기 있어”라고 보낸다.</p><b>6개로 시작</b></li>
+<li><h3>헤드셋</h3><p>가장 잘 잡히는 비콘의 세기를 잰다. 약하면 끊긴 것으로 치고 소리를 바꾼다.</p><b>9대와 예비 2대</b></li>
+<li><h3>컴퓨터</h3><p>아홉 명의 상태를 모아 TouchDesigner로 넘긴다. 무선으로 모으는 부분은 아직 만들지 않았다.</p><b>지금은 가상 데이터로 대신한다</b></li>
+<li><h3>공용 화면</h3><p>끊기거나 가까운 사람이 많을수록 흰 픽셀 틈이 늘어난다.</p><b>위치는 정하지 않았다</b></li></ol>
+<p class="note">작품 설명에는 “신호가 약해지면 소리가 비도록 했다”고 쓴다. 전파끼리 충돌해서 끊긴다는 설명은 맞지 않는다.</p></section>
+<section id="lab"><div class="index">05　써볼 수 있는 도구</div><br><h2>궁금한 것에 맞춰 골라 열기</h2>
+<div class="tools">
+<article><h3>9인 리허설</h3><p class="who">소리와 화면이 어떻게 변하는지 궁금할 때</p><p>아홉 명이 걷는 모습을 위에서 보면서 한 사람의 소리를 듣는다. 처음 본다면 이것부터 연다.</p><ol><li>H12를 고르고 <b>소리 켜기</b>를 누른다.</li><li><b>팀 안 간격</b>을 3 m에서 0.5 m까지 줄인다.</li><li><b>수신 끊기</b>를 눌러 무음과 파도를 듣는다.</li></ol><a class="under" href="live.html">리허설 열기 ↗</a></article>
+<article><h3>실내 걷기</h3><p class="who">관객 눈높이의 동선이 궁금할 때</p><p>후보 공간 세 곳을 1인칭으로 걷는다. 벽과 유리문이 신호를 얼마나 가리는지 숫자로 나온다.</p><ol><li>위에서 공간을 고른다.</li><li><b>자동 걷기</b>를 누르거나 1 m씩 움직인다.</li><li><b>차폐</b>와 <b>유리문</b>을 바꿔 비교한다.</li></ol><a class="under" href="indoor.html">실내 걷기 열기 ↗</a></article>
+<article><h3>비콘 배치와 측정</h3><p class="who">비콘을 어디에 둘지 정하거나 현장에서 잴 때</p><p>비콘 3개, 6개, 8개를 평면에 놓아 본다. 보드를 USB로 연결하면 실제 세기도 기록한다.</p><ol><li><b>배치 비교</b>에서 개수와 위치를 바꾼다.</li><li>현장에서는 <b>수신 측정</b>으로 바꾼다.</li><li>기록을 CSV로 저장한다.</li></ol><a class="under" href="field.html">배치도 열기 ↗</a></article>
+<article><h3>부품 구매표</h3><p class="who">무엇을 언제 사는지 볼 때</p><p>책상 실험에 필요한 부품을 세 단계로 나눴다. 준비 기간과 반품이 안 되는 품목도 적었다.</p><ol><li><b>1단계만</b>, <b>2단계까지</b>, <b>전부</b> 중에서 고른다.</li><li>합계와 준비 기간을 본다.</li><li>주문 직전에 아래 확인 목록을 읽는다.</li></ol><a class="under" href="buy.html">구매표 열기 ↗</a></article>
+</div><p class="note">화면 속 신호 세기와 도면은 모두 가정이다. 실제 공간에서 잰 값이 아니며, 소리는 시험용 합성음이다.</p></section>
+<section id="status"><div class="index">06　진행 상황</div><br><h2>정한 것과 아직 모르는 것</h2>
+<div class="now"><div><h3>정했다</h3><ul><li>신호가 기준보다 약하면 끊긴 것으로 연출한다.</li><li>끊기면 1.5초 조용한 뒤 파도가 4초에 걸쳐 들어온다.</li><li>일행이 가까우면 소리가 겹치고, 아주 가까우면 조각이 빠진다.</li><li>한 회에 9명씩 받고 사이에 정비한다.</li></ul></div>
+<div><h3>시험해야 안다</h3><ul><li>끊김 기준 -63 dBm이 현장에서 알맞은지</li><li>0.8 m와 2 m를 신호 세기만으로 구분할 수 있는지</li><li>1.5초 무음이 고장처럼 느껴지지 않는지</li><li>새 회로기판이 실제로 작동하는지. 컴퓨터 검사만 마쳤고 만들지는 않았다.</li></ul></div>
+<div><h3>아직 정하지 않았다</h3><ul><li>실내 장소 세 곳 가운데 어디인지</li><li>공용 화면을 어디에 두고 언제 보여줄지</li><li>비가 오거나 바람이 없는 날의 마지막 장면</li></ul></div></div>
+<h3 style="margin-top:64px">앞으로 할 순서</h3>
+<ol class="order"><li><b>부품 주문</b><span>연말에 책상 실험용 부품을 산다. 보드는 도착까지 2주 넘게 걸릴 수 있다.</span></li><li><b>무선 시험</b><span>보드 3개를 손잡이 시험기에 넣고 거리, 방향, 벽에 따른 세기를 기록한다.</span></li><li><b>소리 시험</b><span>빵판에서 앰프와 스피커를 켜고 무음과 파도의 길이를 고른다.</span></li><li><b>장소 답사</b><span>후보 공간에서 같은 측정을 하고 장소와 비콘 위치를 정한다.</span></li><li><b>헤드셋 1대</b><span>소리 크기와 착용감을 확인한 뒤 나머지를 만든다.</span></li><li><b>9명 리허설</b><span>실제 동선으로 걸으며 회차 시간과 정비 시간을 잰다.</span></li></ol></section>
+<section id="team"><div class="index">07　역할별 할 일</div><br><h2>지금 바로 시작할 수 있는 일</h2>
+<div class="jobs"><div><h3>통신</h3><p>신호가 거리와 벽에 따라 어떻게 변하는지 알아낸다.</p><ol><li>배치도에서 측정 화면을 미리 익힌다.</li><li>보드가 오면 비콘 1대와 수신기 2대를 켠다.</li><li>0.5, 0.8, 1, 2, 3 m에서 정면과 뒤돌기를 30초씩 기록한다.</li></ol><a class="under" href="https://github.com/acornriver/Namoare/blob/main/media/Live.md">보드 연결 방법 ↗</a></div>
+<div><h3>화면과 디자인</h3><p>아홉 명의 상태를 흰 픽셀 틈으로 보여준다.</p><ol><li>리허설에서 다섯 상황을 듣고 본다.</li><li>TouchDesigner에서 가상 데이터를 받는다. 보드가 없어도 된다.</li><li>무음 0.5초, 1.5초, 3초를 비교해 고른다.</li></ol><a class="under" href="https://github.com/acornriver/Namoare/blob/main/media/Live.md">TouchDesigner 연결 방법 ↗</a></div>
+<div><h3>3D와 기구</h3><p>보드와 스피커가 들어갈 자리를 만들고 착용을 확인한다.</p><ol><li>손잡이 시험기의 끼움 확인 조각을 먼저 출력한다.</li><li>귀덮개가 오면 안쪽 깊이와 폭을 잰다.</li><li>세 명이 쓰고 벗는 시간을 잰다.</li></ol><a class="under" href="https://github.com/acornriver/Namoare/blob/main/hardware/wand/README.md">손잡이 시험기 출력 방법 ↗</a></div></div></section>
+<section id="words"><div class="index">08　용어</div><br><h2>회의에서 자주 나오는 말</h2>
+<dl class="words"><div><dt>비콘</dt><dd>자기 번호를 계속 보내는 작은 송신기.</dd></div><div><dt>수신 세기 (RSSI)</dt><dd>신호가 얼마나 세게 들어오는지 나타내는 값. 거리와 정확히 비례하지 않는다.</dd></div><div><dt>dBm</dt><dd>수신 세기의 단위. 0에 가까울수록 세다. -60은 -70보다 강하다.</dd></div><div><dt>끊김 기준</dt><dd>이 값보다 약하면 끊긴 것으로 치는 선. 지금은 -63 dBm.</dd></div><div><dt>겹침</dt><dd>일행이 0.8~2 m로 다가와 잎과 파도가 섞이는 상태.</dd></div><div><dt>조각 누락</dt><dd>0.8 m보다 가까울 때 소리가 0.1~0.3초씩 빠지는 상태.</dd></div><div><dt>차폐</dt><dd>벽이나 몸이 신호를 가리는 것.</dd></div><div><dt>OSC</dt><dd>리허설 화면의 값을 TouchDesigner로 보내는 방식.</dd></div><div><dt>빵판</dt><dd>납땜하지 않고 부품을 꽂아 회로를 시험하는 판.</dd></div><div><dt>PCB</dt><dd>부품을 올려 고정하는 회로기판. 빵판 시험이 끝난 뒤 주문한다.</dd></div></dl></section>
+<section id="archive"><div class="row"><div class="index">09　제작 이미지</div><small>14 IMAGES　 /　 누르면 확대</small></div><br><h2>귀에 닿는 장치에서 공간까지</h2>
+<p>헤드셋 NM01의 반투명 덮개 안에는 두 겹의 그릴이 있다. 오른쪽에는 회로를, 왼쪽에는 작은 팬을 배치했다. 내부 수납과 착용감을 살피기 위한 3D 시안이다. 아직 실물은 없다.</p>
 <div class="viewer"><model-viewer src="models/NM01.glb" poster="images/NM01.jpg" alt="헤드셋 NM01의 회전 가능한 3D 시안" camera-controls auto-rotate rotation-per-second="12deg" interaction-prompt="auto" loading="lazy" reveal="auto" shadow-intensity=".8" exposure="1.3" touch-action="pan-y"><img class="fallback" slot="poster" src="images/NM01.jpg" alt="NM01 3D 시안 미리보기"></model-viewer><div class="hint">DRAG TO ROTATE　 /　 드래그하거나 손가락으로 돌려보세요</div></div>
 <div class="gallery"><figure><button><img loading="lazy" src="images/NM01.jpg" alt="NM01 · 헤드셋">01　NM01 · 헤드셋 ＋</button></figure>
 <figure><button><img loading="lazy" src="images/NM01-Exploded.jpg" alt="분해도">02　분해도 ＋</button></figure>
@@ -120,13 +200,15 @@ header{padding:15px var(--pad)}.brand{font-size:15px}.mark{width:23px;height:21p
 <figure><button><img loading="lazy" src="images/Campus-8-plan.jpg" alt="비콘 평면도">07　비콘 평면도 ＋</button></figure>
 <figure><button><img loading="lazy" src="images/Namsan.jpg" alt="캠퍼스 모형">08　캠퍼스 모형 ＋</button></figure>
 <figure><button><img loading="lazy" src="images/Namsan-plan.jpg" alt="캠퍼스 평면">09　캠퍼스 평면 ＋</button></figure>
-<figure><button><img loading="lazy" src="images/angle.jpg" alt="PCB 사시도">10　PCB 사시도 ＋</button></figure>
-<figure><button><img loading="lazy" src="images/board.jpg" alt="PCB 배치">11　PCB 배치 ＋</button></figure>
-<figure><button><img loading="lazy" src="images/view.jpg" alt="기판 렌더">12　기판 렌더 ＋</button></figure></div></section>
-<section id="join" class="split"><div class="index">05　참여</div><div><h2>함께 만드는 나모아레</h2>
+<figure><button><img loading="lazy" src="images/angle.jpg" alt="PCB 사시도">10　PCB 0.3 사시도 ＋</button></figure>
+<figure><button><img loading="lazy" src="images/board.jpg" alt="PCB 배치">11　PCB 0.3 배치 ＋</button></figure>
+<figure><button><img loading="lazy" src="images/view.jpg" alt="기판 렌더">12　PCB 0.3 렌더 ＋</button></figure>
+<figure><button><img loading="lazy" src="images/pcb04.jpg" alt="PCB 0.4 · 모듈 장착안">13　PCB 0.4 · 모듈 장착안 ＋</button></figure>
+<figure><button><img loading="lazy" src="images/wand.jpg" alt="손잡이 시험기">14　손잡이 시험기 ＋</button></figure></div></section>
+<section id="join" class="split"><div class="index">10　의견과 자료</div><div><h2>써보고 느낀 점 남기기</h2>
 <p>어느 장면에서 잎 소리가 바다처럼 들렸는지, 혹은 들리지 않았는지 기록해 주세요. 실험 조건과 함께 GitHub에 남겨 주시면 다음 리허설에 참고하겠습니다.</p>
 <div class="extra"><a class="under" href="https://github.com/acornriver/Namoare/issues/new">관찰 기록 남기기 ↗</a><a class="under" href="https://github.com/acornriver/Namoare/blob/main/CONTRIBUTING.md">팀 기여 방법 ↗</a><a class="under" href="https://github.com/acornriver/Namoare">소스 코드 ↗</a></div>
-<details><summary style="margin-top:24px;cursor:pointer">제작 자료</summary><div class="extra"><a class="under" href="teams.html">3팀 운영안</a><a class="under" href="buy.html">부품 견적</a><a class="under" href="https://github.com/acornriver/Namoare/blob/main/hardware/generated/sheet.pdf">회로도</a></div></details></div></section>
+<details><summary style="margin-top:24px;cursor:pointer">제작 자료</summary><div class="extra"><a class="under" href="https://github.com/acornriver/Namoare/blob/main/docs/planning/기획-결정.md">기획 결정 기록</a><a class="under" href="https://github.com/acornriver/Namoare/blob/main/hardware/rev04/TEST.md">PCB 0.4 설명</a><a class="under" href="https://github.com/acornriver/Namoare/blob/main/hardware/rev04/sheet.pdf">PCB 0.4 회로도</a><a class="under" href="https://github.com/acornriver/Namoare/blob/main/hardware/generated/sheet.pdf">PCB 0.3 회로도</a><a class="under" href="teams.html">예전 3팀 시뮬레이션</a></div></details></div></section>
 <footer><span>NAMOARE　 /　 2026 — 2027</span><a href="https://www.openstreetmap.org/copyright">배치도 참고 © OpenStreetMap contributors · ODbL</a><a href="#">맨 위로 ↑</a></footer></main>
 <dialog><img alt=""><nav><button id="prev">← 이전</button><span></span><button id="next">다음 →</button><button id="dismiss">닫기 ×</button></nav></dialog>
 <script>
@@ -208,6 +290,26 @@ hero.onpointerleave=()=>{px=py=-999;if(!playing)paint()}
 el('loss').oninput=paint;window.onresize=resize;document.onvisibilitychange=sync
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(hero)
 resize();sync()
+// 소리 규칙. 이동량은 그림 좌표다
+const rules=[
+['일행과 떨어져 걷는다',{l:-34,r:34,gap:'일행과 2 m 이상'},'잎 소리만 들린다.','흰 틈이 거의 없다.','비콘 신호가 잘 잡히고 가까운 사람이 없다.'],
+['일행이 다가온다',{l:46,r:-46,gap:'0.8 ~ 2 m'},'잎 소리에 파도 소리가 점점 섞인다.','흰 틈이 조금 생긴다.','두 사람의 소리가 서로에게 번지는 장면이다.'],
+['바로 옆에 붙는다',{l:78,r:-78,gap:'0.8 m 미만'},'겹친 소리에서 0.1~0.3초씩 조각이 빠진다.','흰 틈이 더 늘어난다.','너무 가까워 오히려 일부를 놓치는 장면이다.'],
+['벽 뒤로 들어간다',{l:-34,r:34,wall:1,gap:'비콘 신호가 기준보다 약함'},'1.5초 동안 조용하다가 파도가 4초에 걸쳐 들어온다. 신호가 돌아오면 3초에 걸쳐 잎으로 바뀐다.','그 사람 몫의 흰 틈이 가장 커진다.','신호가 약해지면 소리가 비도록 만들었다. 일행이 가까이 있어도 이 규칙이 먼저다.'],
+['나무 아래에 선다',{l:-34,r:34,tree:1,gap:'60초'},'장치에서는 아무 소리도 나지 않는다. 바깥의 진짜 소리를 듣는다.','이 팀은 화면에서 빠지고 남은 팀만 보인다.','마지막 장면은 신호가 끊겨도 문제없도록 도우미가 안내한다.']]
+const tabs=document.querySelector('.tabs')
+function pick(i,focus){
+ const [,s,hear,see,why]=rules[i]
+ ;[...tabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1;if(focus&&i===j)b.focus()})
+ el('left').style.transform='translateX('+s.l+'px)';el('right').style.transform='translateX('+(s.tree?-34:s.r)+'px)'
+ el('wall').style.opacity=s.wall?1:0;el('link').style.opacity=s.wall||s.tree?0:1;el('waves').style.opacity=s.tree?.25:1
+ el('tree').style.opacity=s.tree?1:0;el('cans').style.opacity=s.tree?0:1
+ el('gapword').textContent=s.gap;el('hear').textContent=hear;el('see').textContent=see;el('why').textContent=why
+ el('panel').setAttribute('aria-labelledby','rule'+i)
+}
+rules.forEach(([name],i)=>{const b=document.createElement('button');b.id='rule'+i;b.type='button';b.textContent=name;b.setAttribute('role','tab');b.setAttribute('aria-controls','panel');b.onclick=()=>pick(i);tabs.append(b)})
+tabs.onkeydown=e=>{const i=[...tabs.children].indexOf(document.activeElement),n={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(n&&i>=0){e.preventDefault();pick((i+n+rules.length)%rules.length,true)}}
+pick(0)
 const imgs=[...document.querySelectorAll('figure img')],d=document.querySelector('dialog'),big=d.querySelector('img')
 let pos=0
 function show(i){pos=(i+imgs.length)%imgs.length;big.src=imgs[pos].src;big.alt=imgs[pos].alt;d.querySelector('span').textContent=(pos+1)+' / '+imgs.length+'　'+big.alt;if(!d.open)d.showModal()}
