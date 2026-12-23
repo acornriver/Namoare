@@ -171,7 +171,7 @@ function draw(){
  $('play').textContent=playing?'Ⅱ 정지':t===660?'↻ 다시 걷기':'▶ 자동 걷기'
  $('time').value=t;$('clock').textContent=free?'실내 탐색':fmt(t)+' / 11:00'
  let data=sample(p),n=data.filter(a=>a.v>=cfg.limit).length
- $('cue').textContent=!free&&t>=600?(t===660?'관람 종료':'헤드셋을 벗고 나뭇잎 바라보기 · '+Math.ceil(660-t)+'초'):n===0?'수신 공백':n===1?'단일 수신':'신호 중첩 · '+n+'개'
+ $('cue').textContent=!free&&t>=600?(t===660?'관람 종료':'손선풍기를 멈추고 나뭇잎 바라보기 · '+Math.ceil(660-t)+'초'):n===0?'수신 공백':n===1?'단일 수신':'신호 중첩 · '+n+'개'
  $('result').textContent='현재 '+n+'개 수신 · 최강 '+Math.max(...data.map(a=>a.v)).toFixed(1)+' dBm'
  $('read').innerHTML=data.map((r,i)=>'<tr><td style="color:'+(r.v>=cfg.limit?'#c5f399':'#94a3a5')+'">B0'+(i+1)+'</td><td>'+r.raw.toFixed(1)+'</td><td>'+r.v.toFixed(1)+'</td><td>'+[r.w,r.g,r.f].join(' / ')+'</td></tr>').join('')
  let c=$('mini').getContext('2d');c.clearRect(0,0,340,410)

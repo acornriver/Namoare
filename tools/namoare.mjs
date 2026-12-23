@@ -30,14 +30,16 @@ function check(mode,demo=false,rev='03'){
  return r;
  }finally{rmSync(folder,{recursive:true,force:true})}
 }
-function estimate({units=11,beacons=6,fan=7150,amp=10769,shell=25000}={}){
+function estimate({form='handfan',units=11,beacons=6,fan=form==='headset'?7150:3520,amp=10769,shell=form==='headset'?25000:5000}={}){
+ if(!['handfan','headset'].includes(form))throw Error('form은 handfan 또는 headset');
  for(const x of [units,beacons,fan,amp,shell])if(!Number.isSafeInteger(x)||x<0||x>1000000)throw Error('정수 범위 오류');
  if(units<1||units>30)throw Error('1~30대 선택');
  if(beacons<1||beacons>20)throw Error('비콘 1~20대 선택');
- const each=22990+10560+2860+2*amp+fan+shell+13000+8000+5000+3000;
+ // 보드, 전원, PCB, 기타, 보호소자는 같다. 헤드셋만 귀덮개와 좌우 앰프·스피커가 든다
+ const each=10560+13000+8000+5000+3000+fan+shell+(form==='headset'?22990+2*(1430+amp):1430+amp);
  const common=693000+beacons*30000;
  const total=units*each+common;
- return {each,units,beacons,common,total,remaining250:2500000-total,remaining200:2000000-total};
+ return {form,each,units,beacons,common,total,remaining250:2500000-total,remaining200:2000000-total};
 }
 const actions={status:()=>({node:process.version,kicad:run(k,['version']),pio:run(existsSync(p)?p:'pio',['--version'])}),estimate,erc:({rev='03'}={})=>check('erc',false,rev),drc:({rev='03'}={})=>check('drc',false,rev)};
 actions.kicad_demo=()=>{
@@ -50,14 +52,15 @@ actions.prototype=()=>{
   if(!/^\d+$/.test(q)||!/^\d+$/.test(u)||!link?.startsWith('https://')||!/^[123]$/.test(stage))throw Error('Invalid BOM entry');
   return {part,qty:+q,unit:+u,shop,link,amount:q*u,stage:+stage,wait,returns,why};
  });
- const sum=items.reduce((s,i)=>s+i.amount,0);
- const device=items.filter(i=>i.shop==='디바이스마트').reduce((s,i)=>s+i.amount,0);
- const shipping=(device>=66000?0:2700)+3000;
+ const order=items.filter(i=>i.stage<3);  // 3단계는 헤드셋 보류안이라 이번 주문에서 뺀다
+ const sum=order.reduce((s,i)=>s+i.amount,0);
+ const device=order.filter(i=>i.shop==='디바이스마트').reduce((s,i)=>s+i.amount,0);
+ const shipping=(device>=66000?0:2700)+(sum>device?3000:0);
  const radioItems=items.filter(i=>i.stage===1);
  const radioSubtotal=radioItems.reduce((s,i)=>s+i.amount,0);
  return {asOf:'2026-12-24',currency:'KRW',items,device,shipping,total:sum+shipping,remaining:150000-sum-shipping,radioTotal:radioSubtotal+(radioSubtotal<66000?2700:0)};
 };
-const names=['설치 상태 확인','헤드셋과 공통비 예산 계산 (원, 팬 1개, 앰프 2개)','KiCad 회로 전기 규칙 검사','KiCad PCB 설계 규칙 검사','KiCad 번들 예제로만 ERC 및 DRC 연결 점검','1차 실험 부품 구매 링크와 배송비 포함 예산'];
+const names=['설치 상태 확인','전체 예산 계산 (원). form은 handfan(기본, 앰프 1개) 또는 headset(보류안, 앰프 2개). shell은 케이스 값','KiCad 회로 전기 규칙 검사','KiCad PCB 설계 규칙 검사','KiCad 번들 예제로만 ERC 및 DRC 연결 점검','1차 실험 부품 구매 링크와 배송비 포함 예산'];
 function engineering(script,args=[]){
  const py=join(dirname(k),'python.exe');
  if(!existsSync(py))throw Error('KiCad 10 Windows Python missing. Set KICAD_CLI to its absolute path.');
@@ -85,7 +88,7 @@ actions.rail_sim=(args={})=>{
 };
 names.push('고정 설계 템플릿에서 회로도와 배치·배선, PDF, 3D 미리보기를 재생성. rev "03"(기본, hardware/generated) 또는 "04"(hardware/rev04)','ngspice 전원부 과도 해석. rev("03"|"04"), rail 전압 V, resistance 전원선 왕복 Ω, fan 기동 A, audio 두 앰프 합산 A. 파일 변경 없음');
 const revProp={rev:{type:'string',enum:['03','04']}};
-const tools=Object.keys(actions).map((name,i)=>({name,description:names[i],inputSchema:{type:'object',additionalProperties:false,properties:i===1?Object.fromEntries(['units','beacons','fan','amp','shell'].map(x=>[x,{type:'integer',minimum:0}])):name==='rail_sim'?{...Object.fromEntries(Object.entries(bounds).map(([k,[minimum,maximum]])=>[k,{type:'number',minimum,maximum}])),...revProp}:['erc','drc','generate'].includes(name)?revProp:{}}}));
+const tools=Object.keys(actions).map((name,i)=>({name,description:names[i],inputSchema:{type:'object',additionalProperties:false,properties:i===1?{form:{type:'string',enum:['handfan','headset']},...Object.fromEntries(['units','beacons','fan','amp','shell'].map(x=>[x,{type:'integer',minimum:0}]))}:name==='rail_sim'?{...Object.fromEntries(Object.entries(bounds).map(([k,[minimum,maximum]])=>[k,{type:'number',minimum,maximum}])),...revProp}:['erc','drc','generate'].includes(name)?revProp:{}}}));
 if(process.argv[2]){
  console.log(JSON.stringify(actions[process.argv[2]](JSON.parse(process.argv[3]||'{}')),null,2));
 }else for await(const line of createInterface({input:process.stdin})){

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-const calls=[['initialize',{protocolVersion:'2025-06-18'}],['tools/list'],...['estimate','estimate','status','erc','drc'].map((name,i)=>['tools/call',{name,arguments:i===1?{amp:5000,shell:12000}:{}}])];
+const calls=[['initialize',{protocolVersion:'2025-06-18'}],['tools/list'],...['estimate','estimate','status','erc','drc'].map((name,i)=>['tools/call',{name,arguments:i===1?{form:'headset',amp:5000,shell:12000}:{}}])];
 calls.push(['tools/call',{name:'prototype',arguments:{}}]);
 if(process.argv.includes('--kicad'))for(const [name,args] of [['kicad_demo',{}],['rail_sim',{}],['rail_sim',{fan:1.2,resistance:.6}],['rail_sim',{fan:-1}],['generate',{}]])calls.push(['tools/call',{name,arguments:args}]);
 const input=calls.map(([method,params],id)=>JSON.stringify({jsonrpc:'2.0',id,method,params})).join('\n')+'\n';
@@ -10,12 +10,12 @@ assert.equal(proc.status,0,proc.stderr);
 const results=proc.stdout.trim().split('\n').map(s=>JSON.parse(s).result);
 assert.equal(results[0].serverInfo.name,'namoare');
 assert.equal(results[1].tools.length,8);
-assert.equal(JSON.parse(results[2].content[0].text).total,2183078);
+assert.equal(JSON.parse(results[2].content[0].text).total,1536069);
 assert.equal(JSON.parse(results[3].content[0].text).total,1913160);
 assert.equal(JSON.parse(results[4].content[0].text).node,process.version);
 assert.equal(results.length,calls.length);
 const quote=JSON.parse(results[7].content[0].text);
-assert.equal(quote.total,149476);
+assert.equal(quote.total,116336);
 assert.equal(quote.radioTotal,49890);
 console.log('MCP OK',results[1].tools.map(t=>t.name),'KRW',quote.total);
 if(process.argv.includes('--kicad')){
