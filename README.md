@@ -4,13 +4,29 @@
 
 세 사람이 함께 걸으며 잎과 파도 사이의 소리를 듣는다. 가까워지면서 겹치거나 사라지는 감각을 시험하는 참여형 설치 작업이다. 실내 공간과 장치는 실측 전이다.
 
-공개 기획은 [docs/index.html](docs/index.html)에서 편집한다. [실내 걷기](docs/indoor.html), [9인 리허설](docs/live.html), [비콘 배치](docs/field.html)는 각각 브라우저에서 열 수 있다. USB와 OSC 브리지는 로컬 실행 환경이 필요하다.
+공개 기획은 [docs/index.html](docs/index.html)에서 편집한다. [실내 걷기](docs/indoor.html), [9인 리허설](docs/live.html), [비콘 배치](docs/field.html)는 각각 브라우저에서 열 수 있다. USB와 OSC 브리지는 로컬 실행 환경이 필요하다. 부품은 [구매표](https://namoare.acornriver.work/buy.html)에서 본다.
+
+## 내 컴퓨터에서 실행하기
+
+Code 메뉴의 Download ZIP으로 전체를 받아 압축을 푼다. 파일 하나만 따로 받으면 실행되지 않는다. Windows 기준이다.
+
+| 하고 싶은 일 | 여는 파일 | 필요한 것 |
+| --- | --- | --- |
+| 소리와 화면 리허설 | NAMOARE-Live.html | Chrome 또는 Edge |
+| TouchDesigner로 값 보내기 | NAMOARE-Live.cmd | Node.js 20 이상 |
+| 보드 펌웨어 빌드 | NAMOARE-Build.cmd | uv, 인터넷 |
+
+자세한 순서는 [리허설과 보드 사용법](media/Live.md)에 있다. 빌드 스크립트와 실제 보드 동작은 아직 확인하지 않았다.
+
+## 손잡이 시험기
+
+보드를 끼워 들고 다니며 신호 세기를 재는 3D 출력물이다. [출력과 조립 방법](hardware/wand/README.md). 출력 전이다.
 
 ## 하드웨어 개발 기록 · v0.3
 
 ## KiCad에서 먼저 보기
 
-[작업 프로젝트](hardware/namoare.kicad_pro)를 열어 회로도와 PCB를 확인한다. [배선표와 시험 조건](hardware/TEST.md), [회로도 PDF](hardware/generated/sheet.pdf), [전원 해석 그래프](NAMOARE-rail.html)를 함께 제공한다. 현재는 66 × 42 mm 탁상 실험용 보드다. 착용과 발주 전 단계다.
+[작업 프로젝트](hardware/namoare.kicad_pro)를 열어 회로도와 PCB를 확인한다. [배선표와 시험 조건](hardware/TEST.md), [회로도 PDF](hardware/generated/sheet.pdf), [전원 해석 그래프](NAMOARE-rail.html)를 함께 제공한다. 현재는 66 × 42 mm 탁상 실험용 보드다. 착용과 발주 전 단계다. 모듈을 얹는 [PCB 0.4 설계안](hardware/rev04/TEST.md)은 별도 폴더에 있으며 컴퓨터 검사만 마쳤다.
 
 서울예술대학교 남산캠퍼스에서 3인 3팀이 걷는 작업. 9대 운영과 2대 예비를 가정한다. 마지막에는 도우미가 나뭇잎을 가리키고 관객은 헤드셋을 벗고 약 1분 동안 바라본다. 이 시간에는 장치가 관객에게 추가 신호를 줄 필요가 없다.
 
@@ -21,7 +37,7 @@
 - Windows PowerShell에서 `.\setup.ps1`은 검사만 실행한다. 옵션은 따로 실행할 수 있다. -Git은 로컬 저장소 초기화, -Mcp는 Codex에 namoare 서버 등록, -KiCad는 winget 설치, -Firmware는 uv를 통한 PlatformIO 설치와 세 환경 빌드다. Node, Git, Codex CLI, winget, uv가 각각 필요하다. MCP 등록 후 새 세션에서 확인한다. GitHub 푸시와 기기 플래시는 자동 실행하지 않는다.
 - 전역 설정을 건드리지 않고 프로젝트 전용 Codex를 시작하려면 Windows PowerShell 7에서 `.\NAMOARE-Codex.ps1`을 실행한다. `.\NAMOARE-Codex.ps1 mcp get namoare`로 확인할 수 있다. VS Code용 설정은 .vscode/mcp.json에 있다.
 - Windows에서 NAMOARE-Codex.cmd를 다시 실행하면 MCP 0.3의 8개 도구를 읽는다. `node tools/test.mjs --kicad`는 작업 원본과 KiCad 예제의 검사, ngspice 조건 변경, 별도 생성본 재생성을 시험한다. 이 명령은 hardware/generated 안의 생성 파일을 교체한다. 해당 폴더에서 직접 편집하지 않는다.
-- 1차 실험 견적은 docs/prototype.csv 및 `node tools/namoare.mjs prototype`을 사용한다. 11대 예산과 별도다. 2026년 12월 13일 조회 기준이며 주문 전 단가와 옵션을 확인한다. USB-C 데이터 케이블과 전원, 브레드보드, 점퍼선, 납땜 공구는 보유 가정이다. 팬은 별도 전원으로 질감만 시험한다. 귀덮개는 실측용이며 팬의 수납 가능 여부는 미확정이다. 기본 펌웨어는 통신 전용이다.
+- 1차 실험 견적은 docs/prototype.csv 및 `node tools/namoare.mjs prototype`을 사용한다. 11대 예산과 별도다. 무선 3대는 49,890원, 음향 1대분과 공구, 실측용 귀덮개까지 포함하면 148,321원이다. 2026년 12월 24일 조회 기준이며 주문 직전에 가격과 재고를 다시 확인한다. 점퍼선만 보유한 것으로 본다. 팬은 빵판에서 MOSFET으로 켜고 끄며 질감만 시험한다. 귀덮개는 실측용이며 팬의 수납 가능 여부는 미확정이다. 기본 펌웨어는 통신 전용이다.
 
 ## 팀 작업
 
