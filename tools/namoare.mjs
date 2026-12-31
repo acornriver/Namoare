@@ -49,10 +49,10 @@ actions.kicad_demo=()=>{
 actions.prototype=()=>{
  const items=readFileSync(join(root,'docs','prototype.csv'),'utf8').trim().split(/\r?\n/).slice(1).map(row=>{
   const [part,q,u,shop,link,stage,wait,returns,why]=row.split(',');
-  if(!/^\d+$/.test(q)||!/^\d+$/.test(u)||!link?.startsWith('https://')||!/^[123]$/.test(stage))throw Error('Invalid BOM entry');
+  if(!/^\d+$/.test(q)||!/^\d+$/.test(u)||!link?.startsWith('https://')||!/^[1234]$/.test(stage))throw Error('Invalid BOM entry');
   return {part,qty:+q,unit:+u,shop,link,amount:q*u,stage:+stage,wait,returns,why};
  });
- const order=items.filter(i=>i.stage<3);  // 3단계는 헤드셋 보류안이라 이번 주문에서 뺀다
+ const order=items.filter(i=>i.stage<3);  // 3단계는 헤드셋 보류안, 4단계는 12월 주문 뒤 추가하는 점검 화면이라 뺀다
  const sum=order.reduce((s,i)=>s+i.amount,0);
  const device=order.filter(i=>i.shop==='디바이스마트').reduce((s,i)=>s+i.amount,0);
  const shipping=(device>=66000?0:2700)+(sum>device?3000:0);

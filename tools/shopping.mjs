@@ -9,15 +9,16 @@ const day=q.asOf.split('-').map(Number);
 const groups=[
  ['1','무선 시험','보드 3개를 PC와 충전기에 연결해 신호 세기를 잰다. 납땜은 필요 없다.'],
  ['2','작동 손선풍기와 공구','소리가 나고 팬이 도는 시제품 1대를 만든다. 인두와 측정기도 여기에 들어 있다.'],
- ['3','헤드셋으로 바꿀 때','보류한 품목이다. 이번에는 사지 않는다. 수량은 0으로 두었다.']];
+ ['3','헤드셋으로 바꿀 때','보류한 품목이다. 이번에는 사지 않는다. 수량은 0으로 두었다.'],
+ ['4','점검 화면 (추가 주문)','12월 주문 뒤에 더 사는 품목이다. 시제품 1대에 붙여 시험 모드에서 신호 세기를 숫자로 본다. 공연 중에는 꺼져 있다.']];
 const line=i=>`<tr data-stage="${i.stage}" data-shop="${esc(i.shop)}"><td><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.part)} ↗</a><small>${esc(i.why)}</small></td><td class="wait">${esc(i.wait)}${i.returns?`<b>${esc(i.returns)}</b>`:''}</td><td><input aria-label="${esc(i.part)} 수량" type="number" min="0" max="100" value="${i.stage<3?i.qty:0}" data-qty="${i.qty}"></td><td><input aria-label="${esc(i.part)} 단가" type="number" min="0" value="${i.unit}"></td><td><output>${won(i.stage<3?i.amount:0)}</output></td></tr>`;
 const body=groups.map(([n,name,about])=>`<tbody><tr class="group"><th colspan="4">${n}. ${name}<small>${about}</small></th><th><output data-sum="${n}"></output></th></tr>${q.items.filter(i=>i.stage===+n).map(line).join('')}</tbody>`).join('');
 const html=`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NAMOARE | 부품 구매표</title>
 <style>*{box-sizing:border-box}body{background:#f5f5f0;color:#192927;font:15px/1.6 system-ui,'Malgun Gothic',sans-serif;max-width:980px;padding:4%;margin:auto;word-break:keep-all}header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}h1{font-size:clamp(28px,6vw,52px);letter-spacing:-.05em;line-height:1.2;margin:18px 0 8px}h2{font-size:21px;margin:44px 0 8px}small{display:block;color:#58706e;font-weight:400}.sum{background:#13332e;color:#d4ffbc;padding:18px;margin:20px 0}strong{font-size:26px}table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:10px 4px;border-bottom:1px solid #c4cbc8;vertical-align:top}td:first-child,th:first-child{text-align:left}.group th{padding-top:30px;font-size:18px;border-bottom:2px solid #13332e}.group small{font-size:13px}.wait{white-space:nowrap}.wait b{display:block;color:#a33a16;font-size:13px}input{width:5.6em;font:inherit;color:#125550;background:transparent;border:1px solid #acbdb9;text-align:right;padding:4px}td:nth-child(3) input{width:3.2em}a{color:inherit;text-decoration-color:#7a9992}button{font:inherit;padding:8px 16px;background:none;color:inherit;border:1px solid;border-radius:20px;cursor:pointer}button[aria-pressed=true]{background:#13332e;color:#d4ffbc}.pick{display:flex;gap:8px;flex-wrap:wrap}footer{margin-top:20px}li{margin:6px 0}@media(max-width:620px){body{font-size:13px}table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid #c4cbc8}td,th{border:0!important;padding:0}td:first-child,.group th:first-child{grid-column:1/-1}.group th:last-child{grid-column:3}.wait{text-align:left;grid-column:1/-1}.wait b{display:inline;margin-left:8px}td:nth-child(3){text-align:left}.group{border-bottom:2px solid #13332e}}</style>
-<header><a href="__HOME__">← 기획 페이지로</a><span>${day[0]}년 ${day[1]}월 ${day[2]}일 가격 확인</span></header>
+<header><a href="__HOME__">← 나모아레 홈</a><span>${day[0]}년 ${day[1]}월 ${day[2]}일 가격 확인</span></header>
 <h1>부품 구매표</h1><p>손선풍기 1대를 만들어 시험하는 데 필요한 부품이다. 완성품 9대의 예산은 아니다. 2단계까지는 2026년 12월에 주문했다. 추가로 살 때는 가격과 재고를 다시 본다.</p>
 <div class="sum"><header><strong id="total">${won(q.total)}원</strong><span id="balance"></span></header><div id="delivery"></div></div>
-<div class="pick"><button type="button" data-upto="1">1단계만</button><button type="button" data-upto="2" aria-pressed="true">2단계까지 (이번 주문)</button><button type="button" data-upto="3">헤드셋 부품까지</button></div>
+<div class="pick"><button type="button" data-upto="1">1단계만</button><button type="button" data-upto="12" aria-pressed="true">2단계까지 (이번 주문)</button><button type="button" data-upto="124">점검 화면 추가</button><button type="button" data-upto="123">헤드셋 부품까지</button></div>
 <form><table><thead><tr><th>부품과 쓰임</th><th>준비 기간</th><th>수량</th><th>단가 (원)</th><th>금액 (원)</th></tr></thead>${body}</table>
 <footer><label>귀덮개 배송비 <input id="post" type="number" min="0" value="3000"> 원</label><button type="reset">처음 값으로</button></footer></form>
 <h2>주문 직전에 확인할 것</h2><ul>
@@ -40,7 +41,7 @@ const html=`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="vie
 <script>
 const el=id=>document.getElementById(id),won=n=>n.toLocaleString('ko-KR')+'원';
 function update(){
- let dm=0,h=0;const part={1:0,2:0,3:0};
+ let dm=0,h=0;const part={1:0,2:0,3:0,4:0};
  for(const row of document.querySelectorAll('tr[data-stage]')){
   const [n,u]=[...row.querySelectorAll('input')].map(x=>Math.max(0,Math.floor(+x.value)));
   row.querySelector('output').value=(n*u).toLocaleString('ko-KR');part[row.dataset.stage]+=n*u;
@@ -53,10 +54,10 @@ function update(){
 }
 const picks=[...document.querySelectorAll('[data-upto]')],mark=n=>picks.forEach(b=>b.setAttribute('aria-pressed',b.dataset.upto===n));
 for(const b of picks)b.onclick=()=>{
- for(const row of document.querySelectorAll('tr[data-stage]')){const n=row.querySelector('input');n.value=+row.dataset.stage<=+b.dataset.upto?n.dataset.qty:0}
+ for(const row of document.querySelectorAll('tr[data-stage]')){const n=row.querySelector('input');n.value=b.dataset.upto.includes(row.dataset.stage)?n.dataset.qty:0}
  mark(b.dataset.upto);update();
 };
-document.oninput=()=>{mark('');update()};document.onreset=()=>setTimeout(()=>{mark('2');update()},0);update();
+document.oninput=()=>{mark('');update()};document.onreset=()=>setTimeout(()=>{mark('12');update()},0);update();
 </script></html>`;
 // 루트 사본과 공개 페이지 사본을 함께 만든다
 writeFileSync(local('../NAMOARE-buy.html'),html.replace('__HOME__','docs/index.html'));

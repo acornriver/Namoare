@@ -51,6 +51,21 @@ Bambu Studio 2.9.2에서 P2S 0.4 mm 노즐, 0.20 mm Standard, Bambu PLA Basic, �
 - 헤드셋과 달리 스피커 직렬 저항 68Ω이 없다. **귀에 대지 않는다.**
 - D9에는 저항을 달지 않는다. 앰프 모듈의 1 MΩ으로 좌우를 합친 소리가 나온다.
 
+### 점검 화면 (선택, 시제품 1대)
+
+0.91인치 OLED(SSD1306 128×32, [구매표](../../docs/buy.html) 4단계)를 붙이면 시험 모드에서 신호 세기를 숫자로 본다. 평소 모드에서는 켜지 않으므로 공연 중에는 꺼져 있다. 화면이 없어도 펌웨어는 그대로 작동한다.
+
+| OLED | XIAO |
+| --- | --- |
+| VCC | 3V3 (5V가 아니다) |
+| GND | GND |
+| SCL | D0 |
+| SDA | D1 |
+
+- 케이스 안에 자리가 없으므로 시험할 때는 화면을 밖에 테이프로 붙이고 선 4가닥을 위쪽 바람길로 뺀다. 케이스는 고치지 않았다.
+- 위: 세기(dBm), 장치 번호, 상태(ON 이어짐, CUT 끊김, NONE 신호 없음, STOP 멈춤). 가운데 막대: 왼쪽 끝이 끊기는 곳, 오른쪽 끝이 가까운 곳. 아래: 가까움(N)·끊김(F) 기준값, 소리 크기(V), 팬 PWM. 버튼을 누르면 2초 동안 한 일(MARK 3, NEAR SAVED -41 등)을 보여 준다.
+- 미리 보기: `g++ -std=c++17 -I namsan/field/radio/src tools/screen-preview.cpp -o screen-preview` 후 실행하면 PBM 그림이 나온다.
+
 ## 펌웨어
 
 `namsan/field/radio`의 `fan11` 환경 또는 [fan11.bin](../../firmware/README.md)이다. 비콘은 `beacon1`이다.

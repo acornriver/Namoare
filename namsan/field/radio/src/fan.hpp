@@ -14,6 +14,7 @@
 #include <nvs.h>
 #include <unistd.h>
 #include "scene.hpp"
+#include "screen.hpp"
 
 constexpr gpio_num_t BCLK=GPIO_NUM_4, LRCLK=GPIO_NUM_5, DIN=GPIO_NUM_6, FAN=GPIO_NUM_7, AMP_SD=GPIO_NUM_8, BUTTON=GPIO_NUM_9;  // D3 D4 D5 D8 D9 D10
 static Scene scene;
@@ -107,6 +108,7 @@ static void fan_start(){
   int64_t now=esp_timer_get_time()/1000;
   stop.last=now;
   if(gpio_get_level(BUTTON)==0){ bench=true; button.raw=button.down=button.held=true; }   // 이번 누름은 세지 않는다
+  if(bench) screen_start(NODE_ID);                 // 점검 화면은 시험 모드에서만 켠다
   scene.cut_at=now; self_test(now); if(bench){ chime(3,now+1500); printf("# bench mode\n"); }  // 켜면 삐 소리와 바람으로 배선을 알린다
   printf("# fan ready. n near, f far, + - volume, w fan, p pwm(25k/100Hz), t test, s stop/start, r reset, ? status\n");
 }
@@ -130,17 +132,23 @@ static bool command(char c,int64_t ms){
 
 static void press(int n,int64_t ms){
   static int mark=0;
-  if(n==HELD){ command('s',ms); return; }
+  char say[17];
+  if(n==HELD){ command('s',ms); screen_say(stop.stopped?"STOPPING":"RESUMING",ms); return; }
   if(!bench) return;                               // 전시 중 짧은 누름은 무시한다
   bool heard=ms-scene.heard<=LOST_MS;
   if(n==1){                                        // 기록에 표시를 남기고 세기를 들려준다
     printf("# mark %d level=%.0f heard=%d\n",++mark,scene.level,heard); chime(heard?bars(scene):0,ms);
+    snprintf(say,sizeof(say),"MARK %d",mark); screen_say(say,ms);
   }
-  else if(n==2) chime(command('n',ms)?2:0,ms);     // 여기를 가까운 곳으로
-  else if(n==3) chime(command('f',ms)?3:0,ms);     // 여기를 끊기는 곳으로
-  else if(n==4){ command('w',ms); chime(fan_on?4:1,ms); }
-  else if(n==5){ command('p',ms); chime(fan_hz==100?5:1,ms); }  // PWM 100 Hz(5번) ↔ 25 kHz(1번)
-  else chime(0,ms);
+  else if(n==2){ bool ok=command('n',ms); chime(ok?2:0,ms);     // 여기를 가까운 곳으로
+    if(ok) snprintf(say,sizeof(say),"NEAR SAVED %d",scene.range.near_dbm); else snprintf(say,sizeof(say),"NEAR REFUSED");
+    screen_say(say,ms); }
+  else if(n==3){ bool ok=command('f',ms); chime(ok?3:0,ms);     // 여기를 끊기는 곳으로
+    if(ok) snprintf(say,sizeof(say),"FAR SAVED %d",scene.range.cut_dbm); else snprintf(say,sizeof(say),"FAR REFUSED");
+    screen_say(say,ms); }
+  else if(n==4){ command('w',ms); chime(fan_on?4:1,ms); screen_say(fan_on?"FAN ON":"FAN OFF",ms); }
+  else if(n==5){ command('p',ms); chime(fan_hz==100?5:1,ms); screen_say(fan_hz==100?"PWM 100HZ":"PWM 25K",ms); }  // PWM 100 Hz(5번) ↔ 25 kHz(1번)
+  else { chime(0,ms); screen_say("PRESS 1-5",ms); }
 }
 
 static void fan_tick(int64_t ms){
@@ -156,5 +164,10 @@ static void fan_tick(int64_t ms){
   if(v>0 && !turning) kick_until=ms+250;           // 멈춘 팬은 잠깐 세게 돌려 깨운다
   turning=v>0;
   fan_write(v>0 && ms<kick_until ? 1.f : v);
+  if(bench){
+    ScreenState st; st.heard=ms-scene.heard<=LOST_MS; st.linked=scene.linked; st.stopped=stop.stopped; st.level=scene.level;
+    st.near_dbm=scene.range.near_dbm; st.cut_dbm=scene.range.cut_dbm; st.volume=int(volume*100+.5f); st.fan_on=fan_on; st.pwm_hz=fan_hz;
+    screen_update(st,ms);
+  }
   if(ms-told>=5000){ told=ms; show(); }
 }
