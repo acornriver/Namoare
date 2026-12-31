@@ -70,3 +70,9 @@ D-Cave 가상 배치, 6번 비콘 중 4번(15, 5 m) 자리에 거점을 둔 경�
 ## 다음
 
 기획 결정 순서 2: 비콘 보드를 컴퓨터에 꽂아 손선풍기 1대에 반응하게 한다. 그러려면 손선풍기가 `type=0x02` 상태 보고를 보내고 거점 비콘이 `S,...` 줄을 내보내는 펌웨어가 필요하다.
+
+## NAMOARE 전체 설명 영상 (`docs/video/namoare-project.mp4`)
+
+홈의 "영상으로 보기"에 넣은 2분 25초 영상이다. `project_video.py`가 화면을 그리고(잎 사이 빛, 3D 그림, 11분 동선 평면도, 거점 시안, 진행 단계), 글자는 ASS 자막으로 얹고, 음악은 새로 합성한다. 소리 규칙 장면에는 `tools/silence`의 잎 → 무음 1.5초 → 파도 음향 시안을 그대로 쓴다.
+
+`python3 project_video.py <저장소> <out/moire.mp4> <잎-무음-파도 wav> <출력 폴더> <walk.json>` 뒤 ffmpeg로 `project.ass`와 `project-music.wav`를 합친다. `walk.json`은 sim.js로 뽑은 A팀 동선이다.
