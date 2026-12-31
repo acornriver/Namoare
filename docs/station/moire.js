@@ -99,7 +99,7 @@ function create(opt={}){
   }
  }
  function info(){return slots.map(s=>({slot:s.k,id:s.id,show:+(s.a*(1-s.v)).toFixed(2),split:+s.m.toFixed(2),water:+s.w.toFixed(2),frag:+s.frag.toFixed(2),here:s.data?.here??null,rssi:s.data?.rssi??null,
-  state:!s.id?'비어 있음':s.v>.5?'무음':s.frag>0?'조각':s.w>.5?'파도':s.w>.05?'일렁임':s.data?'보임':'멀어짐'}))}
+  state:!s.id?'비어 있음':s.v>.5?'무음':s.frag>0?'조각':s.w>.85?'파도':s.w>.05?'일렁임':s.data?'보임':'멀어짐'}))}
  return {feed,step,draw,info,slots,options:o}
 }
 const api={create,DEFAULT}
