@@ -2,7 +2,7 @@
 
 2026-12-24에 빌드했다. 일곱 가지 모두 성공했다. **실제 보드에는 아직 올려 보지 않았다.** fan11만 소리와 팬을 제어하고 나머지는 통신 시험용이다.
 
-2026-12-31에 fan11 소스에 점검 화면(`screen.hpp`)을 넣었다. **fan11.bin은 아직 다시 빌드하지 않아 화면 기능이 없다.** 화면을 쓰려면 `pio run -e fan11`로 새로 빌드한다.
+2026-12-31에 fan11에 점검 화면(`screen.hpp`)을 넣고 fan11.bin만 다시 빌드했다. 빌드는 성공했지만 **이 파일도 실제 보드에는 아직 올려 보지 않았다.** 화면이 없어도 그대로 작동하게 만들었다.
 
 | 파일 | 보드 | 하는 일 |
 | --- | --- | --- |
@@ -36,13 +36,13 @@ python -m esptool --chip esp32s3 --port COM3 write_flash 0x0 beacon1.bin
 ## 빌드 기록
 
 - PlatformIO Core 6.2.0, espressif32 6.10.0, ESP-IDF 5.4.0
-- 앱 공간 1 MB 중 68~72%, 정적 RAM 약 10% 사용
+- 앱 공간 1 MB 중 68~72%, 정적 RAM 약 10% 사용. 화면을 넣은 fan11은 73.3%, 정적 RAM 11.0%
 - 처음 빌드에 약 20분, 이후 환경 하나에 약 2분. 개발 도구가 약 5 GB를 차지한다.
 
 | 파일 | SHA-256 |
 | --- | --- |
 | beacon1.bin | ad9396b146bc4b927e1b04f03adce27060cf870d3d9c33e22060be5ee78c7879 |
-| fan11.bin | d884322547fa35c35179068e22a2d26fafcc732bfc4e6d8aacac308c2192a4b7 |
+| fan11.bin | b84d431cc5ff854f95fca29317becfa78aa89688d220700be714584da28fe393 |
 | receiver11.bin | 5be3485ffe4efdb72bbf90b546bd51fc62af73d733dd9523005a94dfed94f7ac |
 | receiver12.bin | 164bb51064c5e01068cf7983096bf580e816da3d08ef8356ecf6f3ba22ee1b4b |
 | beacon.bin | 1f2f1ba6c84f8838b76d40719f1ea5b29ded5074fe97047a796a14dfbad08f0a |
