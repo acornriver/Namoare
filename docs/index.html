@@ -145,11 +145,24 @@ header{gap:12px}header nav{width:100%;justify-content:space-between;gap:8px;font
 .film{background:#0a0a0a;color:#f2f0e8;border-bottom:0;font-family:Pretendard,system-ui,'Malgun Gothic',sans-serif}
 .film .index{color:#8a8a86}.film h2{color:#f2f0e8;font-weight:500}.film video{width:100%;aspect-ratio:16/9;display:block;background:#000;margin-top:28px}
 .film .cap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#8a8a86}.film .cap a{color:#f2f0e8}
+.route{padding:34px var(--pad) 38px;border-bottom:1px solid var(--rule)}.route p{font-size:14px;margin:0 0 14px}
+.route ol{display:grid;grid-template-columns:repeat(5,1fr);gap:0 2vw;margin:0;padding:0;list-style:none;counter-reset:r}
+.route li{counter-increment:r;border-top:1px solid}.route a{display:block;padding:14px 0 4px}.route a:hover{opacity:.7}
+.route b{display:block;font-weight:600}.route b:before{content:counter(r) '　';font:12px var(--mono)}.route span{display:block;font-size:14px;opacity:.75;margin-top:2px}
+.part{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding:64px var(--pad) 0;font-size:14px;scroll-margin-top:10px}
+.part span{font:12px/1.6 var(--mono);letter-spacing:.07em}.part b{font-size:20px;font-weight:600;letter-spacing:-.02em}.part em{font-style:normal;opacity:.7}
+.part+section{padding-top:36px}
+.makes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:30px;font-size:14px}
+#lab .group{grid-column:1/-1;margin:46px 0 4px;font-size:14px;color:#dfe6dc}#lab .group:first-child{margin-top:0}#lab .group b{display:block;font-size:18px;color:var(--paper);margin-bottom:2px}
+#lab .sub,.sub{margin-top:12px;font-size:15px}
+.tools .soon{opacity:.55}.tools .soon .under{border-bottom-style:dashed}
+@media(max-width:980px){.route ol{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.route ol{grid-template-columns:1fr}.route a{padding:10px 0 6px}.part{padding-top:44px}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 </head>
 <body>
-<header><a href="#" class="brand" aria-label="나모아레 처음으로"><i aria-hidden="true" class="mark"></i>나모아레</a><nav aria-label="주 메뉴"><a href="#concept">작품</a><a href="#rules">소리</a><a href="#status">진행 상황</a><a href="#team">할 일</a><a href="#lab">도구</a><a href="#faq">질문</a></nav></header>
+<header><a href="#" class="brand" aria-label="나모아레 처음으로"><i aria-hidden="true" class="mark"></i>나모아레</a><nav aria-label="주 메뉴"><a href="#part-1">작품</a><a href="#part-2">관객 경험</a><a href="#part-3">장치</a><a href="#part-4">시험과 시안</a><a href="#part-5">팀 자료</a></nav></header>
 <main>
 <div class="hero">
 <canvas aria-hidden="true" id="light"></canvas>
@@ -160,6 +173,8 @@ header{gap:12px}header nav{width:100%;justify-content:space-between;gap:8px;font
 <div class="foot"><span class="coord">01　/　빛의 틈　　마우스로 나무를 쓸어 보세요.</span>
 <div class="control"><label>빛의 누락 <input type="range" id="loss" min="0" max="100" value="24"><output id="val" for="loss">24%</output></label><button id="motion">Ⅱ　멈추기</button></div></div>
 </div>
+<nav class="route" aria-label="처음 왔다면"><p>처음 왔다면 이 순서로 보세요.</p><ol><li><a href="#part-1"><b>무엇인가</b><span>영상과 작품 소개</span></a></li><li><a href="#part-2"><b>관객이 겪는 것</b><span>걷는 길과 소리 규칙</span></a></li><li><a href="#part-3"><b>만드는 장치</b><span>네 가지 장치와 제작 이미지</span></a></li><li><a href="#part-4"><b>시험과 시안</b><span>진행 상황과 도구</span></a></li><li><a href="#part-5"><b>팀 자료</b><span>할 일, 질문, 용어, 자료</span></a></li></ol></nav>
+<div class="part" id="part-1"><span>1 / 5</span><b>무엇인가</b><em>영상과 작품 소개</em></div>
 <section id="film" class="film"><div class="index">00　영상으로 보기</div><br><h2>3분 17초로 보는 나모아레</h2>
 <video src="video/namoare-project.mp4" poster="video/namoare-project.jpg" controls playsinline preload="metadata"></video>
 <div class="cap"><span>설명 영상 · 소리 있음 · 3D 그림과 가상 리허설 데이터로 만들었고, 소리 규칙 장면은 지금의 음향 시안이다.</span><a href="station.html">거점 시안 보기 ↗</a></div></section>
@@ -173,6 +188,7 @@ header{gap:12px}header nav{width:100%;justify-content:space-between;gap:8px;font
 <a class="photo" href="fan.html"><img src="images/fan-done.jpg" alt="손잡이가 달린 손선풍기의 3D 그림. 앞면에 둥근 구멍과 줄무늬 구멍이 있다"><span>관객이 드는 손선풍기. 둥근 구멍에서 바람이, 줄무늬 구멍에서 소리가 나온다. 3D 그림이며 아직 실물은 없다.</span></a></div>
 <dl class="facts"><div><dt>관객</dt><dd>한 회 9명<small>3명씩 3팀, 4분 간격 출발</small></dd></div><div><dt>시간</dt><dd>한 팀 11분<small>실내 10분, 나무 아래 1분</small></dd></div><div><dt>장소</dt><dd>남산캠퍼스 실내<small>D-Cave, 드라마센터, 심재순관 중에서 고른다</small></dd></div><div><dt>공개 목표</dt><dd>2027년 6월 초<small>시제품 1대의 부품을 주문했고 배송을 기다린다</small></dd></div></dl>
 </section>
+<div class="part" id="part-2"><span>2 / 5</span><b>관객이 겪는 것</b><em>걷는 길과 소리 규칙</em></div>
 <section id="walk"><div class="index">02　관객이 겪는 11분</div><br><h2>한 팀이 걷는 길</h2>
 <div class="scene map"><svg viewBox="0 0 1000 390" role="img" aria-label="건물 안에서 출발해 비콘 세 곳과 벽을 지나 문 밖의 나무까지 걷는 길. 번호는 아래 설명과 같다">
 <path d="M810 215V350H30V40H810V165" fill="none" stroke="#7d8b80" stroke-width="3"/><path d="M515 40V205" stroke="#7d8b80" stroke-width="12"/>
@@ -198,41 +214,15 @@ header{gap:12px}header nav{width:100%;justify-content:space-between;gap:8px;font
 <g id="tree" opacity="0" fill="#95b981"><circle cx="640" cy="92" r="52"/><circle cx="600" cy="116" r="34"/><circle cx="680" cy="122" r="30"/><path d="M633 138h14v118h-14z"/></g>
 <text id="gapword" x="450" y="262" fill="#bcc8bf" font-size="16" text-anchor="middle"></text></svg><dl><dt>들리는 소리</dt><dd id="hear"></dd><dt>함께 보는 화면</dt><dd id="see"></dd><dt>이유</dt><dd id="why"></dd></dl></div></div>
 <p class="note">사람이 가까우면 소리 <b>조각</b>이 빠지고, 비콘이 멀면 소리 <b>전체</b>가 빈다. 이 둘을 구분하는 것이 규칙의 핵심이다. 거리와 시간은 시작값이며 직접 들어보고 바꾼다.</p></section>
+<div class="part" id="part-3"><span>3 / 5</span><b>만드는 장치</b><em>네 가지 장치와 제작 이미지</em></div>
 <section id="how"><div class="index">04　만드는 것</div><br><h2>우리가 만드는 네 가지</h2>
 <ol class="flow"><li><h3>비콘</h3><p>벽이나 천장 근처에 두는 송신기. 1초에 열 번쯤 “나 여기 있어”라고 보낸다.</p><b>6개로 시작</b></li>
 <li><h3>손선풍기</h3><p>비콘의 신호가 얼마나 센지 재고, 스스로 소리와 바람을 바꾼다.</p><b>9대와 예비 2대</b></li>
 <li><h3>컴퓨터를 연결한 비콘</h3><p>가까이 온 손선풍기의 상태를 받아 그 자리의 영상, 모터, 조명을 움직인다. 팀에서는 <b class="in">거점</b>이라고 부른다.</p><b><a href="station.html">1곳부터 만들어 본다: 모아레 시안 ↗</a></b></li>
 <li><h3>함께 보는 화면</h3><p>아홉 명의 상태를 모아 보여준다. 끊긴 사람이 많을수록 흰 픽셀 틈이 늘어난다.</p><b>위치는 정하지 않았다</b></li></ol>
+<p class="makes">만드는 방법　<a class="under" href="fan.html">손선풍기 만들기 ↗</a><a class="under" href="wand.html">비콘 손잡이 조립 ↗</a><a class="under" href="buy.html">부품 구매표 ↗</a></p>
 <p class="note">손선풍기는 컴퓨터 없이도 혼자 작동한다. 컴퓨터로 상태를 보내는 기능은 아직 없어서, 영상 작업은 가상 데이터로 먼저 시작한다.</p></section>
-<section id="status"><div class="index">05　진행 상황</div><br><h2>부품을 주문했고<br>배송을 기다리는 중</h2>
-<ol class="order"><li class="here" aria-current="step"><b>부품 기다리기</b><span>시제품 1대분의 부품과 공구를 주문했다. 보드가 해외에서 와서 1월 중순 이후에 모두 도착할 것으로 본다.</span></li>
-<li><b>무선 시험</b><span>보드 3개로 거리, 방향, 벽에 따라 신호가 어떻게 변하는지 잰다.</span></li>
-<li><b>손선풍기 1대</b><span>빵판으로 만들어 소리와 바람을 확인하고, 11분 동안 들고 걸어 본다.</span></li>
-<li><b>장치 확정</b><span>괜찮으면 회로기판을 새로 그린다. 소리가 섞이거나 무거우면 헤드셋을 다시 검토한다.</span></li>
-<li><b>장소 답사</b><span>후보 공간에서 신호를 재고 장소, 비콘 위치, 컴퓨터를 둘 자리를 정한다.</span></li>
-<li><b>나머지 제작</b><span>손선풍기 11대와 컴퓨터를 연결한 비콘을 만든다.</span></li>
-<li><b>9명 리허설</b><span>실제 길을 걸으며 회차 시간과 정비 시간을 잰다.</span></li></ol>
-<div class="now"><div><h3>정했다</h3><ul><li>손선풍기를 들고 걷는다</li><li>신호가 기준보다 약하면 끊긴 것으로 연출한다</li><li>끊기면 1.5초 조용한 뒤 파도가 4초에 걸쳐 들어온다</li><li>일부 비콘에 컴퓨터를 연결해 비디오아트와 피지컬 컴퓨팅 작업을 둔다</li><li>시제품은 빵판, 전시용은 회로기판으로 만든다</li><li>한 회에 9명씩 받는다</li></ul></div>
-<div><h3>시험해야 안다</h3><ul><li>0.8 m와 2 m를 신호만으로 구분할 수 있는지</li><li>끊김 기준 -63 dBm이 현장에 맞는지</li><li><a href="silence.html">1.5초의 침묵이 고장처럼 느껴지지 않는지</a></li><li>세 사람의 소리가 섞여도 내 소리를 알아듣는지</li><li>팬 소음이 크지 않고 바람이 충분한지</li></ul></div>
-<div><h3>아직 정하지 않았다</h3><ul><li>D-Cave, 드라마센터, 심재순관 가운데 어디인지</li><li>컴퓨터를 연결할 비콘의 수, 위치, 작업 내용</li><li>함께 보는 화면을 어디에 둘지</li><li>전시용 손선풍기의 전원</li><li>비가 오거나 바람이 없는 날의 마지막 장면</li></ul></div></div></section>
-<section id="team"><div class="index">06　할 일</div><br><h2>역할별로 지금 할 일과<br>부품이 온 뒤에 할 일</h2>
-<div class="jobs"><div><h3>통신</h3><p>거리와 벽에 따라 신호가 어떻게 변하는지 알아낸다.</p><h4>지금</h4><ul><li><a href="field.html">비콘 배치와 측정</a>을 열어 화면을 익힌다.</li></ul><h4>부품이 오면</h4><ul><li>비콘 1대와 수신기 2대를 켠다.</li><li>0.5, 0.8, 1, 2, 3 m에서 정면과 뒤돌기를 30초씩 기록한다.</li></ul><a class="under" href="https://github.com/acornriver/Namoare/blob/main/media/Live.md">보드 연결 방법 ↗</a></div>
-<div><h3>화면과 디자인</h3><p>신호의 변화를 영상과 움직임으로 보여준다.</p><h4>지금</h4><ul><li><a href="live.html">9인 리허설</a>에서 다섯 상황을 듣고 본다.</li><li>TouchDesigner에서 가상 데이터를 받아 영상 하나를 만들어 본다.</li></ul><h4>부품이 오면</h4><ul><li>비콘을 컴퓨터에 연결하고, 상태를 보내는 기능이 생기면 실제 값으로 바꾼다.</li></ul><a class="under" href="https://github.com/acornriver/Namoare/blob/main/media/Live.md">TouchDesigner 연결 방법 ↗</a></div>
-<div><h3>3D와 기구</h3><p>부품이 들어갈 자리를 만들고 들기 편한지 확인한다.</p><h4>지금</h4><ul><li><a href="fan.html">손선풍기 만들기</a>에서 부품 위치와 조립 순서를 본다.</li></ul><h4>부품이 오면</h4><ul><li>버튼과 안테나의 크기를 잰다.</li><li>앞판만 먼저 뽑아 팬과 스피커를 끼워 본다.</li><li>맞으면 몸체를 뽑고 11분 동안 들어 본다.</li></ul><a class="under" href="fan.html">출력과 조립 순서 ↗</a></div></div></section>
-<section id="lab"><div class="index">07　도구</div><br><h2>무엇이 궁금한가요</h2>
-<div class="tools">
-<article><h3>9인 리허설</h3><p class="who">아홉 명이 걸으면 어떻게 될까</p><p>위에서 내려다보며 한 사람의 소리를 듣는다. 처음이라면 이것부터 연다.</p><details><summary>사용 순서</summary><ol><li>H12를 고르고 <b>소리 켜기</b>를 누른다.</li><li><b>팀 안 간격</b>을 3 m에서 0.5 m까지 줄인다.</li><li><b>수신 끊기</b>를 눌러 무음과 파도를 듣는다.</li></ol></details><a class="under" href="live.html">리허설 열기 ↗</a></article>
-<article><h3>실내 걷기</h3><p class="who">관객 눈에는 어떻게 보일까</p><p>후보 공간 세 곳을 관객의 눈높이로 걷는다.</p><details><summary>사용 순서</summary><ol><li>위에서 공간을 고른다.</li><li><b>자동 걷기</b>를 누르거나 1 m씩 움직인다.</li><li><b>차폐</b>와 <b>유리문</b>을 바꿔 비교한다.</li></ol></details><a class="under" href="indoor.html">실내 걷기 열기 ↗</a></article>
-<article><h3>손선풍기 만들기</h3><p class="who">어떤 부품을 어떻게 넣을까</p><p>부품, 배선, 조립을 그림으로 보고 예상 소리를 듣는다.</p><details><summary>사용 순서</summary><ol><li>예상 소리를 먼저 듣는다.</li><li>부품이 오면 빵판에서 배선하고 켠다.</li><li>케이스에 넣고 비콘 주위를 걷는다.</li></ol></details><a class="under" href="fan.html">만드는 방법 보기 ↗</a></article>
-<article><h3>부품 구매표</h3><p class="who">무엇을 얼마에 살까</p><p>시제품 1대에 필요한 부품과 공구. 받은 부품을 확인할 때도 쓴다.</p><details><summary>사용 순서</summary><ol><li><b>2단계까지</b>가 이번에 주문한 부품이다.</li><li>품목마다 준비 기간을 본다.</li><li>부품이 오면 이름과 수량을 맞춰 본다.</li></ol></details><a class="under" href="buy.html">구매표 열기 ↗</a></article>
-<article><h3>비콘 배치와 측정</h3><p class="who">비콘을 어디에 둘까</p><p>평면에 비콘을 놓아 보고, 보드를 USB로 연결해 실제 신호를 기록한다.</p><details><summary>사용 순서</summary><ol><li><b>배치 비교</b>에서 개수와 위치를 바꾼다.</li><li>현장에서는 <b>수신 측정</b>으로 바꾼다.</li><li>기록을 CSV로 저장한다.</li></ol></details><a class="under" href="field.html">배치도 열기 ↗</a></article>
-<article><h3>거점 시안 · 모아레</h3><p class="who">거점 화면은 어떻게 반응할까</p><p>가상 리허설 데이터로 움직이는 첫 거점 영상 예시. 영상 디자인은 정해지지 않았다. 신호 세기에 따라 세 사람의 무늬가 포개지고 어긋난다.</p><details><summary>사용 순서</summary><ol><li>설명 영상을 소리와 함께 본다.</li><li><b>직접 움직여 보기</b>에서 거점 자리와 팀 간격을 바꾼다.</li><li><b>수신 끊기</b>로 무늬가 통째로 사라지는지 본다.</li></ol></details><a class="under" href="station.html">거점 시안 보기 ↗</a></article>
-<article><h3>무음 길이 비교</h3><p class="who">끊긴 뒤 몇 초 조용해야 할까</p><p>무음 0.5, 1.5, 3초 샘플을 듣고 고장처럼 느껴지지 않는 길이를 고른다.</p><details><summary>사용 순서</summary><ol><li>작은 스피커로 세 샘플을 듣는다.</li><li><b>순서 섞어서 듣기</b>로 이름을 가리고 다시 듣는다.</li><li>고른 길이와 이유를 관찰 기록으로 남긴다.</li></ol></details><a class="under" href="silence.html">비교 청취 열기 ↗</a></article>
-</div><p class="note">화면 속 신호 세기와 도면은 모두 가정이다. 실제 공간에서 잰 값이 아니다.</p></section>
-<section id="faq"><div class="index">08　자주 나온 질문</div><br><h2>팀에서 나온 질문</h2><div class="faq"><details><summary>지금 실제로 작동하나?</summary><p>아직 아니다. 손선풍기 프로그램과 3D 출력 파일은 만들었지만 컴퓨터에서만 검사했다. 부품이 와야 실제로 켜 볼 수 있다.</p></details><details><summary>왜 헤드셋이 아니라 손선풍기인가?</summary><p>바람이 이 작품의 중심 감각이고, 비용도 덜 든다. 11대 기준 약 155만 원으로 헤드셋의 218만 원보다 적다. 대신 옆 사람의 소리가 함께 들린다. 시제품으로 들어 보고 문제가 크면 헤드셋을 다시 검토한다.</p></details><details><summary>일행이 몇 걸음 떨어졌는지도 아나?</summary><p>정확히는 모른다. 멀다, 가까워진다, 아주 가깝다의 세 단계만 노린다. 몸이 신호를 가리면 옆에 있어도 멀게 나올 수 있다. 시험해 보고 구분이 안 되면 두 단계로 줄인다.</p></details><details><summary>비콘끼리도 연결되나?</summary><p>연결하지 않는다. 비콘은 각자 신호를 보내기만 하고 대장 역할도 없다. 컴퓨터끼리 값을 주고받아야 하면 유선으로 연결한다.</p></details><details><summary>컴퓨터가 꺼지면 작품도 멈추나?</summary><p>손선풍기는 혼자 작동하므로 계속 소리가 난다. 다만 그 컴퓨터에서 전기를 받는 비콘은 함께 꺼진다. 그래서 전시 때는 절전 기능을 꺼 둔다.</p></details><details><summary>전기는 어디서 받나?</summary><p>시제품은 보조배터리를 케이블로 연결한다. 전시용에는 충전식 전지를 넣는 방법도 검토하고 있으며 아직 정하지 않았다.</p></details></div></section>
-<section id="words"><div class="index">09　용어</div><br><h2>회의에서 자주 나오는 말</h2>
-<dl class="words"><div><dt>비콘</dt><dd>자기 번호를 계속 보내는 작은 송신기.</dd></div><div><dt>거점</dt><dd>컴퓨터를 연결한 비콘. 지나가는 관객에게 영상이나 물체가 반응한다.</dd></div><div><dt>빵판과 회로기판</dt><dd>빵판은 납땜 없이 부품을 꽂아 시험하는 판. 회로기판(PCB)은 시험이 끝난 뒤 부품을 고정하는 판.</dd></div><div><dt>수신 세기 (RSSI)</dt><dd>신호가 얼마나 세게 들어오는지 나타내는 값. 거리와 정확히 비례하지 않는다.</dd></div><div><dt>dBm</dt><dd>수신 세기의 단위. 0에 가까울수록 세다. -60은 -70보다 강하다.</dd></div><div><dt>끊김 기준</dt><dd>이 값보다 약하면 끊긴 것으로 치는 선. 지금은 -63 dBm.</dd></div><div><dt>겹침</dt><dd>일행이 0.8~2 m로 다가와 잎과 파도가 섞이는 상태.</dd></div><div><dt>조각 누락</dt><dd>0.8 m보다 가까울 때 소리가 0.1~0.3초씩 빠지는 상태.</dd></div><div><dt>차폐</dt><dd>벽이나 몸이 신호를 가리는 것.</dd></div><div><dt>OSC</dt><dd>리허설 화면의 값을 TouchDesigner로 보내는 방식.</dd></div></dl></section>
-<section id="archive"><div class="index">10　제작 이미지</div><br><h2>손선풍기와 공간</h2><p>모두 3D 그림이다. 누르면 크게 볼 수 있다.</p>
+<section id="archive"><div class="index">05　제작 이미지</div><br><h2>손선풍기와 공간</h2><p>모두 3D 그림이다. 누르면 크게 볼 수 있다.</p>
 <div class="gallery"><figure><button><img loading="lazy" src="images/fan.jpg" alt="작동 손선풍기">작동 손선풍기 ＋</button></figure>
 <figure><button><img loading="lazy" src="images/fan-in.jpg" alt="손선풍기 내부">손선풍기 내부 ＋</button></figure>
 <figure><button><img loading="lazy" src="images/Indoor.jpg" alt="실내 후보 세 곳">실내 후보 세 곳 ＋</button></figure>
@@ -250,10 +240,51 @@ header{gap:12px}header nav{width:100%;justify-content:space-between;gap:8px;font
 <figure><button><img loading="lazy" src="images/board.jpg" alt="PCB 배치">PCB 0.3 배치 ＋</button></figure>
 <figure><button><img loading="lazy" src="images/view.jpg" alt="기판 렌더">PCB 0.3 렌더 ＋</button></figure>
 <figure><button><img loading="lazy" src="images/pcb04.jpg" alt="PCB 0.4 · 모듈 장착안">PCB 0.4 · 모듈 장착안 ＋</button></figure></div></details></section>
+<div class="part" id="part-4"><span>4 / 5</span><b>시험과 시안</b><em>진행 상황과 도구</em></div>
+<section id="status"><div class="index">06　진행 상황</div><br><h2>부품을 주문했고<br>배송을 기다리는 중</h2>
+<ol class="order"><li class="here" aria-current="step"><b>부품 기다리기</b><span>시제품 1대분의 부품과 공구를 주문했다. 보드가 해외에서 와서 1월 중순 이후에 모두 도착할 것으로 본다.</span></li>
+<li><b>무선 시험</b><span>보드 3개로 거리, 방향, 벽에 따라 신호가 어떻게 변하는지 잰다.</span></li>
+<li><b>손선풍기 1대</b><span>빵판으로 만들어 소리와 바람을 확인하고, 11분 동안 들고 걸어 본다.</span></li>
+<li><b>장치 확정</b><span>괜찮으면 회로기판을 새로 그린다. 소리가 섞이거나 무거우면 헤드셋을 다시 검토한다.</span></li>
+<li><b>장소 답사</b><span>후보 공간에서 신호를 재고 장소, 비콘 위치, 컴퓨터를 둘 자리를 정한다.</span></li>
+<li><b>나머지 제작</b><span>손선풍기 11대와 컴퓨터를 연결한 비콘을 만든다.</span></li>
+<li><b>9명 리허설</b><span>실제 길을 걸으며 회차 시간과 정비 시간을 잰다.</span></li></ol>
+<div class="now"><div><h3>정했다</h3><ul><li>손선풍기를 들고 걷는다</li><li>신호가 기준보다 약하면 끊긴 것으로 연출한다</li><li>끊기면 1.5초 조용한 뒤 파도가 4초에 걸쳐 들어온다</li><li>일부 비콘에 컴퓨터를 연결해 비디오아트와 피지컬 컴퓨팅 작업을 둔다</li><li>시제품은 빵판, 전시용은 회로기판으로 만든다</li><li>한 회에 9명씩 받는다</li></ul></div>
+<div><h3>시험해야 안다</h3><ul><li>0.8 m와 2 m를 신호만으로 구분할 수 있는지</li><li>끊김 기준 -63 dBm이 현장에 맞는지</li><li><a href="silence.html">1.5초의 침묵이 고장처럼 느껴지지 않는지</a></li><li>세 사람의 소리가 섞여도 내 소리를 알아듣는지</li><li>팬 소음이 크지 않고 바람이 충분한지</li></ul></div>
+<div><h3>아직 정하지 않았다</h3><ul><li>D-Cave, 드라마센터, 심재순관 가운데 어디인지</li><li>컴퓨터를 연결할 비콘의 수, 위치, 작업 내용</li><li>함께 보는 화면을 어디에 둘지</li><li>전시용 손선풍기의 전원</li><li>비가 오거나 바람이 없는 날의 마지막 장면</li></ul></div></div></section>
+<section id="lab"><div class="index">07　도구</div><br><h2>무엇이 궁금한가요</h2>
+<p class="sub">처음이라면 <a class="under" href="live.html">9인 리허설</a>부터 연다.</p>
+<div class="tools">
+<p class="group"><b>거점 시안</b>컴퓨터를 연결한 비콘에서 무엇이 반응할지 고르는 예시. 회의에서 셋을 나란히 놓고 고른다.</p>
+<article><h3>거점 시안 · 모아레</h3><p class="who">거점 화면은 어떻게 반응할까</p><p>가상 리허설 데이터로 움직이는 첫 거점 영상 예시. 영상 디자인은 정해지지 않았다. 신호 세기에 따라 세 사람의 무늬가 포개지고 어긋난다.</p><details><summary>사용 순서</summary><ol><li>설명 영상을 소리와 함께 본다.</li><li><b>직접 움직여 보기</b>에서 거점 자리와 팀 간격을 바꾼다.</li><li><b>수신 끊기</b>로 무늬가 통째로 사라지는지 본다.</li></ol></details><a class="under" href="station.html">거점 시안 보기 ↗</a></article>
+<!--station-02--><article class="soon"><h3>거점 시안 · 픽셀 잎</h3><p class="who">잎 사이 빛이 픽셀로 부서진다면</p><p>잎 사이로 드는 빛이 신호에 따라 픽셀로 부서지는 영상 시안.</p><span class="under">준비 중</span></article>
+<!--station-03--><article class="soon"><h3>거점 시안 · 모터 잎</h3><p class="who">진짜 잎이 움직인다면</p><p>모터가 잎을 부딪치게 하는 장치를 화면으로 미리 본다.</p><span class="under">준비 중</span></article>
+<p class="group"><b>상호작용 실험</b>손선풍기끼리 만났을 때 생기는 일을 시험한다.</p>
+<!--huddle--><article class="soon"><h3>세 대를 맞댔을 때</h3><p class="who">셋이 손선풍기를 모으면</p><p>세 사람이 손선풍기를 맞댈 때 일어나는 이벤트 실험.</p><span class="under">준비 중</span></article>
+<p class="group"><b>걸어 보기</b>관객이 걷는 상황을 화면 속에서 먼저 겪어 본다.</p>
+<article><h3>9인 리허설</h3><p class="who">아홉 명이 걸으면 어떻게 될까</p><p>위에서 내려다보며 한 사람의 소리를 듣는다. 처음이라면 이것부터 연다.</p><details><summary>사용 순서</summary><ol><li>H12를 고르고 <b>소리 켜기</b>를 누른다.</li><li><b>팀 안 간격</b>을 3 m에서 0.5 m까지 줄인다.</li><li><b>수신 끊기</b>를 눌러 무음과 파도를 듣는다.</li></ol></details><a class="under" href="live.html">리허설 열기 ↗</a></article>
+<article><h3>실내 걷기</h3><p class="who">관객 눈에는 어떻게 보일까</p><p>후보 공간 세 곳을 관객의 눈높이로 걷는다.</p><details><summary>사용 순서</summary><ol><li>위에서 공간을 고른다.</li><li><b>자동 걷기</b>를 누르거나 1 m씩 움직인다.</li><li><b>차폐</b>와 <b>유리문</b>을 바꿔 비교한다.</li></ol></details><a class="under" href="indoor.html">실내 걷기 열기 ↗</a></article>
+<article><h3>비콘 배치와 측정</h3><p class="who">비콘을 어디에 둘까</p><p>평면에 비콘을 놓아 보고, 보드를 USB로 연결해 실제 신호를 기록한다.</p><details><summary>사용 순서</summary><ol><li><b>배치 비교</b>에서 개수와 위치를 바꾼다.</li><li>현장에서는 <b>수신 측정</b>으로 바꾼다.</li><li>기록을 CSV로 저장한다.</li></ol></details><a class="under" href="field.html">배치도 열기 ↗</a></article>
+<p class="group"><b>소리 시험</b>정한 값이 실제로 괜찮게 들리는지 확인한다.</p>
+<article><h3>무음 길이 비교</h3><p class="who">끊긴 뒤 몇 초 조용해야 할까</p><p>무음 0.5, 1.5, 3초 샘플을 듣고 고장처럼 느껴지지 않는 길이를 고른다.</p><details><summary>사용 순서</summary><ol><li>작은 스피커로 세 샘플을 듣는다.</li><li><b>순서 섞어서 듣기</b>로 이름을 가리고 다시 듣는다.</li><li>고른 길이와 이유를 관찰 기록으로 남긴다.</li></ol></details><a class="under" href="silence.html">비교 청취 열기 ↗</a></article>
+<p class="group"><b>만들기</b>부품이 오면 이 순서대로 만든다.</p>
+<article><h3>손선풍기 만들기</h3><p class="who">어떤 부품을 어떻게 넣을까</p><p>부품, 배선, 조립을 그림으로 보고 예상 소리를 듣는다.</p><details><summary>사용 순서</summary><ol><li>예상 소리를 먼저 듣는다.</li><li>부품이 오면 빵판에서 배선하고 켠다.</li><li>케이스에 넣고 비콘 주위를 걷는다.</li></ol></details><a class="under" href="fan.html">만드는 방법 보기 ↗</a></article>
+<article><h3>비콘 손잡이 조립</h3><p class="who">비콘은 어떻게 만들까</p><p>소리와 팬이 없는 작은 손잡이. 비콘으로 쓰고, 신호 세기만 잴 때도 쓴다.</p><details><summary>사용 순서</summary><ol><li>필요한 부품을 확인한다.</li><li>보드에 펌웨어를 올려 둔다.</li><li>그림을 보며 차례로 조립한다.</li></ol></details><a class="under" href="wand.html">조립 방법 보기 ↗</a></article>
+<article><h3>부품 구매표</h3><p class="who">무엇을 얼마에 살까</p><p>시제품 1대에 필요한 부품과 공구. 받은 부품을 확인할 때도 쓴다.</p><details><summary>사용 순서</summary><ol><li><b>2단계까지</b>가 이번에 주문한 부품이다.</li><li>품목마다 준비 기간을 본다.</li><li>부품이 오면 이름과 수량을 맞춰 본다.</li></ol></details><a class="under" href="buy.html">구매표 열기 ↗</a></article>
+</div><p class="note">화면 속 신호 세기와 도면은 모두 가정이다. 실제 공간에서 잰 값이 아니다.</p></section>
+<div class="part" id="part-5"><span>5 / 5</span><b>팀 자료</b><em>할 일, 질문, 용어, 자료</em></div>
+<section id="team"><div class="index">08　할 일</div><br><h2>역할별로 지금 할 일과<br>부품이 온 뒤에 할 일</h2>
+<div class="jobs"><div><h3>통신</h3><p>거리와 벽에 따라 신호가 어떻게 변하는지 알아낸다.</p><h4>지금</h4><ul><li><a href="field.html">비콘 배치와 측정</a>을 열어 화면을 익힌다.</li></ul><h4>부품이 오면</h4><ul><li>비콘 1대와 수신기 2대를 켠다.</li><li>0.5, 0.8, 1, 2, 3 m에서 정면과 뒤돌기를 30초씩 기록한다.</li></ul><a class="under" href="https://github.com/acornriver/Namoare/blob/main/media/Live.md">보드 연결 방법 ↗</a></div>
+<div><h3>화면과 디자인</h3><p>신호의 변화를 영상과 움직임으로 보여준다.</p><h4>지금</h4><ul><li><a href="live.html">9인 리허설</a>에서 다섯 상황을 듣고 본다.</li><li>TouchDesigner에서 가상 데이터를 받아 영상 하나를 만들어 본다.</li></ul><h4>부품이 오면</h4><ul><li>비콘을 컴퓨터에 연결하고, 상태를 보내는 기능이 생기면 실제 값으로 바꾼다.</li></ul><a class="under" href="https://github.com/acornriver/Namoare/blob/main/media/Live.md">TouchDesigner 연결 방법 ↗</a></div>
+<div><h3>3D와 기구</h3><p>부품이 들어갈 자리를 만들고 들기 편한지 확인한다.</p><h4>지금</h4><ul><li><a href="fan.html">손선풍기 만들기</a>에서 부품 위치와 조립 순서를 본다.</li></ul><h4>부품이 오면</h4><ul><li>버튼과 안테나의 크기를 잰다.</li><li>앞판만 먼저 뽑아 팬과 스피커를 끼워 본다.</li><li>맞으면 몸체를 뽑고 11분 동안 들어 본다.</li></ul><a class="under" href="fan.html">출력과 조립 순서 ↗</a></div></div></section>
+<section id="faq"><div class="index">09　자주 나온 질문</div><br><h2>팀에서 나온 질문</h2><div class="faq"><details><summary>지금 실제로 작동하나?</summary><p>아직 아니다. 손선풍기 프로그램과 3D 출력 파일은 만들었지만 컴퓨터에서만 검사했다. 부품이 와야 실제로 켜 볼 수 있다.</p></details><details><summary>왜 헤드셋이 아니라 손선풍기인가?</summary><p>바람이 이 작품의 중심 감각이고, 비용도 덜 든다. 11대 기준 약 155만 원으로 헤드셋의 218만 원보다 적다. 대신 옆 사람의 소리가 함께 들린다. 시제품으로 들어 보고 문제가 크면 헤드셋을 다시 검토한다.</p></details><details><summary>일행이 몇 걸음 떨어졌는지도 아나?</summary><p>정확히는 모른다. 멀다, 가까워진다, 아주 가깝다의 세 단계만 노린다. 몸이 신호를 가리면 옆에 있어도 멀게 나올 수 있다. 시험해 보고 구분이 안 되면 두 단계로 줄인다.</p></details><details><summary>비콘끼리도 연결되나?</summary><p>연결하지 않는다. 비콘은 각자 신호를 보내기만 하고 대장 역할도 없다. 컴퓨터끼리 값을 주고받아야 하면 유선으로 연결한다.</p></details><details><summary>컴퓨터가 꺼지면 작품도 멈추나?</summary><p>손선풍기는 혼자 작동하므로 계속 소리가 난다. 다만 그 컴퓨터에서 전기를 받는 비콘은 함께 꺼진다. 그래서 전시 때는 절전 기능을 꺼 둔다.</p></details><details><summary>전기는 어디서 받나?</summary><p>시제품은 보조배터리를 케이블로 연결한다. 전시용에는 충전식 전지를 넣는 방법도 검토하고 있으며 아직 정하지 않았다.</p></details></div></section>
+<section id="words"><div class="index">10　용어</div><br><h2>회의에서 자주 나오는 말</h2>
+<dl class="words"><div><dt>비콘</dt><dd>자기 번호를 계속 보내는 작은 송신기.</dd></div><div><dt>거점</dt><dd>컴퓨터를 연결한 비콘. 지나가는 관객에게 영상이나 물체가 반응한다.</dd></div><div><dt>빵판과 회로기판</dt><dd>빵판은 납땜 없이 부품을 꽂아 시험하는 판. 회로기판(PCB)은 시험이 끝난 뒤 부품을 고정하는 판.</dd></div><div><dt>수신 세기 (RSSI)</dt><dd>신호가 얼마나 세게 들어오는지 나타내는 값. 거리와 정확히 비례하지 않는다.</dd></div><div><dt>dBm</dt><dd>수신 세기의 단위. 0에 가까울수록 세다. -60은 -70보다 강하다.</dd></div><div><dt>끊김 기준</dt><dd>이 값보다 약하면 끊긴 것으로 치는 선. 지금은 -63 dBm.</dd></div><div><dt>겹침</dt><dd>일행이 0.8~2 m로 다가와 잎과 파도가 섞이는 상태.</dd></div><div><dt>조각 누락</dt><dd>0.8 m보다 가까울 때 소리가 0.1~0.3초씩 빠지는 상태.</dd></div><div><dt>차폐</dt><dd>벽이나 몸이 신호를 가리는 것.</dd></div><div><dt>OSC</dt><dd>리허설 화면의 값을 TouchDesigner로 보내는 방식.</dd></div></dl></section>
 <section id="join" class="split"><div class="index">11　의견과 자료</div><div><h2>써보고 느낀 점 남기기</h2>
 <p>어느 장면에서 잎 소리가 바다처럼 들렸는지, 혹은 들리지 않았는지 기록해 주세요. 실험 조건과 함께 GitHub에 남겨 주시면 다음 리허설에 참고하겠습니다.</p>
 <div class="extra"><a class="under" href="https://github.com/acornriver/Namoare/issues/new">관찰 기록 남기기 ↗</a><a class="under" href="https://github.com/acornriver/Namoare/blob/main/CONTRIBUTING.md">팀 기여 방법 ↗</a><a class="under" href="https://github.com/acornriver/Namoare">소스 코드 ↗</a></div>
-<details><summary style="margin-top:24px;cursor:pointer">제작 자료</summary><div class="extra"><a class="under" href="https://github.com/acornriver/Namoare/blob/main/docs/planning/기획-결정.md">기획 결정 기록</a><a class="under" href="https://github.com/acornriver/Namoare/blob/main/hardware/rev04/TEST.md">PCB 0.4 설명</a><a class="under" href="https://github.com/acornriver/Namoare/blob/main/hardware/rev04/sheet.pdf">PCB 0.4 회로도</a><a class="under" href="https://github.com/acornriver/Namoare/blob/main/hardware/generated/sheet.pdf">PCB 0.3 회로도</a><a class="under" href="teams.html">예전 3팀 시뮬레이션</a></div></details></div></section>
+<details><summary style="margin-top:24px;cursor:pointer">제작 자료</summary><div class="extra"><a class="under" href="https://github.com/acornriver/Namoare/blob/main/docs/planning/기획-결정.md">기획 결정 기록</a><a class="under" href="https://github.com/acornriver/Namoare/blob/main/hardware/rev04/TEST.md">PCB 0.4 설명</a><a class="under" href="https://github.com/acornriver/Namoare/blob/main/hardware/rev04/sheet.pdf">PCB 0.4 회로도</a><a class="under" href="https://github.com/acornriver/Namoare/blob/main/hardware/generated/sheet.pdf">PCB 0.3 회로도</a></div></details>
+<details><summary style="margin-top:14px;cursor:pointer">보관</summary><p class="sub">지금 계획과 다를 수 있는 예전 페이지. 지우지 않고 남겨 둔다.</p><div class="extra"><a class="under" href="teams.html">예전 3팀 시뮬레이션</a></div></details></div></section>
 <footer><span>NAMOARE　 /　 2026 — 2027</span><a href="https://www.openstreetmap.org/copyright">배치도 참고 © OpenStreetMap contributors · ODbL</a><a href="#">맨 위로 ↑</a></footer></main>
 <dialog><img alt=""><nav><button id="prev">← 이전</button><span></span><button id="next">다음 →</button><button id="dismiss">닫기 ×</button></nav></dialog>
 <script>
