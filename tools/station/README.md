@@ -76,3 +76,26 @@ D-Cave 가상 배치, 6번 비콘 중 4번(15, 5 m) 자리에 거점을 둔 경�
 홈의 "영상으로 보기"에 넣은 3분 17초 영상이다. `project_video.py`가 화면을 그리고(잎 사이 빛, hardware/fan STL을 직접 그린 3D 손선풍기, 실내 모형 3D, 비콘과 손선풍기 상호작용, 11분 동선 평면도, 거점 시안, 진행 단계), 글자는 ASS 자막으로 얹고, 음악은 새로 합성한다. 소리 규칙 장면에는 `tools/silence`의 잎 → 무음 1.5초 → 파도 음향 시안을 그대로 쓴다.
 
 `python3 project_video.py <저장소> <out/moire.mp4> <잎-무음-파도 wav> <출력 폴더> <walk.json>` 뒤 ffmpeg로 `project.ass`와 `project-music.wav`를 합친다. `walk.json`은 sim.js로 뽑은 A팀 동선이다.
+
+## 거점 시안 02 · 잎 사이의 빛, 03 · 부딪히는 잎 (2026-12-31)
+
+나머지 두 후보도 같은 가상 리허설, 같은 구간으로 만들었다. 사이트 페이지는 `docs/station-pixel.html`, `docs/station-motor.html`, 셋을 나란히 보는 `docs/stations.html`. 직접 움직이는 페이지는 `docs/station/pixel.html`, `docs/station/motor.html`.
+
+| 파일 | 내용 |
+|---|---|
+| `../../docs/station/pixel.js` | 픽셀 잎을 그리는 코드. 잎은 코드로 그린 세 겹이다. 규칙은 파일 맨 위 |
+| `../../docs/station/motor.js` | 서보 6개 장치의 동작 규칙과 3D 그림(소프트웨어 래스터, 그림자 포함). 규칙은 파일 맨 위 |
+| `render-candidate.cjs` | 영상 굽기. `node render-candidate.cjs pixel plain`, `... pixel explain`, `motor`도 같다. `--still 150,205`로 장면 몇 장만 PNG로 |
+| `captions.cjs` | 설명 영상 자막 |
+| `motor_audio.py` | 모터 설명 영상 소리. `music.py` 음악에 부딪힌 순간마다 합성 종이 소리를 얹는다 (실제 소리 아님) |
+| `check-candidate.cjs` | 상태 규칙 검사와 두 페이지를 가짜 화면에서 20프레임 돌리는 검사. `node check-candidate.cjs` |
+
+설명 영상 합치기: `python3 music.py out/pixel-explain-timeline.json out/pixel-explain-music.wav` (모터는 `python3 motor_audio.py out/motor-explain-timeline.json out/motor-explain-music.wav`) 뒤
+`ffmpeg -i out/<look>-explain-video.mp4 -i out/<look>-explain-music.wav -vf "ass=out/<look>-explain.ass" -c:v libx264 -crf 21 -c:a aac -b:a 192k -shortest out/station-<look>-explain.mp4`. 자막은 Pretendard가 설치되어 있어야 한다.
+
+알게 된 것:
+
+- 픽셀: 끊김 뒤 번지는 틈은 빈칸만으로는 잎 그늘의 검은 픽셀에 묻혀 안 보였다. 틈의 바깥 끝을 물마루처럼 밝게 해서 고리가 보이게 했다.
+- 모터: 리허설에서 함께 걷는 팀은 대부분 겹침(water 0.67)이라, 겹침을 파도처럼 다루면 장치가 거의 치지 않았다. 파도 동작은 water 0.9 이상(끊김 뒤)만 쓴다.
+- 모터: 모아레의 신호 세기 기준(-46~-66 dBm)을 그대로 쓰면 흔한 -60 dBm대에서 두 박자가 늘 어긋나 거의 빗나갔다. -56~-72 dBm으로 낮췄다.
+- 모터 3D는 브라우저에서 CPU로 그려 느리다. 직접 움직여 보기 페이지는 640×360이 기본이다. 영상은 2배로 그려 줄였다.

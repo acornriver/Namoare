@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAMOARE · 거점 시안 · 모터 잎</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0a0a0a;color:#f2f0e8;font:13px/1.55 Pretendard,system-ui,"Malgun Gothic",sans-serif}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+canvas{width:100%;height:100%;object-fit:contain;display:block}
+aside{position:fixed;top:12px;right:12px;width:330px;max-height:calc(100% - 24px);overflow:auto;background:#141413ee;border:1px solid #2a2a28;border-radius:14px;padding:14px}
+aside.hide{display:none}
+h1{font-weight:600;font-size:16px;margin:0 0 4px}h1 a{color:inherit;text-decoration:none;font-weight:400;font-size:13px;color:#8a8a86;float:right}h2{font-size:12px;margin:14px 0 6px;color:#f2f0e8}
+small,p{color:#8a8a86;font-size:12px;margin:4px 0}
+label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
+select,button{cursor:pointer;background:#1d1d1b;color:inherit;border:1px solid #3a3a37;border-radius:8px;font:inherit;padding:5px 9px}
+button:hover,button.on{background:#f2f0e8;color:#0a0a0a}
+input[type=range]{flex:1;accent-color:#f2f0e8}
+output{color:#f2f0e8;font-family:monospace;min-width:48px;text-align:right}
+pre{font:11px/1.45 monospace;background:#0a0a0a;border-radius:8px;padding:8px;margin:0;white-space:pre-wrap;color:#d8d6cf;min-height:40px}
+table{width:100%;border-collapse:collapse;font:11px monospace}td,th{padding:2px 3px;text-align:right}th{color:#8a8a86;font-weight:400}td:first-child,th:first-child{text-align:left}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+#tip{position:fixed;left:12px;bottom:10px;color:#5c5c58;font-size:11px}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="view"></canvas></div>
+<aside id="panel">
+ <h1>NAMOARE · 거점 시안 <a href="../station-motor.html">설명 ↗</a></h1>
+ <small>작은 서보 6개가 2개씩 짝을 지어 끝에 단 잎 모양 종이를 부딪치는 장치의 3D 시뮬레이션. 실제 거점에는 화면이 없고 장치만 있다. 리허설의 가상 관객 9명이 걷고, 거점 보드가 받는 값(S 줄)만으로 서보가 움직인다.</small>
+ <h2>가상 리허설</h2>
+ <label>공간 <select id="room"><option value="0">D-Cave</option><option value="1">드라마센터</option><option value="2">심재순관</option></select></label>
+ <label>거점 자리 <select id="station"></select></label>
+ <label>시각 <input id="time" type="range" min="0" max="1140" step="1"><output id="clock"></output></label>
+ <div class="row"><button id="play" class="on">정지</button><select id="speed"><option value="1">1배속</option><option value="5">5배속</option><option value="20">20배속</option></select><button id="jump">A팀 접근으로</button></div>
+ <label>팀 안 간격 <input id="spread" type="range" min="0.4" max="3" step="0.05" value="1.1"><output id="spreadv"></output></label>
+ <div class="row"><select id="who"></select><button id="cut">수신 끊기</button></div>
+ <small>끊기는 그 관객의 기기가 비콘을 못 받은 상황이다. 1.5초 무음 뒤 파도. 시간은 실제 시간으로 흐른다.</small>
+ <h2>거점이 보는 세 사람</h2>
+ <small>세 짝은 받침 왼쪽, 가운데, 오른쪽이다. 각도는 두 서보의 지금 각도(도). 끊긴 사람의 짝은 그 자리에서 멈춘다.</small>
+ <table id="slots"></table>
+ <h2>거점 보드가 넘긴 줄 (10 Hz)</h2>
+ <pre id="lines"></pre>
+ <h2>화면</h2>
+ <label>해상도 <select id="res"><option value="360" selected>640 × 360</option><option value="540">960 × 540</option><option value="720">1280 × 720</option><option value="1080">1920 × 1080</option></select></label>
+ <div class="row"><button id="full">전체 화면</button><button id="usb">USB 거점 보드</button></div>
+ <small id="usbstate">USB 거점 보드는 Chrome·Edge의 Web Serial로 S 줄을 받는다. 거점 펌웨어가 아직 없어 시험하지 않았다.</small>
+ <h2>부딪히는 소리</h2>
+ <div class="row"><button id="snd">합성 소리 켜기</button><output id="hits">0회</output></div>
+ <small>실제 종이 소리가 아니라 부딪힌 순간을 알려 주는 합성음이다. 실제 소리가 잎 소리를 덮는지는 장치를 만들어 들어 봐야 한다.</small>
+ <p id="fps"></p>
+</aside>
+<div id="tip">H: 패널 숨기기 · F: 전체 화면</div>
+<script src="sim.js"></script>
+<script src="station.js"></script>
+<script src="motor.js"></script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),sim=NamoareSim,St=NamoareStation
+const view=$('view'),ctx=view.getContext('2d')
+let W=1280,H=720,img=ctx.createImageData(W,H)
+let m=NamoareMotor.create()
+let t=140,playing=true,speed=1,stationIdx=3,usb=null,usbLines=new Map(),lastFeed=0,lastLines=[]
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')
+function resize(){W=Math.round(+$('res').value*16/9);H=+$('res').value;view.width=W;view.height=H;img=ctx.createImageData(W,H)}
+function stations(){$('station').innerHTML=sim.bs.slice(0,sim.cfg.n).map((b,i)=>`<option value="${i}">비콘 ${i+1} (${b[0]}, ${b[1]} m)</option>`).join('');$('station').value=stationIdx}
+function setRoom(k){sim.layout(k);sim.reset();stations();$('cut').classList.remove('on');$('cut').textContent='수신 끊기'}
+$('who').innerHTML=Array.from({length:9},(_,i)=>`<option value="${i}">H${11+i} (${'ABC'[Math.floor(i/3)]}팀)</option>`).join('')
+$('room').onchange=e=>setRoom(+e.target.value)
+$('station').onchange=e=>{stationIdx=+e.target.value;m=NamoareMotor.create()}
+$('time').oninput=e=>{t=+e.target.value;sim.reset()}
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'정지':'재생';$('play').classList.toggle('on',playing)}
+$('speed').onchange=e=>speed=+e.target.value
+$('jump').onclick=()=>{setRoom(+$('room').value);t=140;m=NamoareMotor.create()}
+$('spread').oninput=e=>{sim.spread=+e.target.value;$('spreadv').textContent=(+e.target.value).toFixed(2)+' m'}
+$('who').onchange=()=>{const on=sim.cuts.has(+$('who').value);$('cut').classList.toggle('on',on);$('cut').textContent=on?'연결 복구':'수신 끊기'}
+$('cut').onclick=()=>{const i=+$('who').value;sim.cuts.has(i)?sim.cuts.delete(i):sim.cuts.add(i);$('who').onchange()}
+$('res').onchange=resize
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen()
+document.onkeydown=e=>{if(e.key==='h'||e.key==='H')$('panel').classList.toggle('hide');if(e.key==='f'||e.key==='F')$('full').onclick()}
+$('usb').onclick=async()=>{
+ if(!('serial' in navigator)){$('usbstate').textContent='이 브라우저는 Web Serial이 없어. Chrome이나 Edge로 열어 줘.';return}
+ try{
+  const port=await navigator.serial.requestPort();await port.open({baudRate:115200})
+  usb={port};$('usb').classList.add('on');$('usbstate').textContent='USB 수신 중 · 첫 S 줄 전에는 화면이 기본 상태로 돌아가'
+  const reader=port.readable.pipeThrough(new TextDecoderStream()).getReader();let rest=''
+  for(;;){const {value,done}=await reader.read();if(done)break;rest+=value;const parts=rest.split(/\r?\n/);rest=parts.pop()
+   for(const s of parts){const r=St.parse(s);if(r)usbLines.set(r.id,{r,line:s.trim(),at:performance.now()})}}
+ }catch(err){usb=null;$('usb').classList.remove('on');$('usbstate').textContent='USB 연결 실패: '+err.message}
+}
+function slotsTable(){
+ $('slots').innerHTML='<tr><th>자리</th><th>관객</th><th>상태</th><th>거점 dBm</th><th>비콘 dBm</th><th>어긋남</th><th>각도</th></tr>'+m.info().map(s=>`<tr><td>${s.slot+1}</td><td>${s.id?'H'+s.id:'-'}</td><td>${s.state}</td><td>${s.here??'-'}</td><td>${s.rssi??'-'}</td><td>${Math.round(100*s.split)}%</td><td>${s.angle.join('/')}</td></tr>`).join('')
+}
+let prev=performance.now(),acc=0,frames=0,cost=0
+function tick(now){
+ const dt=Math.min(.1,(now-prev)/1000);prev=now
+ if(playing&&!usb){t+=dt*speed;const end=660+2*sim.gap;if(t>end){t=0;sim.reset()}}
+ const sec=now/1000
+ if(now-lastFeed>=100){
+  lastFeed=now
+  if(usb){
+   for(const [id,x] of usbLines)if(now-x.at>900)usbLines.delete(id)
+   lastLines=[...usbLines.values()].map(x=>x.line);m.feed([...usbLines.values()].map(x=>x.r),sec)
+  }else{
+   const rows=sim.simulate(t,now)
+   lastLines=St.lines(sim,rows,stationIdx);m.feed(lastLines.map(St.parse),sec)
+  }
+  $('lines').textContent=lastLines.join('\n')||'(받은 기기 없음 · 기본 상태)'
+  $('time').value=t;$('clock').textContent=mmss(t);slotsTable()
+ }
+ m.step(dt,sec)
+ const a=performance.now();m.draw(img.data,W,H,sec);ctx.putImageData(img,0,0);cost+=performance.now()-a
+ if(++frames===30){$('fps').textContent='그리기 '+(cost/frames).toFixed(0)+' ms/프레임';frames=0;cost=0}
+ requestAnimationFrame(tick)
+}
+resize();setRoom(0);$('spread').oninput({target:$('spread')})
+requestAnimationFrame(tick)
+// 부딪힘 → 짧은 종이 소리 (합성, 선택)
+let ac=null,hitN=0
+$('snd').onclick=()=>{if(ac){ac.close();ac=null;$('snd').classList.remove('on');$('snd').textContent='합성 소리 켜기';return}
+ ac=new AudioContext();$('snd').classList.add('on');$('snd').textContent='합성 소리 끄기'}
+function tap(k,v){if(!ac)return;const n=Math.floor(ac.sampleRate*.05),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0)
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(n*.12))
+ const s=ac.createBufferSource();s.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=2600+900*k;f.Q.value=.9
+ const gn=ac.createGain();gn.gain.value=.15+.5*v;const p=ac.createStereoPanner();p.pan.value=(k-1)*.6
+ s.connect(f).connect(gn).connect(p).connect(ac.destination);s.start()}
+setInterval(()=>{for(const e of m.events()){hitN++;tap(e.k,e.v)}$('hits').textContent=hitN+'회'},30)
+</script>
+</body>
+</html>
