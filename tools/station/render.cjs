@@ -57,7 +57,7 @@ function drawMap(t,a){
   const ph=phase(rep);if(ph==='무음')disc(x,y,4,ink,.7*a,true);else{disc(x,y,4,ink,a);if(ph==='파도'||ph==='겹침')disc(x,y,Math.round(7+2*Math.sin(t*3)),ink,.35*a,true)}}
 }
 
-// 자막 (ASS). acornriver.work처럼 작은 회색 메타 줄과 큰 흰 제목.
+// 자막 (ASS). 작은 회색 메타 줄과 큰 흰 제목.
 const caps=[],timeline=[]
 const ts=x=>{const mi=Math.floor(x/60),se=(x%60).toFixed(2).padStart(5,'0');return '0:'+String(mi).padStart(2,'0')+':'+se}
 const mmss=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')
@@ -97,7 +97,7 @@ p.on('close',c=>{
   ;[a,b]=part('rules');cap(a+.4,b-.3,'Meta','무늬가 바뀌는 규칙');cap(a+.4,b-.3,'Body','신호가 강하면 세 사람의 무늬가 포개지고, 약하면 어긋난다.\\N신호가 끊긴 사람의 무늬는 통째로 사라졌다가 파도처럼 일렁이며 돌아온다.\\N서로 아주 가까워지면 무늬에서 조각이 빠진다.\\N아무도 없으면 거점의 동심원 한 겹만 숨 쉰다.')
   ;[a,b]=part('pass');cap(a+.3,a+5,'Event','A팀 세 명이 비콘 4 쪽으로 다가온다')
   ;[a,b]=part('leave');cap(a+.3,a+5,'Event','팀이 떠나고, 화면은 기본 상태로 돌아간다')
-  ;[a,b]=part('end');cap(a+.6,b-.2,'Meta','가상 리허설 데이터   ·   실제 거점 화면은 소리 없이 작동한다');cap(a+.6,b-.2,'Title','NAMOARE');cap(a+.6,b-.2,'Lead','acornriver  ·  강민혁')
+  ;[a,b]=part('end');cap(a+.6,b-.2,'Meta','가상 리허설 데이터   ·   실제 거점 화면은 소리 없이 작동한다');cap(a+.6,b-.2,'Title','NAMOARE');cap(a+.6,b-.2,'Lead','NAMOARE 팀  ·  졸업작품')
   for(const e of events)cap(e.v,e.v+3.2,'Event',e.text)
   const f=Math.round(H/42),big=Math.round(H/7),lead=Math.round(H/26),body=Math.round(H/30),small=Math.round(H/42),L=Math.round(W*.035),B=Math.round(H*.07),T=Math.round(H*.06)
   const st_=(name,font,size,col,align,mv,sp=0,ol=0)=>`Style: ${name},${font},${size},${col},${col},&H600A0A0A,&H00000000,0,0,0,0,100,100,${sp},0,1,${ol},0,${align},${L},${L},${mv},1`
